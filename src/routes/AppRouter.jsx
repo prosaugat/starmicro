@@ -1,0 +1,60 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "../pages/Home";
+import About from "../pages/About";
+import Products from "../pages/Products";
+import Blog from "../pages/Blog";
+import Downloads from "../pages/Downloads";
+import Claim from "../pages/Claim";
+import Contact from "../pages/Contact";
+import FAQ from "../pages/FAQ";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import Dashboard from '../admin/pages/Dashboard';
+import ManageBlogs from '../admin/pages/ManageBlogs';
+import ManageNotices from '../admin/pages/ManageNotices';
+import ManageMessages from '../admin/pages/ManageMessages';
+import ManageFiles from '../admin/pages/ManageFiles';
+import AdminRoutes from './AdminRoutes';
+import AdminLayout from '../admin/AdminLayout';
+
+const AppRouter = () => (
+  <Router>
+    <Navbar />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/products" element={<Products />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/downloads" element={<Downloads />} />
+      <Route path="/claim" element={<Claim />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/faq" element={<FAQ />} />
+
+      {/* /* Admin Routes (protected) */} 
+        <Route element={<AdminRoutes />}>
+          <Route
+            path="/admin/*"
+            element={
+              <AdminLayout>
+                <Routes>
+                  <Route index element={<Dashboard />} />
+                  <Route path="blogs" element={<ManageBlogs />} />
+                  <Route path="notices" element={<ManageNotices />} />
+                  <Route path="messages" element={<ManageMessages />} />
+                  <Route path="files" element={<ManageFiles />} />
+                </Routes>
+              </AdminLayout>
+            }
+          />
+        </Route>
+
+      {/* <Route path="*" element={<NotFoundPage />} /> */}
+    </Routes>
+    <Footer />
+  </Router>
+);
+
+export default AppRouter;
+
+            
+      
