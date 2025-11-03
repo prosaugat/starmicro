@@ -1,5 +1,5 @@
 import React from 'react';
-import InfoCard from '../components/InfoCard';
+import InfoCard from '../ui/InfoCard';
 import ContactForm from '../components/ContactForm';
 
 const Contact = () => {

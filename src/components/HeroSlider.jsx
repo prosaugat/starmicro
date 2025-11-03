@@ -6,7 +6,7 @@ const slides = [
     id: 1,
     title: "Commercial Vehicle",
     description: "Life is unpredictable, but your coverage doesn't have to be.",
-    image: "https://nepalmicro.com/storage/files/products/new-holland-7966414_1920.jpg",
+    image: "https://nepalmicro.com/storage/files/products/new-holland-7966414_1920.jpg  ",
     link: "/products/commercial-vehicle",
     icon: "🚚",
     navIcon: "bi-truck",
@@ -15,7 +15,7 @@ const slides = [
     id: 2,
     title: "Private Vehicle",
     description: "Whatever the destination, the safety of your vehicle is our priority.",
-    image: "https://nepalmicro.com/storage/files/products/tempo.png",
+    image: "https://nepalmicro.com/storage/files/products/tempo.png  ",
     link: "/products/private-vehicle",
     icon: "🚗",
     navIcon: "bi-car-front",
@@ -24,7 +24,7 @@ const slides = [
     id: 3,
     title: "Accidental",
     description: "Accidents are unpredictable, but your safety doesn't have to be.",
-    image: "https://nepalmicro.com/storage/files/products/nick-agus-arya-XAzU-hRgR8I-unsplash.jpg",
+    image: "https://nepalmicro.com/storage/files/products/nick-agus-arya-XAzU-hRgR8I-unsplash.jpg  ",
     link: "/products/accidental-micro-insurance",
     icon: "🛡️",
     navIcon: "bi-shield-fill",
@@ -33,7 +33,7 @@ const slides = [
     id: 4,
     title: "Burglary/Theft",
     description: "Unexpected burglary losses can strike anytime, but your protection stays vigilant.",
-    image: "https://nepalmicro.com/storage/files/products/robber-holding-little-house.jpg",
+    image: "https://nepalmicro.com/storage/files/products/robber-holding-little-house.jpg  ",
     link: "/products/burglary-theft-micro-insurance",
     icon: "🔒",
     navIcon: "bi-lock-fill",
@@ -62,6 +62,7 @@ const HeroSlider = () => {
   }, []);
 
   return (
+    <>
     <div
       id="heroCarousel"
       className="hero-slider carousel slide"
@@ -114,8 +115,10 @@ const HeroSlider = () => {
         ))}
       </div>
 
-      {/* Right-Side Action Buttons - Styled as Requested */}
-      <div className="hero-action-buttons position-absolute top-50 end-0 translate-middle-y pe-4 d-flex flex-column gap-3 z-3">
+    
+    </div>
+      {/* Pill-Shaped Action Buttons */}
+      <div className="hero-action-buttons-below mt-4 d-flex justify-content-center flex-wrap gap-3 px-3">
         {[
           { icon: "bi-credit-card", label: "Buy Policies", href: "#" },
           { icon: "bi-calculator", label: "Premium Calculator", href: "#" },
@@ -125,16 +128,14 @@ const HeroSlider = () => {
             key={i}
             href={item.href}
             aria-label={item.label}
-            className="hero-action-btn text-decoration-none d-flex flex-column align-items-center justify-content-center rounded-4 shadow-sm"
+            className="hero-action-pill d-flex align-items-center gap-2 text-decoration-none fw-semibold"
           >
-            <i className={`${item.icon} fs-3 mb-1 hero-action-icon text-danger`}></i> {/* Icon: Red */}
-            <span className="hero-action-label small fw-bold text-dark text-center">
-              {item.label}
-            </span>
+            <i className={`${item.icon} fs-5 hero-action-icon`}></i>
+            <span>{item.label}</span>
           </a>
         ))}
       </div>
-    </div>
+      </>
   );
 };
 

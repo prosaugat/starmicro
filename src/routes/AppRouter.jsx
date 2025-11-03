@@ -16,6 +16,9 @@ import ManageMessages from '../admin/pages/ManageMessages';
 import ManageFiles from '../admin/pages/ManageFiles';
 import AdminRoutes from './AdminRoutes';
 import AdminLayout from '../admin/AdminLayout';
+import BoardOfDirectors from '../pagedetail/BoardOfDirectors';
+import ManagementTeam from '../pagedetail/ManagementTeam';
+import DepartmentHead from '../pagedetail/DepartmentHeads';
 
 const AppRouter = () => (
   <Router>
@@ -29,7 +32,9 @@ const AppRouter = () => (
       <Route path="/claim" element={<Claim />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/faq" element={<FAQ />} />
-
+<Route path="/pagedetail/board-of-directors" element={<BoardOfDirectors />} />
+<Route path="/pagedetail/management-team" element={<ManagementTeam />} />
+<Route path="/pagedetail/department-head" element={<DepartmentHead />} />
       {/* /* Admin Routes (protected) */} 
         <Route element={<AdminRoutes />}>
           <Route
@@ -55,6 +60,3 @@ const AppRouter = () => (
 );
 
 export default AppRouter;
-
-            
-      

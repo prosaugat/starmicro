@@ -12,15 +12,15 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="footer bg-dark text-white py-5">
-      <div className="container">
-        {/* Main Footer Content */}
-        <div className="row g-4 mb-4">
+    <footer className="footer">
+      <div className="container py-5">
+        {/* ===== ROW 1: Logo + Quick Links + Contact Info ===== */}
+        <div className="row g-5 mb-5">
           {/* 1. Logo + Tagline */}
           <div className="col-lg-3 col-md-6">
             <img src={logo} alt="Star Micro Insurance" height="50" className="mb-3" />
             <h2 className="h5 fw-normal mb-3">Star Micro Insurance Company Ltd.</h2>
-            <p className="small opacity-75">
+            <p className="footer__slogan">
               Providing reliable and affordable insurance solutions with trust and care. Star Micro Insurance is committed to securing your future.
             </p>
           </div>
@@ -28,13 +28,10 @@ const Footer = () => {
           {/* 2. Quick Links */}
           <div className="col-lg-2 col-md-6">
             <h4 className="h6 mb-3">Quick Links</h4>
-            <ul className="list-unstyled small">
+            <ul className="list-unstyled">
               {quickLinks.map((link, index) => (
                 <li key={index} className="mb-2">
-                  <a
-                    href={link.href}
-                    className="text-white text-decoration-none opacity-75 hover-opacity-100"
-                  >
+                  <a href={link.href} className="footer__link">
                     {link.name}
                   </a>
                 </li>
@@ -43,77 +40,89 @@ const Footer = () => {
           </div>
 
           {/* 3. Contact & Location */}
-          <div className="col-lg-3 col-md-6">
+          <div className="col-lg-7 col-md-12">
             <h4 className="h6 mb-3">Contact & Location</h4>
-
-            <h5 className="h6 mt-3 mb-2">Head Office</h5>
-            <ul className="list-unstyled small opacity-75">
-              <li className="mb-1">
-                <i className="fas fa-phone me-2"></i> 041-591453
-              </li>
-              <li className="mb-1">
-                <i className="fas fa-envelope me-2"></i> info@starmicroinsure.com
-              </li>
-              <li className="mb-1">
-                <i className="fas fa-map-marker-alt me-2"></i> Bhanuchowk-1, Dhanusha, Janakpurdham, Nepal
-              </li>
-            </ul>
-
-            <h5 className="h6 mt-3 mb-2">Province Office</h5>
-            <ul className="list-unstyled small opacity-75">
-              <li className="mb-1">
-                <i className="fas fa-phone me-2"></i> 01-5350859 / 01-5350860
-              </li>
-              <li className="mb-1">
-                <i className="fas fa-envelope me-2"></i> info@starmicroinsure.com
-              </li>
-              <li className="mb-1">
-                <i className="fas fa-map-marker-alt me-2"></i> Durbarmarg, Teendhara, Kathmandu
-              </li>
-            </ul>
+            <div className="row">
+              <div className="col-md-6">
+                <h5 className="h6 mt-2 mb-2">Head Office</h5>
+                <ul className="list-unstyled">
+                  <li className="mb-1 d-flex align-items-center">
+                    <i className="fas fa-phone me-2"></i> 041-591453
+                  </li>
+                  <li className="mb-1 d-flex align-items-center">
+                    <i className="fas fa-envelope me-2"></i> info@starmicroinsure.com
+                  </li>
+                  <li className="mb-1 d-flex align-items-center">
+                    <i className="fas fa-map-marker-alt me-2"></i> Bhanuchowk-1, Dhanusha, Janakpurdham, Nepal
+                  </li>
+                </ul>
+              </div>
+              <div className="col-md-6">
+                <h5 className="h6 mt-2 mb-2">Province Office</h5>
+                <ul className="list-unstyled">
+                  <li className="mb-1 d-flex align-items-center">
+                    <i className="fas fa-phone me-2"></i> 01-5350859 / 01-5350860
+                  </li>
+                  <li className="mb-1 d-flex align-items-center">
+                    <i className="fas fa-envelope me-2"></i> info@starmicroinsure.com
+                  </li>
+                  <li className="mb-1 d-flex align-items-center">
+                    <i className="fas fa-map-marker-alt me-2"></i> Durbarmarg, Teendhara, Kathmandu
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
+        </div>
 
-          {/* 4. Contact Officers */}
-          <div className="col-lg-4 col-md-6">
-            <h4 className="h6 mb-3">Contact Officers</h4>
-
-            {/* Information Officer */}
-            <div className="d-flex gap-3 mb-4 align-items-start">
-              <img
-                src="../assets/images/deependra.jpg"
-                alt="Deependra Raj Gautam"
-                className="rounded-circle flex-shrink-0 border border-2 border-warning-subtle"
-                width="60"
-                height="60"
-              />
-              <div>
-                <div className="fw-medium">Information Officer</div>
-                <div className="small opacity-75">
-                  <div>Deependra Raj Gautam</div>
-                  <div>DCEO</div>
-                  <div>
-                    <i className="fas fa-phone me-2"></i> 9851046090
+        {/* ===== ROW 2: Contact Officers (Modern Cards) ===== */}
+        <div className="row g-4 mb-5">
+          {/* Information Officer Card */}
+          <div className="col-lg-6 col-md-12">
+            <div className="card footer__officer-card">
+              <div className="card-body p-4 d-flex gap-3 align-items-start">
+                <img
+                  src="../assets/images/deependra.jpg"
+                  alt="Deependra Raj Gautam"
+                  className="rounded-circle footer__officer-img"
+                  width="60"
+                  height="60"
+                />
+                <div>
+                  <div className="footer__officer-title">Information Officer</div>
+                  <div className="mt-1">
+                    <div>Deependra Raj Gautam</div>
+                    <div className="small opacity-75">DCEO</div>
+                    <div className="mt-2 d-flex align-items-center">
+                      <i className="fas fa-phone me-2"></i>
+                      <span>9851046090</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Nodal Officer */}
-            <div className="d-flex gap-3 align-items-start">
-              <img
-                src="../assets/images/aman.jpg"
-                alt="Aman Bhatta"
-                className="rounded-circle flex-shrink-0 border border-2 border-warning-subtle"
-                width="60"
-                height="60"
-              />
-              <div>
-                <div className="fw-medium">Nodal Officer</div>
-                <div className="small opacity-75">
-                  <div>Aman Bhatta</div>
-                  <div>Dy. Manager / Admin and Branding Head</div>
-                  <div>
-                    <i className="fas fa-phone me-2"></i> 9802356514
+          {/* Nodal Officer Card */}
+          <div className="col-lg-6 col-md-12">
+            <div className="card footer__officer-card">
+              <div className="card-body p-4 d-flex gap-3 align-items-start">
+                <img
+                  src="../assets/images/aman.jpg"
+                  alt="Aman Bhatta"
+                  className="rounded-circle footer__officer-img"
+                  width="60"
+                  height="60"
+                />
+                <div>
+                  <div className="footer__officer-title">Nodal Officer</div>
+                  <div className="mt-1">
+                    <div>Aman Bhatta</div>
+                    <div className="small opacity-75">Dy. Manager / Admin and Branding Head</div>
+                    <div className="mt-2 d-flex align-items-center">
+                      <i className="fas fa-phone me-2"></i>
+                      <span>9802356514</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -121,23 +130,27 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* ✅ Moved outside the .row */}
-        <hr className="my-4 border-warning opacity-50" />
-
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-center small opacity-75">
-          <div>© 2025 Star Micro Insurance Company Limited. All rights reserved.</div>
-          <div className="mt-2 mt-md-0">
-            <div className="d-flex gap-3">
-              {[
-                { icon: 'instagram', label: 'Instagram' },
-                { icon: 'facebook-f', label: 'Facebook' },
-                { icon: 'linkedin-in', label: 'LinkedIn' }
-              ].map(({ icon, label }) => (
-                <a key={icon} href="#" className="text-warning" aria-label={label}>
-                  <i className={`fab fa-${icon} fs-5`}></i>
-                </a>
-              ))}
-            </div>
+        {/* ===== BOTTOM: Divider + Copyright + Social ===== */}
+        <hr className="footer__divider my-4" />
+        <div className="d-flex flex-column flex-md-row justify-content-between align-items-center footer__bottom">
+          <div className="text-center text-md-start">
+            © 2025 Star Micro Insurance Company Limited. All rights reserved.
+          </div>
+          <div className="mt-3 mt-md-0 d-flex gap-3">
+            {[
+              { icon: 'instagram', label: 'Instagram' },
+              { icon: 'facebook-f', label: 'Facebook' },
+              { icon: 'linkedin-in', label: 'LinkedIn' }
+            ].map(({ icon, label }) => (
+              <a
+                key={icon}
+                href="#"
+                className="footer__social-btn"
+                aria-label={label}
+              >
+                <i className={`fab fa-${icon}`}></i>
+              </a>
+            ))}
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 // src/components/HeroSection.jsx
 import React from "react";
 import { motion } from "framer-motion";
+import IntroSection from "./IntroSection";
 
 const HeroSection = () => (
   <section className="hero-section py-5 text-center px-3">
@@ -33,27 +34,13 @@ const HeroSection = () => (
         </span>
       </motion.div>
 
-      {/* Main Heading */}
-      <motion.h1
-        className="hero-title fw-bold mb-3 display-5"
-        initial={{ opacity: 0, y: -30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.6 }}
-      >
-        Affordable Insurance for Every Nepali
-      </motion.h1>
+     
+     
+      
+       <IntroSection />
+      
 
-      {/* Subtitle */}
-      <motion.p
-        className="hero-subtitle lead mx-auto"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4, duration: 0.6 }}
-      >
-        Bringing insurance to low-income and marginalized communities across
-        Nepal. Simpler, cheaper, and more accessible protection for your life
-        and property.
-      </motion.p>
+      
     </div>
   </section>
 );

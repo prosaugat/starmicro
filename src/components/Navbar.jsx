@@ -4,13 +4,11 @@ import { Link } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
 import CompanyDropdownContent from './CompanyDropdownContent';
 import ProductsDropdownContent from './ProductsDropdownContent';
-import { useTheme } from '../context/ThemeContext';
 
 const Navbar = () => {
   const [isCompanyOpen, setIsCompanyOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { isLightTheme, toggleTheme } = useTheme();
   const companyTimeoutRef = useRef(null);
   const productsTimeoutRef = useRef(null);
 
@@ -104,7 +102,7 @@ const Navbar = () => {
                 </a>
                 {isCompanyOpen && (
                   <div
-                    className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2"
+                    className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[900px]"
                     onMouseEnter={handleCompanyMouseEnter}
                     onMouseLeave={handleCompanyMouseLeave}
                   >
@@ -144,10 +142,15 @@ const Navbar = () => {
                 </Link>
               </li>
               <li className="nav-item">
+                <Link className="nav-link" to="/faq" onClick={() => setIsMobileMenuOpen(false)}>
+                  FAQ
+                </Link>
+              </li>
+              <li className="nav-item">
                 <Link className="nav-link" to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
                   Contact
                 </Link>
-              </li>    
+              </li>
             </ul>
           </div>
         </div>
@@ -222,6 +225,13 @@ const Navbar = () => {
               )}
             </div>
 
+            <Link
+              to="/faq"
+              className="navbar-mobile-link"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              FAQ
+            </Link>
             <Link
               to="/contact"
               className="navbar-mobile-link"

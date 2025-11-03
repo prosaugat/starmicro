@@ -1,6 +1,6 @@
 // src/pages/Claim.jsx — ✅ Already compliant
 import React from "react";
-import InfoCard from "../components/InfoCard";
+import InfoCard from "../ui/InfoCard";
 import ClaimForm from "../components/ClaimForm";
 
 const Claim = () => {

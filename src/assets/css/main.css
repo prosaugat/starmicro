@@ -156,19 +156,63 @@ body {
 }
 
 /* =========================
-   Footer
+   Footer - 2025 Modern UI
    ========================= */
+
 .footer {
-  background-color: var(--bg-primary);
+  background-color: #e5e5e5c4; /* Deep olive gold */
   color: var(--text-primary);
   padding: 3rem 0 2rem;
-  text-align: center;
 }
 
 .footer__slogan {
-  color: var(--accent);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 300px;
 }
 
+.footer__link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.footer__link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  transform: translateX(2px);
+}
+
+/* Officer Cards */
+.footer__officer-card {
+  background-color: white;
+  border: 1px solid rgba(230, 166, 0, 0.15);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 0.5rem;
+}
+
+.footer__officer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent);
+}
+
+.footer__officer-img {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px rgba(230, 166, 0, 0.1);
+}
+
+.footer__officer-title {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Social Buttons */
 .footer__social-btn {
   width: 40px;
   height: 40px;
@@ -178,29 +222,54 @@ body {
   background: transparent;
   border: 1px solid var(--accent);
   color: var(--accent);
-  transition: background 0.2s, color 0.2s;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 0 0 0 rgba(230, 166, 0, 0);
 }
 
 .footer__social-btn:hover {
   background-color: var(--accent);
   color: var(--text-primary);
+  box-shadow: 0 0 0 4px rgba(230, 166, 0, 0.2);
+  transform: scale(1.1);
 }
 
-.footer__link {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.footer__link:hover {
-  text-decoration: underline;
-}
-
+/* Divider */
 .footer__divider {
-  border-color: var(--border-color);
+  border-color: rgba(255, 255, 255, 0.1);
+  margin: 2rem auto;
+  max-width: 80%;
 }
 
+/* Bottom Text */
 .footer__bottom {
   color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767.98px) {
+  .footer__slogan {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .footer__officer-card {
+    margin-bottom: 1rem;
+  }
+
+  .footer__bottom {
+    text-align: center;
+  }
+
+  .footer__social-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
 }
 
 /* =========================
@@ -215,6 +284,10 @@ body {
   margin-bottom: 1rem;
   border: 1px solid var(--border-color);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .info-card:hover {
@@ -290,6 +363,87 @@ body {
 }
 
 /* =========================
+   Company Dropdown
+   ========================= */
+.company-dropdown-content {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.company-dropdown__section-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+[data-state="open"] .company-dropdown-content {
+  background-color: var(--bg-primary) !important;
+}
+
+/* =========================
+   Company Dropdown - 4-Column Layout
+   ========================= */
+.company-dropdown-content .col-md-3 {
+  display: flex;
+  flex-direction: column;
+}
+
+.company-dropdown-content .col-md-3 > div {
+  flex-grow: 1;
+}
+
+/* Line clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Button style */
+.company-dropdown-content .btn.btn-link {
+  padding: 0;
+  font-size: 0.75rem;
+  text-decoration: none;
+  color: var(--accent);
+  border-bottom: 1px dotted var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.company-dropdown-content .btn.btn-link:hover {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+/* Responsive: Tablet */
+@media (max-width: 992px) {
+  .company-dropdown-content .col-md-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    margin-bottom: 1rem;
+  }
+  .company-dropdown-content .info-card {
+    min-height: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .company-dropdown-content .col-md-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .company-dropdown-content .info-card {
+    min-height: auto;
+  }
+  .company-dropdown-content .row.g-3 {
+    --bs-gutter-y: 0.5rem;
+  }
+}
+/* =========================
    Products Dropdown
    ========================= */
 .products-dropdown-content {
@@ -362,10 +516,26 @@ body {
 }
 
 .navbar-top-bar {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
+   background-color: #343a40; /* Dark grey */
+  color: white;
+}
+.navbar-top-bar .navbar-contact-item {
+  color: white;
+  font-size: 0.875rem;
 }
 
+.navbar-top-bar .navbar-contact-item i {
+  color: var(--accent); /* Keeps icon accent color */
+}
+
+/* Optional: Add subtle hover effect */
+.navbar-top-bar .navbar-contact-item:hover {
+  color: var(--accent);
+}
+
+.navbar-top-bar .navbar-contact-item:hover i {
+  color: var(--accent);
+}
 .navbar-contact-item i {
   color: var(--accent);
 }
@@ -389,54 +559,144 @@ body {
 }
 
 /* =========================
-   Why Trust Us
+   Why Choose Us Section
    ========================= */
-.why-trust-us {
-  background-color: var(--bg-primary);
+.why-choose-us {
+  background-color: var(--bg-secondary);
   color: var(--text-primary);
 }
 
-.why-trust-us__accent,
-.why-trust-us__highlight {
+.why-choose-us h2 {
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.why-choose-us h3 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.why-choose-us h4 {
+  font-size: 1.5rem;
+  font-weight: bold;
   color: var(--accent);
 }
 
-.why-trust-us__text {
+.why-choose-us p {
   color: var(--text-secondary);
+  line-height: 1.6;
 }
 
-.why-trust-us__tab-btn {
+/* =========================
+   Milestones
+   ========================= */
+.why-choose-us .display-6 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.why-choose-us .small {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* =========================
+   Tab Buttons
+   ========================= */
+.why-choose-us__tab-btn {
   min-width: 90px;
   padding: 0.5rem 0.75rem;
   background: transparent;
-  border: 1px solid #444;
-  color: var(--text-muted);
+  border: 1px solid var(--border-color); /* ✅ Consistent border color */
+  color: var(--text-secondary); /* ✅ Consistent text color */
+  cursor: pointer;
   border-radius: 0.5rem;
   display: flex;
-  flex-direction: column;
+  flex-direction: column;  
   align-items: center;
+  transition: all 0.2s ease;
 }
 
-.why-trust-us__tab-btn.active {
+.why-choose-us__tab-btn.active {
   background-color: rgba(230, 166, 0, 0.15);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent); /* ✅ Active tab text is accent color */
 }
 
-.why-trust-us__content-card {
+/* =========================
+   Content Card
+   ========================= */
+.why-choose-us__content-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
 
-.why-trust-us__learn-more-btn {
-  display: inline-block;
-  background-color: var(--accent);
-  color: var(--text-primary);
-  padding: 0.375rem 0.75rem;
-  font-weight: bold;
+.why-choose-us__text-muted {
+  /* color: var(--text-secondary); */
+  color: black;
   font-size: 0.875rem;
-  border-radius: 0.25rem;
-  text-decoration: none;
+  font-weight: bolder ;
+  
+}
+
+
+
+/* =========================
+   Highlight Text
+   ========================= */
+.why-choose-us__highlight {
+  color: var(--accent); /* ✅ Consistent with active tab color */
+  font-weight: bold;
+}
+
+/* =========================
+   Why Choose Us - Logo
+   ========================= */
+.why-choose-us .logo {
+  max-height: 80px;
+  width: auto;
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width: 992px) {
+  .why-choose-us .col-lg-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .why-choose-us h3 {
+    font-size: 1.75rem;
+  }
+  .why-choose-us h4 {
+    font-size: 1.25rem;
+  }
+  .why-choose-us .display-6 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .why-choose-us .row.g-4 {
+    --bs-gutter-x: 0.5rem;
+  }
+  .why-choose-us .col-4 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .why-choose-us__tab-btn {
+    min-width: auto;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+  }
 }
 
 /* =========================
@@ -545,51 +805,113 @@ body {
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(230, 166, 0, 0.3);
 }
-.hero-action-btn {
-  width: 100px;
-  height: 100px;
-  background-color: #ffffff; /* White background */
-  color: #000000; /* Black text */
-  border: 2px solid transparent;
+
+/* =========================
+   Hero Action Pill Buttons
+   ========================= */
+.hero-action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--accent);
+  color: var(--text-primary);
+  border-radius: 50rem; /* Pill shape */
+  font-weight: 600;
+  text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(230, 166, 0, 0.15);
 }
 
-.hero-action-btn:hover {
-  border-color: var(--brand-primary); /* Brand primary border on hover */
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 6px 16px rgba(230, 166, 0, 0.15);
+.hero-action-pill:hover {
+  background-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-3px) scale(1.03); /* Subtle lift */
+  box-shadow: 0 6px 16px rgba(230, 166, 0, 0.25);
+  text-decoration: none;
 }
 
 .hero-action-icon {
-   color: var(--brand-primary) !important; /* Ensures override */
+  color: var(--text-primary);
+  transition: transform 0.3s ease;
 }
 
+.hero-action-pill:hover .hero-action-icon {
+  transform: scale(1.1);
+}
 
-.hero-action-label {
-  color: #000000; /* Black text */
-  font-size: 0.75rem;
-  line-height: 1.2;
-  text-align: center;
+/* Responsive: Mobile */
+@media (max-width: 768px) {
+  .hero-action-buttons-below {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .hero-action-pill {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
 }
 /* =========================
-   Company Dropdown (leftover snippet)
+   Image Card with Bio Overlay
    ========================= */
-.company-dropdown-content {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+.image-card-container {
+  position: relative;
+  display: inline-block;
+  width: 18rem;
 }
 
-.company-dropdown__section-title {
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-  color: var(--text-primary);
+.image-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-[data-state="open"] .company-dropdown-content {
-  background-color: var(--bg-primary) !important;
+.bio-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  border-radius: 0.375rem; /* match Bootstrap card */
 }
 
+.bio-overlay .bio-content {
+  text-align: center;
+}
+
+.bio-overlay h5,
+.bio-overlay p {
+  margin: 0.4rem 0;
+  font-size: 1rem;
+}
+
+.bio-overlay .bio-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.image-card-container:hover .bio-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.image-card-container:hover .image-card {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
 /* ===========================================================
    Responsive Adjustments
    =========================================================== */
