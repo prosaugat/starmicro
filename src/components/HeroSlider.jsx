@@ -1,5 +1,6 @@
 // src/components/HeroSlider.jsx
 import React, { useEffect, useState } from "react";
+import ActionBtn from "./actionbtn";
 
 const slides = [
   {
@@ -117,24 +118,7 @@ const HeroSlider = () => {
 
     
     </div>
-      {/* Pill-Shaped Action Buttons */}
-      <div className="hero-action-buttons-below mt-4 d-flex justify-content-center flex-wrap gap-3 px-3">
-        {[
-          { icon: "bi-credit-card", label: "Buy Policies", href: "#" },
-          { icon: "bi-calculator", label: "Premium Calculator", href: "#" },
-          { icon: "bi-heart", label: "Make a Claim", href: "/claim" },
-        ].map((item, i) => (
-          <a
-            key={i}
-            href={item.href}
-            aria-label={item.label}
-            className="hero-action-pill d-flex align-items-center gap-2 text-decoration-none fw-semibold"
-          >
-            <i className={`${item.icon} fs-5 hero-action-icon`}></i>
-            <span>{item.label}</span>
-          </a>
-        ))}
-      </div>
+     <ActionBtn />
       </>
   );
 };

@@ -12,6 +12,7 @@ const iconMap = {
 };
 
 const ProductCard = ({ title, icon, description, className = "" }) => {
+ 
   return (
     <motion.div
       className={`product-card p-4 rounded-3 ${className}`}

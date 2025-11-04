@@ -1,48 +1,67 @@
 // src/components/Footer.jsx
 import logo from '../assets/images/logo.png';
+import dceo from '../assets/images/management/DCEO.jpg';
+import brand from '../assets/images/hod/brand.jpg';
+import OfficerCard from '../ui/OfficerCard';
 
 const Footer = () => {
   const quickLinks = [
     { name: 'Home', href: '/' },
     { name: 'About Us', href: '/about' },
+    { name: 'Our Team', href: '/team' },
     { name: 'Products', href: '/products' },
+    { name: 'Branches', href: '/branches' },
     { name: 'Claims', href: '/claims' },
+    { name: 'Career', href: '/career' },
     { name: 'Contact', href: '/contact' },
-    { name: 'Careers', href: '/careers' }
   ];
 
   return (
-    <footer className="footer">
-      <div className="container py-5">
-        {/* ===== ROW 1: Logo + Quick Links + Contact Info ===== */}
-        <div className="row g-5 mb-5">
-          {/* 1. Logo + Tagline */}
-          <div className="col-lg-3 col-md-6">
-            <img src={logo} alt="Star Micro Insurance" height="50" className="mb-3" />
-            <h2 className="h5 fw-normal mb-3">Star Micro Insurance Company Ltd.</h2>
+    <footer className="footer-dark footer">
+      <div className="container py-4">
+        {/* =========================
+            ROW 1: Logo + Links + InfoCards
+        ========================== */}
+        <div className="row g-4 align-items-start mb-4">
+          {/* ===== LEFT: Logo + Tagline ===== */}
+          <div className="col-lg-4 col-md-12">
+            <img src={logo} alt="Star Micro Insurance" height="50%" className="mb-3" />
+            <h2 className="h5 fw-normal text-black mb-2">Star Microinsurance Company Ltd.</h2>
             <p className="footer__slogan">
-              Providing reliable and affordable insurance solutions with trust and care. Star Micro Insurance is committed to securing your future.
+               Star Micro Insurance is committed to securing your future. Providing reliable and affordable insurance solutions with trust and care.
             </p>
           </div>
 
-          {/* 2. Quick Links */}
-          <div className="col-lg-2 col-md-6">
-            <h4 className="h6 mb-3">Quick Links</h4>
-            <ul className="list-unstyled">
-              {quickLinks.map((link, index) => (
-                <li key={index} className="mb-2">
-                  <a href={link.href} className="footer__link">
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          {/* ===== MIDDLE: Quick Links ===== */}
+          <div className="col-lg-4 col-md-6">
+            <div className="row">
+              <div className="col-6">
+                <h4 className="h6 mb-2 text-black">Quick Links</h4>
+                <ul className="list-unstyled mb-0">
+                  {quickLinks.slice(0, 4).map((link, index) => (
+                    <li key={index} className="mb-1">
+                      <a href={link.href} className="footer__link">{link.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="col-6">
+                <h4 className="h6 mb-2 text-black">Company</h4>
+                <ul className="list-unstyled mb-0">
+                  {quickLinks.slice(4).map((link, index) => (
+                    <li key={index} className="mb-1">
+                      <a href={link.href} className="footer__link">{link.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
 
-          {/* 3. Contact & Location */}
-          <div className="col-lg-7 col-md-12">
+          {/* ===== RIGHT: Info Cards ===== */}
+          <div className="col-lg-4 col-md-6">
             <h4 className="h6 mb-3">Contact & Location</h4>
-            <div className="row">
+            {/* <div className="row"> */}
               <div className="col-md-6">
                 <h5 className="h6 mt-2 mb-2">Head Office</h5>
                 <ul className="list-unstyled">
@@ -57,6 +76,7 @@ const Footer = () => {
                   </li>
                 </ul>
               </div>
+              <hr className="border-warning my-4" />
               <div className="col-md-6">
                 <h5 className="h6 mt-2 mb-2">Province Office</h5>
                 <ul className="list-unstyled">
@@ -67,76 +87,51 @@ const Footer = () => {
                     <i className="fas fa-envelope me-2"></i> info@starmicroinsure.com
                   </li>
                   <li className="mb-1 d-flex align-items-center">
-                    <i className="fas fa-map-marker-alt me-2"></i> Durbarmarg, Teendhara, Kathmandu
+                    <i className="fas fa-map-marker-alt me-2"></i> Durbarmarg , Tindhara Kathmandu Metropolitan City, Kathmandu, Bagamati
                   </li>
                 </ul>
               </div>
-            </div>
+            {/* </div> */}
+
           </div>
         </div>
 
-        {/* ===== ROW 2: Contact Officers (Modern Cards) ===== */}
-        <div className="row g-4 mb-5">
-          {/* Information Officer Card */}
-          <div className="col-lg-6 col-md-12">
-            <div className="card footer__officer-card">
-              <div className="card-body p-4 d-flex gap-3 align-items-start">
-                <img
-                  src="../assets/images/deependra.jpg"
-                  alt="Deependra Raj Gautam"
-                  className="rounded-circle footer__officer-img"
-                  width="60"
-                  height="60"
-                />
-                <div>
-                  <div className="footer__officer-title">Information Officer</div>
-                  <div className="mt-1">
-                    <div>Deependra Raj Gautam</div>
-                    <div className="small opacity-75">DCEO</div>
-                    <div className="mt-2 d-flex align-items-center">
-                      <i className="fas fa-phone me-2"></i>
-                      <span>9851046090</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <hr className="border-warning my-4" />
 
-          {/* Nodal Officer Card */}
-          <div className="col-lg-6 col-md-12">
-            <div className="card footer__officer-card">
-              <div className="card-body p-4 d-flex gap-3 align-items-start">
-                <img
-                  src="../assets/images/aman.jpg"
-                  alt="Aman Bhatta"
-                  className="rounded-circle footer__officer-img"
-                  width="60"
-                  height="60"
-                />
-                <div>
-                  <div className="footer__officer-title">Nodal Officer</div>
-                  <div className="mt-1">
-                    <div>Aman Bhatta</div>
-                    <div className="small opacity-75">Dy. Manager / Admin and Branding Head</div>
-                    <div className="mt-2 d-flex align-items-center">
-                      <i className="fas fa-phone me-2"></i>
-                      <span>9802356514</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        {/* =========================
+            ROW 2: Officer Cards
+        ========================== */}
+        <div className="row g-3 mb-4">
+          <div className="col-lg-6 col-md-12 d-flex justify-content-center">
+            <OfficerCard
+              image={dceo}
+              name="Deependra Raj Gautam"
+              position="Deputy Chief Executive Officer"
+              contactNo="9851046090"
+              title="Information Officer"
+            />
+          </div>
+          <div className="col-lg-6 col-md-12 d-flex justify-content-center">
+            <OfficerCard
+              image={brand}
+              name="Aman Bhatta"
+              position="Dy. Manager / Admin and Branding Head"
+              contactNo="9802356514"
+              title="Nodal Officer"
+            />
           </div>
         </div>
 
-        {/* ===== BOTTOM: Divider + Copyright + Social ===== */}
-        <hr className="footer__divider my-4" />
+        <hr className="border-warning my-4" />
+
+        {/* =========================
+            ROW 3: Copyright + Social
+        ========================== */}
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-center footer__bottom">
-          <div className="text-center text-md-start">
+          <div className="text-center text-md-start mb-2 mb-md-0">
             © 2025 Star Micro Insurance Company Limited. All rights reserved.
           </div>
-          <div className="mt-3 mt-md-0 d-flex gap-3">
+          <div className="d-flex gap-2">
             {[
               { icon: 'instagram', label: 'Instagram' },
               { icon: 'facebook-f', label: 'Facebook' },

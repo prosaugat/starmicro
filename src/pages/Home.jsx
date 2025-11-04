@@ -4,6 +4,7 @@ import SEO from '../components/SEO';
 import WhyChooseUs from '../components/WhyChooseUs';
 import HeroSlider from '../components/HeroSlider';
 import Products from './Products';
+import WhyTrustUs from '../components/WhyTrustUs';
 
 const Home = () => {
   return (
@@ -28,6 +29,7 @@ const Home = () => {
       {/* Why People Trust Us Section */}
       
       <WhyChooseUs />
+      <WhyTrustUs />
       
 
     </>

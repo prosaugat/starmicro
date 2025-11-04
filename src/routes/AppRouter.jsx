@@ -19,7 +19,12 @@ import AdminLayout from '../admin/AdminLayout';
 import BoardOfDirectors from '../pagedetail/BoardOfDirectors';
 import ManagementTeam from '../pagedetail/ManagementTeam';
 import DepartmentHead from '../pagedetail/DepartmentHeads';
-
+import MotorInsurance from "../pages/products/MotorInsurance";
+import PropertyMicroInsurance from "../pages/products/PropertyMicroInsurance";
+import BurglaryInsurance from "../pages/products/BurglaryInsurance";
+import AccidentInsurance from "../pages/products/AccidentInsurance";
+import MarineCargoInsurance from "../pages/products/MarineCargoInsurance";
+import Branches from "../pages/branches";
 const AppRouter = () => (
   <Router>
     <Navbar />
@@ -27,31 +32,38 @@ const AppRouter = () => (
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/products" element={<Products />} />
+      <Route path="/branches" element={<Branches />}/>
+      {/*  Individual Product Detail Pages */}
+      <Route path="/products/motor-insurance" element={<MotorInsurance />} />
+      <Route path="/products/property-micro-insurance" element={<PropertyMicroInsurance />} />
+      <Route path="/products/burglary-insurance" element={<BurglaryInsurance />} />
+      <Route path="/products/accident-insurance" element={<AccidentInsurance />} />
+      <Route path="/products/marine-cargo-insurance" element={<MarineCargoInsurance />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/downloads" element={<Downloads />} />
       <Route path="/claim" element={<Claim />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/faq" element={<FAQ />} />
-<Route path="/pagedetail/board-of-directors" element={<BoardOfDirectors />} />
-<Route path="/pagedetail/management-team" element={<ManagementTeam />} />
-<Route path="/pagedetail/department-head" element={<DepartmentHead />} />
-      {/* /* Admin Routes (protected) */} 
-        <Route element={<AdminRoutes />}>
-          <Route
-            path="/admin/*"
-            element={
-              <AdminLayout>
-                <Routes>
-                  <Route index element={<Dashboard />} />
-                  <Route path="blogs" element={<ManageBlogs />} />
-                  <Route path="notices" element={<ManageNotices />} />
-                  <Route path="messages" element={<ManageMessages />} />
-                  <Route path="files" element={<ManageFiles />} />
-                </Routes>
-              </AdminLayout>
-            }
-          />
-        </Route>
+      <Route path="/pagedetail/board-of-directors" element={<BoardOfDirectors />} />
+      <Route path="/pagedetail/management-team" element={<ManagementTeam />} />
+      <Route path="/pagedetail/department-head" element={<DepartmentHead />} />
+      {/* /* Admin Routes (protected) */}
+      <Route element={<AdminRoutes />}>
+        <Route
+          path="/admin/*"
+          element={
+            <AdminLayout>
+              <Routes>
+                <Route index element={<Dashboard />} />
+                <Route path="blogs" element={<ManageBlogs />} />
+                <Route path="notices" element={<ManageNotices />} />
+                <Route path="messages" element={<ManageMessages />} />
+                <Route path="files" element={<ManageFiles />} />
+              </Routes>
+            </AdminLayout>
+          }
+        />
+      </Route>
 
       {/* <Route path="*" element={<NotFoundPage />} /> */}
     </Routes>

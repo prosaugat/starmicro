@@ -1,8 +1,39 @@
 // src/components/ProductsDropdownContent.jsx
-import React from 'react';
 import { Link } from 'react-router-dom';
 
 const ProductsDropdownContent = () => {
+  const products=[
+              {
+                "title": "Motor Insurance",
+                "icon": "fa-car",
+                "description": "Affordable coverage for  vehicles against accidents, theft, fire, and natural disasters.",
+                 path: "/products/motor-insurance"
+              },
+              {
+                "title": "Property Micro Insurance",
+                "icon": "fa-home",
+                "description": "Protects homes, shops & small businesses from fire, flood, earthquake, and burglary.",
+                 path: "/products/property-micro-insurance"
+              },
+              {
+                "title": "Burglary Insurance",
+                "icon": "fa-lock",
+                "description": "Covers loss from burglary or housebreaking — ideal for homes, shops, and warehouses.",
+                 path: "/products/burglary-insurance"
+              },
+              {
+                "title": "Accident Insurance",
+                "icon": "fa-shield",
+                "description": "Financial support for accidental death, disability, or medical costs — simple & fast.",
+                 path: "/products/accident-insurance"
+              },
+              {
+                "title": "Marine Cargo Insurance",
+                "icon": "fa-ship",
+                "description": "Secure goods in transit — protects against damage, theft, or natural risks by sea, air, or land.",
+                 path: "/products/marine-cargo-insurance"
+              }
+            ]
   return (
     <div className="products-dropdown-content">
       <div className="row g-3"> {/* Tighter row gap */}
@@ -35,22 +66,17 @@ const ProductsDropdownContent = () => {
         <div className="col-md-8">
           <div className="row g-2"> {/* Very tight gap */}
             {/* Product Cards */}
-            {[
-              { icon: "fa-car", title: "Private Vehicle", desc: "Private vehicle micro insurance" },
-              { icon: "fa-fingerprint", title: "Burglary / Theft", desc: "Burglary/ theft micro insurance" },
-              { icon: "fa-truck", title: "Commercial", desc: "Commercial vehicle" },
-              { icon: "fa-running", title: "Accidental", desc: "Accidental Micro Insurance" },
-            ].map((item, i) => (
+            {products.map((item, i) => (
               <div key={i} className="col-md-6">
-                <div className="product-card">
+                <Link to={item.path} className="product-card d-block">
                   <div className="d-flex gap-2 align-items-start">
                     <i className={`fa ${item.icon} fa-lg text-muted`}></i>
                     <div>
                       <h5 className="products-dropdown__product-title">{item.title}</h5>
-                      <p className="text-muted small mb-0">{item.desc}</p>
+                      <p className="text-muted small mb-0">{item.description}</p>
                     </div>
                   </div>
-                </div>
+                </Link>
               </div>
             ))}
           </div>

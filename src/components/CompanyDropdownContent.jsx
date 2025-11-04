@@ -85,7 +85,7 @@ const CompanyDropdownContent = () => {
                   <p className="text-muted small mb-0">
                     40+ branches and growing across Nepal for your convenience.
                   </p>
-                  <Link to="/pagedetail/about-us" className="company-dropdown__btn">
+                  <Link to="/branches" className="company-dropdown__btn">
                     View Branches →
                   </Link>
                 </div>

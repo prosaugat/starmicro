@@ -1,122 +1,126 @@
 // src/components/WhyTrustUs.jsx
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import logo from '../assets/images/logo.png';
 
 const WhyTrustUs = () => {
-  const [activeTab, setActiveTab] = useState('personalized-coverage');
+  const [activeTab, setActiveTab] = useState('trusted-nonlife-microinsurance');
 
   const tabs = [
     {
-      id: 'personalized-coverage',
-      icon: '☂️',
-      title: 'Personalized Coverage',
-      description: 'At Star Micro Insurance, we offer tailored insurance plans...',
-      link: '/whypeoplechooseus/personalized-coverage',
+      id: 'trusted-nonlife-microinsurance',
+      icon: 'bi bi-shield-check',
+      title: 'Trusted and Licensed Non-Life Micro Insurance Company',
+      description:
+        'We are a government-authorized micro insurer, offering reliable non-life coverage designed to safeguard low-income individuals, small businesses, and communities across Nepal.',
+      link: '/whypeoplechooseus/trusted-microinsurance',
     },
     {
-      id: 'affordable-premiums',
-      icon: '💰',
-      title: 'Affordable Premiums',
-      description: 'We believe quality protection should be accessible to everyone...',
-      link: '/whypeoplechooseus/affordable-premiums',
+      id: 'quick-claim-process',
+      icon: 'bi bi-clock-history',
+      title: 'Quick and Transparent Claim Process',
+      description:
+        'Our digital claim process ensures quick settlements and clear communication, allowing clients to receive timely support without unnecessary delays or confusion.',
+      link: '/whypeoplechooseus/quick-claims',
     },
     {
-      id: 'transparent-policies',
-      icon: '📄',
-      title: 'Transparent Policies',
-      description: 'Transparency is the foundation of our service...',
-      link: '/whypeoplechooseus/transparent-policies',
+      id: 'customer-centric-approach',
+      icon: 'bi bi-people',
+      title: 'Customer-Centric Approach',
+      description:
+        'We design every policy and service around our customers’ real needs—ensuring accessibility, affordability, and understanding for individuals and communities.',
+      link: '/whypeoplechooseus/customer-centric',
     },
     {
-      id: 'quick-and-easy-claims',
-      icon: '✅',
-      title: 'Quick and Easy Claims',
-      description: 'Our streamlined claims process ensures fast settlements...',
-      link: '/whypeoplechooseus/quick-and-easy-claims',
+      id: 'expanding-network-nepal',
+      icon: 'bi bi-globe',
+      title: 'Expanding Network Across Nepal',
+      description:
+        'With a growing network of branches, agents, and partners nationwide, we make micro insurance accessible to rural and urban populations alike.',
+      link: '/whypeoplechooseus/network',
     },
     {
-      id: 'trusted-experience',
-      icon: '🏆',
-      title: 'Trusted Experience',
-      description: 'With years of experience in the insurance sector...',
-      link: '/whypeoplechooseus/trusted-experience',
-    },
-    {
-      id: 'reliable-support',
-      icon: '📞',
-      title: 'Reliable Support',
-      description: 'We offer 24/7 customer service...',
-      link: '/whypeoplechooseus/reliable-support',
+      id: 'financial-inclusion',
+      icon: 'bi bi-graph-up',
+      title: 'Commitment to Financial Inclusion',
+      description:
+        'We promote financial inclusion by providing affordable insurance solutions that empower underserved and marginalized groups to manage risk and build resilience.',
+      link: '/whypeoplechooseus/financial-inclusion',
     },
   ];
 
   const activeTabData = tabs.find((tab) => tab.id === activeTab);
 
-  return (
-    <section className="why-trust-us py-5 py-md-6 position-relative overflow-hidden">
-      <div className="container position-relative">
-        <div className="row align-items-center g-4 g-md-5">
-          <div className="col-lg-6">
-            <div className="d-flex flex-column flex-md-row gap-4">
-              <div>
-                <h3 className="why-trust-us__heading">
-                  <span className="d-block">Why People Trust Us:</span>
-                  <span className="d-block mt-1 why-trust-us__accent">
-                    Tailored Protection, Transparent Policies, Unmatched Care.
-                  </span>
-                </h3>
-                <p className="mt-3 why-trust-us__text">
-                  Choose Star Micro Insurance for personalized coverage...
-                </p>
-              </div>
-              <div className="d-none d-md-block">
-                <img
-                  src="https://nepalmicro.com/site/img/titlepic-1-1.png"
-                  alt="Why Trust Us"
-                  className="rounded shadow-sm why-trust-us__image"
-                />
-              </div>
-            </div>
-          </div>
+  // Helper to split title for last word highlight
+  const renderHighlightedTitle = (title) => {
+    const words = title.split(' ');
+    if (words.length < 2) return title;
+    const lastWord = words.pop();
+    return (
+      <>
+        {words.join(' ')} <br />
+        <span className="text-brand-primary">{lastWord}</span>
+      </>
+    );
+  };
 
-          <div className="col-lg-6">
+  return (
+    <section className="why-choose-us py-5 py-md-6">
+      <div className="container">
+        <div className="row justify-content-center">
+          <div className="col-lg-8 col-xl-7">
+            {/* Logo */}
+            <div className="text-center mb-4">
+              <img
+                src={logo}
+                alt="Star Micro Insurance"
+                className="img-fluid"
+                 style={{ maxHeight: '200px', width: 'auto' }}
+              />
+            </div>
+
+            {/* Tabs */}
             <div className="d-flex flex-wrap justify-content-center gap-2 mb-4">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`why-trust-us__tab-btn ${
+                  className={`why-choose-us__tab-btn d-flex flex-column align-items-center text-center px-3 py-2 ${
                     activeTab === tab.id ? 'active' : ''
                   }`}
+                  style={{
+                    border: '1px solid #dee2e6',
+                    background: activeTab === tab.id ? 'rgba(230, 166, 0, 0.15)' : 'transparent',
+                    color: activeTab === tab.id ? '#e6a600' : '#6c757d',
+                    borderRadius: '0.5rem',
+                    fontWeight: 500,
+                    minWidth: '120px',
+                    fontSize: '0.85rem',
+                    lineHeight: 1.3,
+                  }}
                 >
-                  <span className="fs-5 mb-1">{tab.icon}</span>
-                  <span className="small fw-medium">
-                    {tab.title.split(' ').slice(0, -1).join(' ')}
-                    <br />
-                    <span className="why-trust-us__highlight">{tab.title.split(' ').pop()}</span>
-                  </span>
+                  <i className={`${tab.icon} fs-5 mb-1`}></i>
+                  {renderHighlightedTitle(tab.title)}
                 </button>
               ))}
             </div>
 
-            <div className="why-trust-us__content-card rounded-3 p-4">
+            {/* Content Card */}
+            <div
+              className="why-choose-us__content-card p-4 rounded-3"
+              style={{
+                background: '#f8f9fa',
+                border: '1px solid #dee2e6',
+              }}
+            >
               <div className="d-flex align-items-start gap-3 mb-3">
-                <span className="fs-4">{activeTabData.icon}</span>
-                <h4 className="fw-bold">
-                  {activeTabData.title.split(' ').slice(0, -1).join(' ')}
-                  <br />
-                  <span className="why-trust-us__highlight">{activeTabData.title.split(' ').pop()}</span>
+                <i className={`${activeTabData?.icon || 'bi bi-question'} fs-4 text-brand-primary`}></i>
+                <h4 className="fw-bold mb-0">
+                  {activeTabData ? renderHighlightedTitle(activeTabData.title) : 'Select a feature'}
                 </h4>
               </div>
-              <p className="mb-3 why-trust-us__text-muted">
-                {activeTabData.description}
+              <p className="mb-0 text-muted">
+                {activeTabData?.description || 'Choose a tab above to learn more.'}
               </p>
-              <a
-                href={activeTabData.link}
-                className="why-trust-us__learn-more-btn"
-              >
-                Learn More <i className="bi bi-arrow-right ms-1"></i>
-              </a>
             </div>
           </div>
         </div>

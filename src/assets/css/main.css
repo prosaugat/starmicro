@@ -1,10 +1,7 @@
 /* ===========================================================
-   GLOBAL THEME & RESET (Optimized Combined Version)
+   GLOBAL THEME & RESET
    =========================================================== */
 
-/* =========================
-   CSS Reset & Base
-   ========================= */
 * {
   box-sizing: border-box;
 }
@@ -25,7 +22,7 @@ body {
 }
 
 /* =========================
-   Theme Variables
+   THEME VARIABLES
    ========================= */
 :root {
   /* Brand */
@@ -34,37 +31,28 @@ body {
   /* Backgrounds */
   --bg-primary: #ffffff;
   --bg-secondary: #f8f9fa;
-  --bg-tertiary: #f1f3f5;
   --bg-input: #ffffff;
-  --hover-bg: #f0f0f0;
 
   /* Text */
   --text-primary: #000000;
   --text-secondary: #6c757d;
-  --text-muted: #999999;
 
   /* Borders */
   --border-color: #dee2e6;
 
   /* Accents & Links */
   --accent: var(--brand-primary);
-  --link-color: var(--accent);
 
   /* Buttons */
   --btn-primary-bg: var(--brand-primary);
   --btn-primary-color: #000000;
-  --btn-hover-transform: scale(1.02);
 }
 
 /* =========================
-   Utility Classes
+   UTILITY CLASSES
    ========================= */
 .text-accent {
   color: var(--accent) !important;
-}
-
-.text-muted {
-  color: var(--text-secondary) !important;
 }
 
 .btn-accent {
@@ -83,7 +71,7 @@ body {
   box-shadow: 0 4px 12px rgba(230, 166, 0, 0.3);
 }
 
-/* Ensure Bootstrap form controls respect theme */
+/* Bootstrap Form Controls */
 .form-control,
 .form-select {
   background-color: var(--bg-input) !important;
@@ -91,12 +79,8 @@ body {
   border-color: var(--border-color) !important;
 }
 
-/* ===========================================================
-   COMPONENT STYLES
-   =========================================================== */
-
 /* =========================
-   Claim Form
+   CLAIM FORM
    ========================= */
 .claim-form {
   background-color: var(--bg-secondary);
@@ -124,16 +108,12 @@ body {
   opacity: 1;
 }
 
-.claim-form__help-text,
-.claim-form__note {
-  color: var(--text-secondary);
-  font-size: 0.875em;
-}
-
 .claim-form__note {
   display: block;
   text-align: center;
   margin-top: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875em;
 }
 
 .claim-form__submit-btn,
@@ -152,67 +132,43 @@ body {
 
 .claim-form__submit-btn:hover,
 .contact-form__submit-btn:hover {
-  transform: var(--btn-hover-transform);
+  transform: scale(1.02);
 }
 
 /* =========================
-   Footer - 2025 Modern UI
+   FOOTER - DARK THEME
    ========================= */
-
 .footer {
-  background-color: #e5e5e5c4; /* Deep olive gold */
-  color: var(--text-primary);
-  padding: 3rem 0 2rem;
+  padding: 1.5rem 0;
 }
 
 .footer__slogan {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  max-width: 300px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+  color: #f0f0f0;
+}
+
+.footer__bottom {
+  font-size: 0.85rem;
+  color: #aaa;
+  text-align: center;
+  padding: 0.5rem 0;
 }
 
 .footer__link {
-  color: var(--accent);
+  color: #e6a600;
   text-decoration: none;
   font-size: 0.95rem;
   transition: all 0.2s ease;
 }
 
 .footer__link:hover {
-  color: var(--accent);
+  color: #ffcc00;
   text-decoration: underline;
   transform: translateX(2px);
 }
 
-/* Officer Cards */
-.footer__officer-card {
-  background-color: white;
-  border: 1px solid rgba(230, 166, 0, 0.15);
-  color: var(--text-primary);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border-radius: 0.5rem;
-}
-
-.footer__officer-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  border-color: var(--accent);
-}
-
-.footer__officer-img {
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 0 4px rgba(230, 166, 0, 0.1);
-}
-
-.footer__officer-title {
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-/* Social Buttons */
 .footer__social-btn {
   width: 40px;
   height: 40px;
@@ -220,104 +176,160 @@ body {
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid #e6a600;
+  color: #e6a600;
   transition: all 0.2s ease;
   border-radius: 50%;
   font-size: 1rem;
   text-decoration: none;
-  box-shadow: 0 0 0 0 rgba(230, 166, 0, 0);
 }
 
 .footer__social-btn:hover {
-  background-color: var(--accent);
-  color: var(--text-primary);
+  background-color: #e6a600;
+  color: #000000;
   box-shadow: 0 0 0 4px rgba(230, 166, 0, 0.2);
   transform: scale(1.1);
 }
 
-/* Divider */
-.footer__divider {
-  border-color: rgba(255, 255, 255, 0.1);
-  margin: 2rem auto;
-  max-width: 80%;
+/* =========================
+   COMPACT OFFICER CARD
+   ========================= */
+.officer-card-full {
+  display: flex;
+  align-items: stretch;
+  background-color: transparent;
+  border: 1px solid rgba(230, 166, 0, 0.15);
+  border-radius: 0.4rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: auto;
+  width: 100%;
+  max-width: 360px;
 }
 
-/* Bottom Text */
-.footer__bottom {
-  color: var(--text-secondary);
+.officer-card-full:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  border-color: #e6a600;
+}
+
+.officer-card-full .officer-image-col {
+  flex: 0 0 90px;
+  background-color: #fafafa;
+  overflow: hidden;
+}
+
+.officer-card-full .officer-image-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-right: 1px solid rgba(230, 166, 0, 0.15);
+}
+
+.officer-card-full .officer-info-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 0.825rem;
+}
+
+.officer-card-full .footer__officer-title {
+  color: #e6a600;
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin-bottom: 0.15rem;
+}
+
+.officer-card-full .card-title {
   font-size: 0.9rem;
-  text-align: center;
+  font-weight: bold;
+  margin: 0.1rem 0;
+  color: #f0f0f0;
 }
 
-/* Responsive Adjustments */
+.officer-card-full .card-text {
+  margin: 0.1rem 0;
+  color: #bbb;
+  font-size: 0.75rem;
+}
+
+.officer-card-full .contact-info {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+  color: #bbb;
+  font-size: 0.75rem;
+}
+
+.officer-card-full .contact-info i {
+  color: #e6a600;
+  font-size: 0.8rem;
+}
+
+/* =========================
+   RESPONSIVE OFFICER CARD
+   ========================= */
 @media (max-width: 767.98px) {
-  .footer__slogan {
-    text-align: center;
-    max-width: 100%;
+  .officer-card-full {
+    flex-direction: column;
   }
 
-  .footer__officer-card {
-    margin-bottom: 1rem;
+  .officer-card-full .officer-image-col {
+    flex: 0 0 80px;
+    height: 80px;
+    border-right: none;
+    border-bottom: 1px solid rgba(230, 166, 0, 0.15);
   }
 
-  .footer__bottom {
-    text-align: center;
-  }
-
-  .footer__social-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 0.9rem;
+  .officer-card-full .officer-info-col {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
   }
 }
 
 /* =========================
-   Info Card
+   DARK FOOTER THEME
    ========================= */
-.info-card {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  padding: 1.5rem;
-  border-radius: 1rem;
-  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-  margin-bottom: 1rem;
-  border: 1px solid var(--border-color);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-  min-height: 140px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.footer-dark {
+  background-color: #121212 !important;
+  color: #f0f0f0 !important;
 }
 
-.info-card:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-color: var(--accent);
+.footer-dark hr {
+  border-color: #333 !important;
+}
+
+.footer-dark .border-warning {
+  border-color: #e6a600 !important;
+}
+
+/* =========================
+   INFO CARD (if used elsewhere)
+   ========================= */
+.info-card {
+  background-color: transparent;
+  color: #f0f0f0;
+  padding: 1rem;
+  border: 1px solid #333;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
 }
 
 .info-card__title {
-  color: var(--accent);
-  font-size: 1.25rem;
+  color: #e6a600;
   font-weight: bold;
   margin-bottom: 0.25rem;
 }
 
-.info-card__location {
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
-}
-
-.info-card__link {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.info-card__link:hover {
-  text-decoration: underline;
-}
-
+/* Rest of your styles (navbar, hero, etc.) remain unchanged below... */
 /* =========================
-   Dropdown Content
+   DROPDOWN CONTENT
    ========================= */
 .dropdown-content {
   background-color: var(--bg-primary);
@@ -363,7 +375,7 @@ body {
 }
 
 /* =========================
-   Company Dropdown
+   COMPANY DROPDOWN
    ========================= */
 .company-dropdown-content {
   background-color: var(--bg-primary);
@@ -380,9 +392,6 @@ body {
   background-color: var(--bg-primary) !important;
 }
 
-/* =========================
-   Company Dropdown - 4-Column Layout
-   ========================= */
 .company-dropdown-content .col-md-3 {
   display: flex;
   flex-direction: column;
@@ -392,7 +401,6 @@ body {
   flex-grow: 1;
 }
 
-/* Line clamp utility */
 .line-clamp-3 {
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -401,7 +409,6 @@ body {
   text-overflow: ellipsis;
 }
 
-/* Button style */
 .company-dropdown-content .btn.btn-link {
   padding: 0;
   font-size: 0.75rem;
@@ -443,8 +450,9 @@ body {
     --bs-gutter-y: 0.5rem;
   }
 }
+
 /* =========================
-   Products Dropdown
+   PRODUCTS DROPDOWN
    ========================= */
 .products-dropdown-content {
   background-color: var(--bg-primary);
@@ -508,7 +516,7 @@ body {
 }
 
 /* =========================
-   Navbar
+   NAVBAR
    ========================= */
 .navbar-header,
 .navbar-main {
@@ -516,19 +524,19 @@ body {
 }
 
 .navbar-top-bar {
-   background-color: #343a40; /* Dark grey */
+  background-color: #343a40;
   color: white;
 }
+
 .navbar-top-bar .navbar-contact-item {
   color: white;
   font-size: 0.875rem;
 }
 
 .navbar-top-bar .navbar-contact-item i {
-  color: var(--accent); /* Keeps icon accent color */
+  color: var(--accent);
 }
 
-/* Optional: Add subtle hover effect */
 .navbar-top-bar .navbar-contact-item:hover {
   color: var(--accent);
 }
@@ -536,6 +544,7 @@ body {
 .navbar-top-bar .navbar-contact-item:hover i {
   color: var(--accent);
 }
+
 .navbar-contact-item i {
   color: var(--accent);
 }
@@ -559,7 +568,7 @@ body {
 }
 
 /* =========================
-   Why Choose Us Section
+   WHY CHOOSE US SECTION
    ========================= */
 .why-choose-us {
   background-color: var(--bg-secondary);
@@ -591,9 +600,6 @@ body {
   line-height: 1.6;
 }
 
-/* =========================
-   Milestones
-   ========================= */
 .why-choose-us .display-6 {
   font-size: 2.5rem;
   font-weight: bold;
@@ -605,19 +611,16 @@ body {
   font-size: 0.875rem;
 }
 
-/* =========================
-   Tab Buttons
-   ========================= */
 .why-choose-us__tab-btn {
   min-width: 90px;
   padding: 0.5rem 0.75rem;
   background: transparent;
-  border: 1px solid var(--border-color); /* ✅ Consistent border color */
-  color: var(--text-secondary); /* ✅ Consistent text color */
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
   cursor: pointer;
   border-radius: 0.5rem;
   display: flex;
-  flex-direction: column;  
+  flex-direction: column;
   align-items: center;
   transition: all 0.2s ease;
 }
@@ -625,12 +628,9 @@ body {
 .why-choose-us__tab-btn.active {
   background-color: rgba(230, 166, 0, 0.15);
   border-color: var(--accent);
-  color: var(--accent); /* ✅ Active tab text is accent color */
+  color: var(--accent);
 }
 
-/* =========================
-   Content Card
-   ========================= */
 .why-choose-us__content-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -638,26 +638,16 @@ body {
 }
 
 .why-choose-us__text-muted {
-  /* color: var(--text-secondary); */
   color: black;
   font-size: 0.875rem;
-  font-weight: bolder ;
-  
+  font-weight: bolder;
 }
 
-
-
-/* =========================
-   Highlight Text
-   ========================= */
 .why-choose-us__highlight {
-  color: var(--accent); /* ✅ Consistent with active tab color */
+  color: var(--accent);
   font-weight: bold;
 }
 
-/* =========================
-   Why Choose Us - Logo
-   ========================= */
 .why-choose-us .logo {
   max-height: 80px;
   width: auto;
@@ -665,9 +655,7 @@ body {
   display: block;
 }
 
-/* =========================
-   Responsive
-   ========================= */
+/* Responsive: Tablet */
 @media (max-width: 992px) {
   .why-choose-us .col-lg-6 {
     flex: 0 0 100%;
@@ -684,6 +672,7 @@ body {
   }
 }
 
+/* Mobile */
 @media (max-width: 576px) {
   .why-choose-us .row.g-4 {
     --bs-gutter-x: 0.5rem;
@@ -700,7 +689,7 @@ body {
 }
 
 /* =========================
-   Hero Section
+   HERO SECTION
    ========================= */
 .hero-section {
   background-color: var(--bg-secondary);
@@ -733,9 +722,7 @@ body {
   color: var(--text-secondary);
 }
 
-/* =========================
-   Hero Slider
-   ========================= */
+/* Hero Slider */
 .hero-slider {
   position: relative;
   height: 100vh;
@@ -806,9 +793,7 @@ body {
   box-shadow: 0 4px 12px rgba(230, 166, 0, 0.3);
 }
 
-/* =========================
-   Hero Action Pill Buttons
-   ========================= */
+/* Hero Action Pill Buttons */
 .hero-action-pill {
   display: inline-flex;
   align-items: center;
@@ -817,7 +802,7 @@ body {
   padding: 0.75rem 1.5rem;
   background-color: var(--accent);
   color: var(--text-primary);
-  border-radius: 50rem; /* Pill shape */
+  border-radius: 50rem;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -829,7 +814,7 @@ body {
 .hero-action-pill:hover {
   background-color: var(--accent);
   color: var(--text-primary);
-  transform: translateY(-3px) scale(1.03); /* Subtle lift */
+  transform: translateY(-3px) scale(1.03);
   box-shadow: 0 6px 16px rgba(230, 166, 0, 0.25);
   text-decoration: none;
 }
@@ -850,15 +835,32 @@ body {
     align-items: center;
     gap: 0.75rem;
   }
-  
+
   .hero-action-pill {
     width: 100%;
     max-width: 300px;
     justify-content: center;
   }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-slide-title {
+    font-size: 1.75rem;
+  }
+
+  .dropdown-content {
+    padding: 1.5rem;
+  }
+
+  .footer {
+    padding: 2rem 0 1rem;
+  }
 }
+
 /* =========================
-   Image Card with Bio Overlay
+   IMAGE CARD WITH BIO OVERLAY
    ========================= */
 .image-card-container {
   position: relative;
@@ -885,13 +887,20 @@ body {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
-  border-radius: 0.375rem; /* match Bootstrap card */
+  border-radius: 0.375rem;
 }
 
 .bio-overlay .bio-content {
   text-align: center;
 }
-
+.bio-overlay .bio-text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-y: auto; /* Optional: add scrollbar if too long */
+  padding: 0.5rem 0;
+  text-align: left; /* Left align for readability */
+}
 .bio-overlay h5,
 .bio-overlay p {
   margin: 0.4rem 0;
@@ -912,20 +921,272 @@ body {
   transform: scale(1.02);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
-/* ===========================================================
-   Responsive Adjustments
-   =========================================================== */
+
+/* =========================
+   RESPONSIVE ADJUSTMENTS (GLOBAL)
+   ========================= */
+@media (max-width: 767.98px) {
+  .footer__slogan {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .footer__officer-card {
+    margin-bottom: 1rem;
+  }
+
+  .footer__bottom {
+    text-align: center;
+  }
+
+  .footer__social-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+}
+/* =========================
+   TEAM SLIDER
+   ========================= */
+.team-slider {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.075);
+  height: 50cap
+}
+
+.carousel-item {
+  height: 100%;
+}
+
+.team-slide-bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  /* No filter — keep image clean and bright */
+}
+
+.team-slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)); /* Soft dark overlay for text contrast */
+  pointer-events: none;
+}
+
+.carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: transparent;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+  text-align: justify;
+  max-width: 30%;
+  padding: 0 1rem;
+}
+
+.team-slide-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 1rem 2rem;
+  
+  border-radius: 0.5rem;
+  display: inline-block;
+}
+
+/* Controls */
+.carousel-control-prev,
+.carousel-control-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: none;
+  display: flex;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  background-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 20px;
+  height: 20px;
+  background-image: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+}
+.carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(230, 166, 0, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-indicators button.active {
+  background-color: var(--accent);
+  width: 12px;
+  height: 12px;
+}
+/* Compact Officer Card - Footer */
+.officer-card-full {
+  height: auto;
+  max-width: 360px;
+  border-radius: 0.4rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(230, 166, 0, 0.1);
+}
+
+.officer-card-full .officer-image-col {
+  flex: 0 0 90px; /* Reduced from 180px → 90px */
+  background-color: #fafafa;
+}
+
+.officer-card-full .officer-info-col {
+  padding: 0.6rem 0.9rem; /* Reduced padding */
+  font-size: 0.825rem;
+  justify-content: center;
+}
+
+.officer-card-full .footer__officer-title {
+  font-size: 0.8rem;
+  margin-bottom: 0.15rem;
+}
+
+.officer-card-full .card-title {
+  font-size: 0.9rem;
+  margin: 0.1rem 0;
+  line-height: 1.3;
+}
+
+.officer-card-full .card-text {
+  font-size: 0.75rem;
+  margin: 0.1rem 0;
+  color: var(--text-secondary);
+}
+
+.officer-card-full .contact-info {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  gap: 0.3rem;
+}
+@media (max-width: 767.98px) {
+  .officer-card-full .officer-image-col {
+    flex: 0 0 80px;
+  }
+  .officer-card-full .officer-info-col {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+.product-page .product-page {
+  background-color: var(--bg-secondary);
+  padding: 3rem 0;
+}
+
+.product-page h1 {
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.product-page h4 {
+  color: var(--accent);
+  margin-top: 1.5rem;
+}
+
+.product-page ul {
+  padding-left: 1.5rem;
+}
+
+.product-page li {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+.action-btn-container {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1030; /* Above most content */
+}
+
+.action-btn-tab {
+  display: flex;
+  text-decoration: none;
+  color: #fff;
+  background: var(--accent); /* Bootstrap primary */
+  border-radius: 24px 0 0 24px;
+  overflow: hidden;
+  height: 48px;
+  align-items: center;
+  transition: width 0.3s ease, background-color 0.2s;
+  width: 48px; /* Only icon visible */
+  white-space: nowrap;
+  box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+}
+
+.action-btn-tab:hover {
+  width: 220px; /* Full width on hover */
+  background-color: var(--accent); /* Slightly darker on hover */
+}
+
+.action-btn-icon-only,
+.action-btn-full {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 100%;
+}
+
+.action-btn-icon-only {
+  justify-content: center;
+}
+
+.action-btn-full {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.action-btn-tab:hover .action-btn-full {
+  opacity: 1;
+  visibility: visible;
+}
+
+.action-btn-tab:hover .action-btn-icon-only {
+  opacity: 0;
+  visibility: hidden;
+}
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: 1.75rem;
-  }
-  .hero-slide-title {
-    font-size: 1.75rem;
-  }
-  .dropdown-content {
-    padding: 1.5rem;
-  }
-  .footer {
-    padding: 2rem 0 1rem;
+  .action-btn-container {
+    display: none;
   }
 }
