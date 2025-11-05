@@ -11,7 +11,7 @@ const Footer = () => {
     { name: 'Our Team', href: '/team' },
     { name: 'Products', href: '/products' },
     { name: 'Branches', href: '/branches' },
-    { name: 'Claims', href: '/claims' },
+    { name: 'Claims', href: '/claim' },
     { name: 'Career', href: '/career' },
     { name: 'Contact', href: '/contact' },
   ];
@@ -26,7 +26,7 @@ const Footer = () => {
           {/* ===== LEFT: Logo + Tagline ===== */}
           <div className="col-lg-4 col-md-12">
             <img src={logo} alt="Star Micro Insurance" height="50%" className="mb-3" />
-            <h2 className="h5 fw-normal text-black mb-2">Star Microinsurance Company Ltd.</h2>
+            <h2 className="h5 fw-normal text-white mb-2">Star Microinsurance Company Ltd.</h2>
             <p className="footer__slogan">
                Star Micro Insurance is committed to securing your future. Providing reliable and affordable insurance solutions with trust and care.
             </p>
@@ -36,7 +36,7 @@ const Footer = () => {
           <div className="col-lg-4 col-md-6">
             <div className="row">
               <div className="col-6">
-                <h4 className="h6 mb-2 text-black">Quick Links</h4>
+                <h4 className="h6 mb-2 text-white">Quick Links</h4>
                 <ul className="list-unstyled mb-0">
                   {quickLinks.slice(0, 4).map((link, index) => (
                     <li key={index} className="mb-1">
@@ -46,7 +46,7 @@ const Footer = () => {
                 </ul>
               </div>
               <div className="col-6">
-                <h4 className="h6 mb-2 text-black">Company</h4>
+                <h4 className="h6 mb-2 text-white">Company</h4>
                 <ul className="list-unstyled mb-0">
                   {quickLinks.slice(4).map((link, index) => (
                     <li key={index} className="mb-1">

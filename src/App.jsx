@@ -2,10 +2,9 @@
 import { useEffect } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import AOS from 'aos';
-import 'aos/dist/aos.css'; // 👈 Don't forget this!
-// import './assets/css/style.css';
+import 'aos/dist/aos.css'; 
 import './assets/css/main.css';
-// import './index.css';
+import './assets/css/responsive.css';
 import AppRouter from './routes/AppRouter';
 
 function App() {

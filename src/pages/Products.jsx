@@ -4,31 +4,36 @@ import ProductCard from '../components/ProductCard';
 const Products = () => {
   const products = [
     {
-      title: 'Motor Insurance',
-      icon: 'car',
-      description: 'Comprehensive or third-party coverage for private vehicles against accidents, theft, fire, and natural disasters.'
+      "title": "Motor Insurance",
+      "icon": "fa-car",
+      "description": "Affordable coverage for  vehicles against accidents, theft, fire, and natural disasters.",
+      path: "/products/motor-insurance"
     },
     {
-      title: 'Property Micro Insurance',
-      icon: 'home',
-      description: 'Safeguards homes, shops, and small businesses from fire, flood, earthquake, and burglary.'
+      "title": "Property Micro Insurance",
+      "icon": "fa-home",
+      "description": "Protects homes, shops & small businesses from fire, flood, earthquake, and burglary.",
+      path: "/products/property-micro-insurance"
     },
     {
-      title: 'Burglary Insurance',
-      icon: 'lock',
-      description: 'Covers loss of goods due to burglary or housebreaking for homes, shops, and warehouses.'
+      "title": "Burglary Insurance",
+      "icon": "fa-lock",
+      "description": "Covers loss from burglary or housebreaking — ideal for homes, shops, and warehouses.",
+      path: "/products/burglary-insurance"
     },
     {
-      title: 'Accident Insurance',
-      icon: 'shield',
-      description: 'Provides financial support for accidental death, disability, and medical expenses.'
+      "title": "Accident Insurance",
+      "icon": "fa-shield",
+      "description": "Financial support for accidental death, disability, or medical costs — simple & fast.",
+      path: "/products/accident-insurance"
     },
     {
-      title: 'Marine Cargo Insurance',
-      icon: 'ship',
-      description: 'Protects goods in transit by sea, air, or land against damage, theft, and natural risks.'
+      "title": "Marine Cargo Insurance",
+      "icon": "fa-ship",
+      "description": "Secure goods in transit — protects against damage, theft, or natural risks by sea, air, or land.",
+      path: "/products/marine-cargo-insurance"
     }
-  ];
+  ]
 
   // Split into two rows: first 3, next 2
   const firstRow = products.slice(0, 3);

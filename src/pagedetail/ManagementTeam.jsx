@@ -3,8 +3,10 @@ import ceo from '../assets/images/management/CEO.jpg';
 import dceo from '../assets/images/management/DCEO.jpg';
 import gm from '../assets/images/management/GM.jpg';
 import ImageCard from '../ui/ImageCard';
-import TeamSlider from '../components/TeamSlider';
-const ManagementTeam = () => {
+import TeamSlider from '../components/TeamSlider'; // Keep the import
+
+// Add 'showSlider' prop, defaulting to true
+const ManagementTeam = ({ showSlider = true }) => {
   const info = [
     {
       image: ceo,
@@ -28,8 +30,9 @@ const ManagementTeam = () => {
 
   return (
     <div className="container py-4">
-      <TeamSlider />
-       <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Leadership Team</h2>      
+      {/* Conditionally render the slider */}
+      {showSlider && <TeamSlider />}
+       <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Leadership Team</h2>
       <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
         {info.map((member, index) => (
           <div className="col" key={index}>

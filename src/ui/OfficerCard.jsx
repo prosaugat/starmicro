@@ -21,7 +21,7 @@ const OfficerCard = ({ image, name, position, contactNo, title }) => {
         <div className="footer__officer-title">{title}</div>
         <h5 className="card-title">{name}</h5>
         <p className="card-text">{position}</p>
-        <div className="contact-info">
+        <div className="contact-info large">
           <i className="fas fa-phone"></i>
           <span>{contactNo}</span>
         </div>

@@ -271,26 +271,6 @@ body {
   font-size: 0.8rem;
 }
 
-/* =========================
-   RESPONSIVE OFFICER CARD
-   ========================= */
-@media (max-width: 767.98px) {
-  .officer-card-full {
-    flex-direction: column;
-  }
-
-  .officer-card-full .officer-image-col {
-    flex: 0 0 80px;
-    height: 80px;
-    border-right: none;
-    border-bottom: 1px solid rgba(230, 166, 0, 0.15);
-  }
-
-  .officer-card-full .officer-info-col {
-    padding: 0.5rem 0.8rem;
-    font-size: 0.8rem;
-  }
-}
 
 /* =========================
    DARK FOOTER THEME
@@ -425,31 +405,6 @@ body {
   border-bottom: 1px solid var(--accent);
 }
 
-/* Responsive: Tablet */
-@media (max-width: 992px) {
-  .company-dropdown-content .col-md-3 {
-    flex: 0 0 50%;
-    max-width: 50%;
-    margin-bottom: 1rem;
-  }
-  .company-dropdown-content .info-card {
-    min-height: auto;
-  }
-}
-
-/* Mobile */
-@media (max-width: 576px) {
-  .company-dropdown-content .col-md-3 {
-    flex: 0 0 100%;
-    max-width: 100%;
-  }
-  .company-dropdown-content .info-card {
-    min-height: auto;
-  }
-  .company-dropdown-content .row.g-3 {
-    --bs-gutter-y: 0.5rem;
-  }
-}
 
 /* =========================
    PRODUCTS DROPDOWN
@@ -510,11 +465,23 @@ body {
   transition: color 0.2s ease;
 }
 
+/* Product Card Hover Effects */
 .product-card:hover i,
-.product-card:hover .products-dropdown__product-title {
+.product-card:hover .products-dropdown__product-title,
+.product-card:hover .btn-outline-secondary {
   color: var(--accent) !important;
 }
 
+.product-card:hover .btn-outline-secondary {
+  border-color: var(--accent) !important;
+  background-color: rgba(230, 166, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+/* Ensure normal state has consistent style */
+.product-card .btn-outline-secondary {
+  transition: all 0.2s ease;
+}
 /* =========================
    NAVBAR
    ========================= */
@@ -522,7 +489,6 @@ body {
 .navbar-main {
   background-color: var(--bg-primary);
 }
-
 .navbar-top-bar {
   background-color: #343a40;
   color: white;
@@ -565,6 +531,17 @@ body {
   max-width: 1200px;
   z-index: 1050;
   margin: 0 auto;
+}
+/* Hover effect for navbar links */
+.navbar-main .nav-link:hover,
+.navbar-main .nav-link:focus {
+  color: var(--accent) !important;
+  transition: color 0.2s ease;
+}
+
+/* Ensure dropdown trigger (Company/Products) also changes on hover */
+.navbar-main .nav-item > span.nav-link:hover {
+  color: var(--accent) !important;
 }
 
 /* =========================
@@ -654,40 +631,6 @@ body {
   margin: 0 auto 1rem;
   display: block;
 }
-
-/* Responsive: Tablet */
-@media (max-width: 992px) {
-  .why-choose-us .col-lg-6 {
-    flex: 0 0 100%;
-    max-width: 100%;
-  }
-  .why-choose-us h3 {
-    font-size: 1.75rem;
-  }
-  .why-choose-us h4 {
-    font-size: 1.25rem;
-  }
-  .why-choose-us .display-6 {
-    font-size: 2rem;
-  }
-}
-
-/* Mobile */
-@media (max-width: 576px) {
-  .why-choose-us .row.g-4 {
-    --bs-gutter-x: 0.5rem;
-  }
-  .why-choose-us .col-4 {
-    flex: 0 0 50%;
-    max-width: 50%;
-  }
-  .why-choose-us__tab-btn {
-    min-width: auto;
-    padding: 0.5rem;
-    font-size: 0.75rem;
-  }
-}
-
 /* =========================
    HERO SECTION
    ========================= */
@@ -828,37 +771,6 @@ body {
   transform: scale(1.1);
 }
 
-/* Responsive: Mobile */
-@media (max-width: 768px) {
-  .hero-action-buttons-below {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .hero-action-pill {
-    width: 100%;
-    max-width: 300px;
-    justify-content: center;
-  }
-
-  .hero-title {
-    font-size: 1.75rem;
-  }
-
-  .hero-slide-title {
-    font-size: 1.75rem;
-  }
-
-  .dropdown-content {
-    padding: 1.5rem;
-  }
-
-  .footer {
-    padding: 2rem 0 1rem;
-  }
-}
-
 /* =========================
    IMAGE CARD WITH BIO OVERLAY
    ========================= */
@@ -922,29 +834,7 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* =========================
-   RESPONSIVE ADJUSTMENTS (GLOBAL)
-   ========================= */
-@media (max-width: 767.98px) {
-  .footer__slogan {
-    text-align: center;
-    max-width: 100%;
-  }
 
-  .footer__officer-card {
-    margin-bottom: 1rem;
-  }
-
-  .footer__bottom {
-    text-align: center;
-  }
-
-  .footer__social-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 0.9rem;
-  }
-}
 /* =========================
    TEAM SLIDER
    ========================= */
@@ -1094,15 +984,7 @@ body {
   font-size: 0.75rem;
   gap: 0.3rem;
 }
-@media (max-width: 767.98px) {
-  .officer-card-full .officer-image-col {
-    flex: 0 0 80px;
-  }
-  .officer-card-full .officer-info-col {
-    padding: 0.5rem 0.8rem;
-    font-size: 0.8rem;
-  }
-}
+
 
 .product-page .product-page {
   background-color: var(--bg-secondary);
@@ -1185,8 +1067,23 @@ body {
   opacity: 0;
   visibility: hidden;
 }
-@media (max-width: 768px) {
-  .action-btn-container {
-    display: none;
-  }
+/* Hero Slider Navigation Icons */
+.hero-slider-nav .hero-nav-btn {
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 1px solid #ddd;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.hero-slider-nav .hero-nav-btn:hover,
+.hero-slider-nav .hero-nav-btn.active {
+  background-color: var(--accent);
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.hero-slider-nav .hero-nav-btn.active i {
+  color: var(--text-primary) !important;
 }

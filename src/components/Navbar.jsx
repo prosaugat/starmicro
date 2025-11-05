@@ -12,12 +12,24 @@ const Navbar = () => {
   const companyTimeoutRef = useRef(null);
   const productsTimeoutRef = useRef(null);
 
+  // Cleanup timeouts on unmount
   useEffect(() => {
     return () => {
       if (companyTimeoutRef.current) clearTimeout(companyTimeoutRef.current);
       if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
     };
   }, []);
+
+  const closeAllMenus = () => {
+    setIsMobileMenuOpen(false);
+    setIsCompanyOpen(false);
+    setIsProductsOpen(false);
+  };
+const handleDropdownLinkClick = () => {
+  setIsCompanyOpen(false);
+  setIsProductsOpen(false);
+  setIsMobileMenuOpen(false);
+};
 
   const handleCompanyMouseEnter = () => {
     if (companyTimeoutRef.current) clearTimeout(companyTimeoutRef.current);
@@ -37,6 +49,23 @@ const Navbar = () => {
     productsTimeoutRef.current = setTimeout(() => setIsProductsOpen(false), 300);
   };
 
+  // Desktop nav items (shared structure)
+  const desktopNavItems = [
+    { label: 'Home', to: '/', isDropdown: false },
+    { label: 'Company', isDropdown: true, type: 'company' },
+    { label: 'Products', isDropdown: true, type: 'products' },
+    { label: 'Blogs', to: '/blog', isDropdown: false },
+    { label: 'Downloads', to: '/downloads', isDropdown: false },
+    { label: 'FAQ', to: '/faq', isDropdown: false },
+    { label: 'Contact', to: '/contact', isDropdown: false },
+  ];
+const productLinks = [
+  { to: '/products/motor-insurance', label: 'Motor Insurance' },
+  { to: '/products/property-micro-insurance', label: 'Property Micro Insurance' },
+  { to: '/products/burglary-insurance', label: 'Burglary Insurance' },
+  { to: '/products/accident-insurance', label: 'Accident Insurance' },
+  { to: '/products/marine-cargo-insurance', label: 'Marine Cargo Insurance' },
+];
   return (
     <header className="navbar-header sticky-top shadow-sm">
       {/* Top Bar - Desktop only */}
@@ -64,184 +93,172 @@ const Navbar = () => {
       {/* Main Navigation */}
       <nav className="navbar-main navbar navbar-expand-lg container py-2">
         <div className="container-fluid">
-          <Link className="navbar-brand" to="/" onClick={() => setIsMobileMenuOpen(false)}>
-            <img src={logo} alt="Star Micro Insurance" height="40" className="d-inline-block align-text-top" />
+          <Link className="navbar-brand" to="/" onClick={closeAllMenus}>
+            <img
+              src={logo}
+              alt="Star Micro Insurance"
+              height="40"
+              className="d-inline-block align-text-top"
+            />
           </Link>
 
           <button
-            className="navbar-toggler"
+            className="navbar-toggler d-lg-none"
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-controls="navbarNav"
-            aria-expanded={isMobileMenuOpen}
             aria-label="Toggle navigation"
           >
             <span className="navbar-toggler-icon"></span>
           </button>
 
-          <div
-            className={`navbar-collapse ${isMobileMenuOpen ? 'show' : ''}`}
-            id="navbarNav"
-            style={{ display: isMobileMenuOpen ? 'block' : 'none' }}
-          >
+          {/* DESKTOP NAVIGATION — hidden on mobile */}
+          <div className="navbar-collapse d-none d-lg-block">
             <ul className="navbar-nav ms-auto align-items-lg-center gap-3">
-              <li className="nav-item">
-                <Link className="nav-link" to="/" onClick={() => setIsMobileMenuOpen(false)}>
-                  Home
-                </Link>
-              </li>
-
-              <li className="nav-item">
-                <a
-                  className="nav-link text-nowrap"
-                  href="#"
-                  onMouseEnter={handleCompanyMouseEnter}
-                  onMouseLeave={handleCompanyMouseLeave}
-                >
-                  Company
-                </a>
-                {isCompanyOpen && (
-                  <div
-                    className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[900px]"
-                    onMouseEnter={handleCompanyMouseEnter}
-                    onMouseLeave={handleCompanyMouseLeave}
-                  >
-                    <CompanyDropdownContent />
-                  </div>
-                )}
-              </li>
-
-              <li className="nav-item">
-                <a
-                  className="nav-link text-nowrap"
-                  href="#"
-                  onMouseEnter={handleProductsMouseEnter}
-                  onMouseLeave={handleProductsMouseLeave}
-                >
-                  Products
-                </a>
-                {isProductsOpen && (
-                  <div
-                    className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2"
-                    onMouseEnter={handleProductsMouseEnter}
-                    onMouseLeave={handleProductsMouseLeave}
-                  >
-                    <ProductsDropdownContent />
-                  </div>
-                )}
-              </li>
-
-              <li className="nav-item">
-                <Link className="nav-link" to="/blog" onClick={() => setIsMobileMenuOpen(false)}>
-                  Blogs
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/downloads" onClick={() => setIsMobileMenuOpen(false)}>
-                  Downloads
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/faq" onClick={() => setIsMobileMenuOpen(false)}>
-                  FAQ
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                  Contact
-                </Link>
-              </li>
+              {desktopNavItems.map((item, index) => {
+                if (item.isDropdown) {
+                  return (
+                    <li className="nav-item" key={item.label}>
+                      <span
+                        className="nav-link text-nowrap"
+                        onMouseEnter={
+                          item.type === 'company'
+                            ? handleCompanyMouseEnter
+                            : handleProductsMouseEnter
+                        }
+                        onMouseLeave={
+                          item.type === 'company'
+                            ? handleCompanyMouseLeave
+                            : handleProductsMouseLeave
+                        }
+                        style={{ cursor: 'pointer' }}
+                      >
+                        {item.label}
+                      </span>
+                      {item.type === 'company' && isCompanyOpen && (
+                        <div
+                          className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[1200px]"
+                          onMouseEnter={handleCompanyMouseEnter}
+                          onMouseLeave={handleCompanyMouseLeave}
+                        >
+                         <CompanyDropdownContent onLinkClick={handleDropdownLinkClick} />
+                        </div>
+                      )}
+                      {item.type === 'products' && isProductsOpen && (
+                        <div
+                          className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2"
+                          onMouseEnter={handleProductsMouseEnter}
+                          onMouseLeave={handleProductsMouseLeave}
+                        >
+                          <ProductsDropdownContent onLinkClick={handleDropdownLinkClick} />
+                        </div>
+                      )}
+                    </li>
+                  );
+                }
+                return (
+                  <li className="nav-item" key={item.to}>
+                    <Link className="nav-link" to={item.to} onClick={closeAllMenus}>
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
       </nav>
+ 
+     {/* MOBILE MENU — ONLY FOR SMALL SCREENS */}
+{isMobileMenuOpen && (
+  <div className="navbar-mobile-menu d-lg-none border-top p-4">
+    <div className="vstack gap-3">
+      <Link to="/" className="navbar-mobile-link" onClick={closeAllMenus}>
+        Home
+      </Link>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="navbar-mobile-menu d-lg-none border-top p-4">
-          <div className="vstack gap-3">
-            <Link to="/" className="navbar-mobile-link" onClick={() => setIsMobileMenuOpen(false)}>
-              Home
-            </Link>
+      {/* Company Section — no <li> */}
+      <div>
+        <button
+          className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
+          onClick={() => setIsCompanyOpen(!isCompanyOpen)}
+        >
+          Company
+          <i className={`fa ${isCompanyOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
+        </button>
+        {isCompanyOpen && (
+          <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
+            {[
+              { to: '/about', label: 'About Us' },
+              { to: '/pagedetail/mission-vision', label: 'Mission & Vision' },
+              { to: '/pagedetail/board-of-directors', label: 'Board of Directors' },
+              { to: '/pagedetail/management-team', label: 'Management Team' },
+              { to: '/pagedetail/department-head', label: 'Department Head' },
+              { to: '/pagedetail/province-head', label: 'Province Head' },
+            ].map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className="navbar-mobile-sublink d-block py-1"
+                  onClick={closeAllMenus}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
-            <div>
-              <button
-                className="btn btn-link text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
-                onClick={() => setIsCompanyOpen(!isCompanyOpen)}
+      {/* Products Section — no <li> */}
+      <div>
+        <button
+          className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
+          onClick={() => setIsProductsOpen(!isProductsOpen)}
+        >
+          Products
+          <i className={`fa ${isProductsOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
+        </button>
+        {isProductsOpen && (
+          <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
+            {productLinks.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className="navbar-mobile-sublink d-block py-1"
+                  onClick={closeAllMenus}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                to="/products"
+                className="navbar-mobile-sublink d-block py-1 text-muted small"
+                onClick={closeAllMenus}
               >
-                Company
-                <i className={`fa ${isCompanyOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
-              </button>
-              {isCompanyOpen && (
-                <ul className="mt-2 ms-3 vstack gap-2">
-                  {[
-                    { to: '/pagedetail/about-us', label: 'About Us' },
-                    { to: '/pagedetail/our-mission-and-vision', label: 'Mission & Vision' },
-                    { to: '/pagedetail/board-of-directors', label: 'Board of Directors' },
-                    { to: '/pagedetail/management-team', label: 'Management Team' },
-                    { to: '/pagedetail/department-head', label: 'Department Head' },
-                    { to: '/pagedetail/province-head', label: 'Province Head' },
-                  ].map((item) => (
-                    <li key={item.to}>
-                      <Link
-                        to={item.to}
-                        className="navbar-mobile-sublink d-block py-1"
-                        onClick={() => {
-                          setIsMobileMenuOpen(false);
-                          setIsCompanyOpen(false);
-                        }}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+                View All Products
+              </Link>
+            </li>
+          </ul>
+        )}
+      </div>
 
-            <div>
-              <button
-                className="btn btn-link text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
-                onClick={() => setIsProductsOpen(!isProductsOpen)}
-              >
-                Products
-                <i className={`fa ${isProductsOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
-              </button>
-              {isProductsOpen && (
-                <ul className="mt-2 ms-3 vstack gap-2">
-                  <li>
-                    <Link
-                      to="/products"
-                      className="navbar-mobile-sublink d-block py-1"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        setIsProductsOpen(false);
-                      }}
-                    >
-                      View All Products
-                    </Link>
-                  </li>
-                </ul>
-              )}
-            </div>
-
-            <Link
-              to="/faq"
-              className="navbar-mobile-link"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              FAQ
-            </Link>
-            <Link
-              to="/contact"
-              className="navbar-mobile-link"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Contact
-            </Link>
-          </div>
-        </div>
-      )}
+      <Link to="/blog" className="navbar-mobile-link" onClick={closeAllMenus}>
+        Blogs
+      </Link>
+      <Link to="/downloads" className="navbar-mobile-link" onClick={closeAllMenus}>
+        Downloads
+      </Link>
+      <Link to="/faq" className="navbar-mobile-link" onClick={closeAllMenus}>
+        FAQ
+      </Link>
+      <Link to="/contact" className="navbar-mobile-link" onClick={closeAllMenus}>
+        Contact
+      </Link>
+    </div>
+  </div>
+)}
     </header>
   );
 };

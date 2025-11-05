@@ -8,9 +8,10 @@ import underwriting from '../assets/images/hod/underwriting.jpg';
 import it from '../assets/images/hod/it.jpg';
 import claim from '../assets/images/hod/claim.jpg';
 import ImageCard from '../ui/ImageCard';
-import TeamSlider from '../components/TeamSlider';
+import TeamSlider from '../components/TeamSlider'; // Keep the import
 
-const DepartmentHeads = () => {
+// Add 'showSlider' prop, defaulting to true
+const DepartmentHeads = ({ showSlider = true }) => {
   const info = [
     {
       image: hr,
@@ -47,7 +48,7 @@ const DepartmentHeads = () => {
       name: 'Mr. Suman Rai',
       position: 'Head of Information Technology (IT)',
       appointmentDate: '1 Kartik, 2080',
-    },   
+    },
     {
       image: claim,
       name: 'Mr. Sandesh Ghimire',
@@ -58,7 +59,8 @@ const DepartmentHeads = () => {
 
   return (
     <div className="container py-4">
-      <TeamSlider />
+      {/* Conditionally render the slider */}
+      {showSlider && <TeamSlider />}
       <div className="row g-4">
          <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Department Heads</h2>
         {info.map((member, index) => (

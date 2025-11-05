@@ -1,0 +1,155 @@
+/* src/styles/responsive.css */
+
+/* ==============
+   TABLET & SMALL DESKTOP (max-width: 991.98px)
+   ============== */
+
+@media (max-width: 991.98px) {
+  .navbar-dropdown {
+    display: none !important;
+  }
+
+
+  /* Company Dropdown: 2 columns on tablet */
+  .company-dropdown-content .col-md-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    margin-bottom: 1rem;
+  }
+
+  .company-dropdown-content .info-card {
+    min-height: auto;
+  }
+
+  /* Why Choose Us: Full width on tablet */
+  .why-choose-us .col-lg-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .why-choose-us h3 {
+    font-size: 1.75rem;
+  }
+
+  .why-choose-us h4 {
+    font-size: 1.25rem;
+  }
+
+  .why-choose-us .display-6 {
+    font-size: 2rem;
+  }
+
+  /* Reduce dropdown padding */
+  .dropdown-content {
+    padding: 1.5rem;
+  }
+}
+
+/* ==============
+   LARGE MOBILE / SMALL TABLET (max-width: 767.98px)
+   ============== */
+
+@media (max-width: 767.98px) {
+  /* Footer */
+  .footer__slogan {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .footer__officer-card {
+    margin-bottom: 1rem;
+  }
+
+  .footer__bottom {
+    text-align: center;
+  }
+
+  .footer__social-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  /* Officer Card */
+  .officer-card-full {
+    flex-direction: column;
+  }
+
+  .officer-card-full .officer-image-col {
+    flex: 0 0 80px;
+    height: 80px;
+    border-right: none;
+    border-bottom: 1px solid rgba(230, 166, 0, 0.15);
+  }
+
+  .officer-card-full .officer-info-col {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  /* Hero Section */
+  .hero-action-buttons-below {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-action-pill {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-slide-title {
+    font-size: 1.75rem;
+  }
+
+  .footer {
+    padding: 2rem 0 1rem;
+  }
+
+  /* Hide action buttons on mobile */
+  .action-btn-container {
+    display: none;
+  }
+}
+
+/* ==============
+   SMALL MOBILE (max-width: 576px)
+   ============== */
+
+@media (max-width: 576px) {
+  /* Company Dropdown: Full width on mobile */
+  .company-dropdown-content .col-md-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .company-dropdown-content .info-card {
+    min-height: auto;
+  }
+
+  .company-dropdown-content .row.g-3 {
+    --bs-gutter-y: 0.5rem;
+  }
+
+  /* Why Choose Us: Adjust tab layout */
+  .why-choose-us .row.g-4 {
+    --bs-gutter-x: 0.5rem;
+  }
+
+  .why-choose-us .col-4 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .why-choose-us__tab-btn {
+    min-width: auto;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+  }
+}

@@ -1,38 +1,25 @@
 // src/components/ProductCard.jsx
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FaCar, FaTruck, FaLock, FaShieldAlt } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
-
-const iconMap = {
-  car: <FaCar className="product-card__icon" />,
-  truck: <FaTruck className="product-card__icon" />,
-  lock: <FaLock className="product-card__icon" />,
-  shield: <FaShieldAlt className="product-card__icon" />,
-};
-
-const ProductCard = ({ title, icon, description, className = "" }) => {
- 
+const ProductCard = ({ title, icon, description, linkTo }) => {
   return (
-    <motion.div
-      className={`product-card p-4 rounded-3 ${className}`}
-      whileHover={{ 
-        y: -8,
-        boxShadow: '0 10px 20px rgba(230, 166, 0, 0.2)',
-        transition: { duration: 0.3 }
-      }}
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="mb-3">{iconMap[icon] || <span className="product-card__icon">📄</span>}</div>
-      <h3 className="h5 fw-bold mb-2 product-card__title">
-        {title}
-      </h3>
-      <p className="mb-0 product-card__description">
-        {description}
-      </p>
-    </motion.div>
+    <div className="product-card p-4 rounded shadow-sm bg-white h-100 border">
+      <div className="d-flex gap-3 mb-3">
+        <i className={`fa ${icon} fa-2x text-muted`}></i>
+        <div>
+          <h5 className="mb-2">{title}</h5>
+          <p className="text-muted small mb-0">{description}</p>
+        </div>
+      </div>
+      <Link
+        to={linkTo}
+        className="btn btn-sm btn-outline-secondary mt-auto"
+        aria-label={`Learn more about ${title}`}
+      >
+        Learn More →
+      </Link>
+    </div>
   );
 };
 

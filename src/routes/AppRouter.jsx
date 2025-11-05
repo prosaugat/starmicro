@@ -1,3 +1,4 @@
+// AppRouter.jsx
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "../pages/Home";
 import About from "../pages/About";
@@ -7,6 +8,7 @@ import Downloads from "../pages/Downloads";
 import Claim from "../pages/Claim";
 import Contact from "../pages/Contact";
 import FAQ from "../pages/FAQ";
+import Team from "../pages/team";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Dashboard from '../admin/pages/Dashboard';
@@ -19,12 +21,16 @@ import AdminLayout from '../admin/AdminLayout';
 import BoardOfDirectors from '../pagedetail/BoardOfDirectors';
 import ManagementTeam from '../pagedetail/ManagementTeam';
 import DepartmentHead from '../pagedetail/DepartmentHeads';
+import MissionVision from '../pagedetail/MissionVision';
 import MotorInsurance from "../pages/products/MotorInsurance";
 import PropertyMicroInsurance from "../pages/products/PropertyMicroInsurance";
 import BurglaryInsurance from "../pages/products/BurglaryInsurance";
 import AccidentInsurance from "../pages/products/AccidentInsurance";
 import MarineCargoInsurance from "../pages/products/MarineCargoInsurance";
 import Branches from "../pages/branches";
+// Assuming you have a NotFoundPage component
+import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
+
 const AppRouter = () => (
   <Router>
     <Navbar />
@@ -44,10 +50,12 @@ const AppRouter = () => (
       <Route path="/claim" element={<Claim />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/faq" element={<FAQ />} />
+      <Route path="/team" element={<Team />} />
       <Route path="/pagedetail/board-of-directors" element={<BoardOfDirectors />} />
       <Route path="/pagedetail/management-team" element={<ManagementTeam />} />
       <Route path="/pagedetail/department-head" element={<DepartmentHead />} />
-      {/* /* Admin Routes (protected) */}
+      <Route path="/pagedetail/mission-vision" element={<MissionVision />} />
+      {/* Admin Routes (protected) */}
       <Route element={<AdminRoutes />}>
         <Route
           path="/admin/*"
@@ -65,7 +73,8 @@ const AppRouter = () => (
         />
       </Route>
 
-      {/* <Route path="*" element={<NotFoundPage />} /> */}
+      {/* Catch-all route for 404s - should be the last Route */}
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
     <Footer />
   </Router>

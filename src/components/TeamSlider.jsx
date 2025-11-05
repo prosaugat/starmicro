@@ -9,7 +9,11 @@ import opertaions from '../assets/images/teamPhotos/opertaions.jpg';
 import underwriting from '../assets/images/teamPhotos/underwriting.jpg';
 
 const TeamSlider = () => {
-  const slides = [
+  const slides = [    
+    {
+      name: "MANAGEMENT TEAM",
+      image: management,
+    },
     {
       name: "Department Heads",
       image: hod,
@@ -25,10 +29,6 @@ const TeamSlider = () => {
     {
       name: "KATHMANDU MARKETING TEAM",
       image: marketing,
-    },
-    {
-      name: "MANAGEMENT TEAM",
-      image: management,
     },
     {
       name: "OPERATIONS TEAM",

@@ -1,34 +1,38 @@
 // BoardOfDirectors.js
 import React from 'react';
-import gm from '../assets/images/management/GM.jpg';
+import prajuni from '../assets/images/75.jpg';
+import shreya from '../assets/images/76.jpg';
+import sita from '../assets/images/77.jpg';
+import anoj from '../assets/images/78.jpg';
 import ImageCard from '../ui/ImageCard';
-import TeamSlider from '../components/TeamSlider';
+import TeamSlider from '../components/TeamSlider'; // Keep the import
 
-const BoardOfDirectors = () => {
+// Add 'showSlider' prop, defaulting to true
+const BoardOfDirectors = ({ showSlider = true }) => {
   const directors = [
     {
-      image: gm,
+      image: prajuni,
       name: 'Ms. Prajuni Bajracharya',
-      position: 'Chairman',
+      position: 'Chairwoman',
       appointmentDate: '2023-08-30',
       bio: 'Ms. Prajuni Bajracharya, Chairman of Star Micro Insurance, is a seasoned business leader with over a decade of experience in government contracting and supply services. As Director of Perun Enterprises Pvt. Ltd., she has successfully led projects for Nepal Electricity Authority, Nepal Army, and Police Forces. Her strengths include strategic planning, project management, stakeholder relations, and financial compliance.'
     },
     {
-      image: gm,
+      image: shreya,
       name: 'Ms. Shreya Rungta',
       position: 'Director',
       appointmentDate: '2023-08-30',
       bio: 'Ms. Shreya Rungta serves as the Managing Director of Jagdamba Synthetics (P) Ltd. since March 2018, where she has successfully led growth and innovation in the synthetics industry. As a Board Member of Star Micro Insurance, she brings expertise in strategic planning, team leadership, and stakeholder management, contributing to the company’s positive and progressive work culture.'
     },
     {
-      image: gm,
+      image: sita,
       name: 'Mr. Sita Prasad Pokharel',
       position: 'Director',
       appointmentDate: '2023-08-30',
       bio: 'Mr. Pokharel is a distinguished legal expert with extensive experience in Nepal’s administrative and judicial systems. He has served as a Legal Officer in various government ministries, contributed to the implementation of the VAT system in Nepal, and worked as a Chief Returning Officer and District Judge. His vast legal and regulatory expertise strengthens the company’s compliance and governance framework.'
     },
     {
-      image: gm,
+      image: anoj,
       name: 'Mr. Anoj Karmacharya',
       position: 'Independent Director',
       appointmentDate: '2023-08-30',
@@ -41,8 +45,8 @@ const BoardOfDirectors = () => {
 
   return (
     <div className="container py-5">
-      <TeamSlider />
-
+      {/* Conditionally render the slider */}
+      {showSlider && <TeamSlider />}
       <h2 className="mb-5 text-center fw-bold">Meet Our Board of Directors</h2>
 
       {/* Chairman: Full-width, Centered */}

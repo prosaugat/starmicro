@@ -3,44 +3,43 @@ import React, { useState } from 'react';
 
 const ClaimForm = () => {
   const [formData, setFormData] = useState({
-    policynumber: '',
-    insuredname: '',
-    email: '',
-    phonenumber: '',
-    contactperson: '',
-    dateofloss: '',
-    causeofloss: '',
-    placeofloss: '',
-    claimamount: '',
-    message: '',
-    file: null,
+    policynumber: '', // Changed from policynumber
+    insuredname: '', // Changed from insuredname (matches Name of Insured)
+    phonenumber: '', // Changed from phonenumber (matches Contact Number)
+    email: '', // Matches Email
+    typeofinsurance: '', // New field for Type of Insurance
+    datetimeofincident: '', // New field for Date and Time of Incident
+    descriptionofloss: '', // New field for Description of Loss/Damage
+    placeofincident: '', // New field for Place of Incident
   });
 
   const handleChange = (e) => {
-    const { name, value, type, files } = e.target;
+    const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'file' ? files[0] : value,
+      [name]: value,
     }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.policynumber || !formData.insuredname || !formData.dateofloss) {
-      alert('Please fill in all required fields.');
+    // Check for required fields as per your requirements
+    // Assuming Policy Number, Name of Insured, Contact Number, Date/Time of Incident are required
+    if (!formData.policynumber || !formData.insuredname || !formData.phonenumber || !formData.datetimeofincident) {
+      alert('Please fill in all required fields (Policy Number, Name of Insured, Contact Number, Date/Time of Incident).');
       return;
     }
-    console.log('Claim Form Data:', { ...formData, file: formData.file?.name || 'No file' });
+    console.log('Claim Form Data:', formData);
     alert('Your claim has been submitted successfully!');
   };
 
   return (
     <form onSubmit={handleSubmit} className="claim-form">
-      <h2 className="claim-form__title">Submit a Claim</h2>
+      <h2 className="claim-form__title">Claim Intimation Form</h2>
 
-      {/* Policy & Insured */}
       <div className="row g-3">
-        <div className="col-md-6">
+        {/* Policy Number */}
+        <div className="col-12">
           <label htmlFor="policynumber" className="form-label">
             Policy Number <span className="text-danger">*</span>
           </label>
@@ -55,9 +54,11 @@ const ClaimForm = () => {
             required
           />
         </div>
-        <div className="col-md-6">
+
+        {/* Name of Insured */}
+        <div className="col-12">
           <label htmlFor="insuredname" className="form-label">
-            Insured Person Name <span className="text-danger">*</span>
+            Name of Insured <span className="text-danger">*</span>
           </label>
           <input
             type="text"
@@ -71,22 +72,10 @@ const ClaimForm = () => {
           />
         </div>
 
-        {/* Contact */}
-        <div className="col-md-6">
-          <label htmlFor="email" className="form-label">Email</label>
-          <input
-            type="email"
-            className="form-control claim-form__input"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            placeholder="your@email.com"
-          />
-        </div>
+        {/* Contact Number */}
         <div className="col-md-6">
           <label htmlFor="phonenumber" className="form-label">
-            Phone Number <span className="text-danger">*</span>
+            Contact Number <span className="text-danger">*</span>
           </label>
           <input
             type="tel"
@@ -100,119 +89,94 @@ const ClaimForm = () => {
           />
         </div>
 
-        <div className="col-12">
-          <label htmlFor="contactperson" className="form-label">Alternate Contact Person (Optional)</label>
+        {/* Email */}
+        <div className="col-md-6">
+          <label htmlFor="email" className="form-label">Email</label>
           <input
-            type="text"
+            type="email"
             className="form-control claim-form__input"
-            id="contactperson"
-            name="contactperson"
-            value={formData.contactperson}
+            id="email"
+            name="email"
+            value={formData.email}
             onChange={handleChange}
-            placeholder="Name of family member or agent"
+            placeholder="your@email.com"
           />
         </div>
 
-        {/* Loss Details */}
+        {/* Type of Insurance */}
+        <div className="col-12">
+          <label htmlFor="typeofinsurance" className="form-label">
+            Type of Insurance
+          </label>
+          <select
+            className="form-select claim-form__input"
+            id="typeofinsurance"
+            name="typeofinsurance"
+            value={formData.typeofinsurance}
+            onChange={handleChange}
+          >
+            <option value="">Select type...</option>
+            <option value="Motor">Motor Insurance</option>
+            <option value="Property">Property Insurance</option>
+            <option value="Burglary">Burglary Insurance</option>
+            <option value="Accident">Accident Insurance</option>
+            <option value="Marine">Marine Cargo Insurance</option>
+          </select>
+        </div>
+
+        {/* Date and Time of Incident */}
         <div className="col-md-6">
-          <label htmlFor="dateofloss" className="form-label">
-            Date of Loss/Incident <span className="text-danger">*</span>
+          <label htmlFor="datetimeofincident" className="form-label">
+            Date and Time of Incident <span className="text-danger">*</span>
           </label>
           <input
-            type="date"
+            type="datetime-local"
             className="form-control claim-form__input"
-            id="dateofloss"
-            name="dateofloss"
-            value={formData.dateofloss}
+            id="datetimeofincident"
+            name="datetimeofincident"
+            value={formData.datetimeofincident}
             onChange={handleChange}
             required
           />
         </div>
+
+        {/* Place of Incident */}
         <div className="col-md-6">
-          <label htmlFor="placeofloss" className="form-label">
-            Place of Loss <span className="text-danger">*</span>
+          <label htmlFor="placeofincident" className="form-label">
+            Place of Incident <span className="text-danger">*</span>
           </label>
           <input
             type="text"
             className="form-control claim-form__input"
-            id="placeofloss"
-            name="placeofloss"
-            value={formData.placeofloss}
+            id="placeofincident"
+            name="placeofincident"
+            value={formData.placeofincident}
             onChange={handleChange}
             placeholder="Village, Municipality, District"
             required
           />
         </div>
 
-        {/* Cause & Amount */}
-        <div className="col-md-6">
-          <label htmlFor="causeofloss" className="form-label">
-            Cause of Loss <span className="text-danger">*</span>
+        {/* Description of Loss/Damage */}
+        <div className="col-12">
+          <label htmlFor="descriptionofloss" className="form-label">
+            Description of Loss/Damage
           </label>
-          <select
-            className="form-select claim-form__input"
-            id="causeofloss"
-            name="causeofloss"
-            value={formData.causeofloss}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Select cause</option>
-            <option value="Accident">Accident</option>
-            <option value="Theft">Theft / Burglary</option>
-            <option value="Fire">Fire</option>
-            <option value="Natural Disaster">Natural Disaster</option>
-            <option value="Health">Health / Medical Emergency</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div className="col-md-6">
-          <label htmlFor="claimamount" className="form-label">Estimated Claim Amount (NPR)</label>
-          <input
-            type="number"
-            className="form-control claim-form__input"
-            id="claimamount"
-            name="claimamount"
-            value={formData.claimamount}
-            onChange={handleChange}
-            placeholder="e.g. 50000"
-          />
-        </div>
-
-        {/* File Upload */}
-        <div className="col-12">
-          <label htmlFor="file" className="form-label">Upload Supporting Document</label>
-          <input
-            type="file"
-            className="form-control claim-form__input"
-            id="file"
-            name="file"
-            onChange={handleChange}
-            accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-          />
-          <div className="form-text claim-form__help-text">
-            Max file size: 5MB. Accepted formats: PDF, JPG, PNG, DOC
-          </div>
-        </div>
-
-        {/* Message */}
-        <div className="col-12">
-          <label htmlFor="message" className="form-label">Additional Details / Remarks</label>
           <textarea
             className="form-control claim-form__input"
-            id="message"
-            name="message"
+            id="descriptionofloss"
+            name="descriptionofloss"
             rows="4"
-            value={formData.message}
+            value={formData.descriptionofloss}
             onChange={handleChange}
-            placeholder="Describe the incident..."
+            placeholder="Describe the incident, nature of loss/damage..."
           ></textarea>
         </div>
 
-        {/* Submit */}
+        {/* Submit Button */}
         <div className="col-12">
           <button type="submit" className="claim-form__submit-btn">
-            Submit Claim
+            Submit Claim Intimation
           </button>
           <small className="claim-form__note">
             We’ll review your claim and contact you within 2–3 business days.

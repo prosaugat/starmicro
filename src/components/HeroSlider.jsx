@@ -1,44 +1,55 @@
-// src/components/HeroSlider.jsx
+/// src/components/HeroSlider.jsx
 import React, { useEffect, useState } from "react";
 import ActionBtn from "./actionbtn";
 
+// Import images
+import motorImg from "../assets/images/slides/motor.jpeg";
+import propertyImg from "../assets/images/slides/property.jpeg";
+import burglaryImg from "../assets/images/slides/burglary.jpeg";
+import accidentImg from "../assets/images/slides/accident.jpeg";
+import cargoImg from "../assets/images/slides/cargo.jpeg";
+
 const slides = [
   {
-    id: 1,
-    title: "Commercial Vehicle",
-    description: "Life is unpredictable, but your coverage doesn't have to be.",
-    image: "https://nepalmicro.com/storage/files/products/new-holland-7966414_1920.jpg  ",
-    link: "/products/commercial-vehicle",
+    title: "Motor Insurance",
     icon: "🚚",
+    image: motorImg, // ← Imported
+    description: "Affordable coverage for vehicles against accidents, theft, fire, and natural disasters.",
+    link: "/products/motor-insurance",
     navIcon: "bi-truck",
   },
   {
-    id: 2,
-    title: "Private Vehicle",
-    description: "Whatever the destination, the safety of your vehicle is our priority.",
-    image: "https://nepalmicro.com/storage/files/products/tempo.png  ",
-    link: "/products/private-vehicle",
-    icon: "🚗",
+    title: "Property Micro Insurance",
+    icon: "🏠",
+    image: propertyImg, // ← Imported
+    description: "Protects homes, shops & small businesses from fire, flood, earthquake, and burglary.",
+    link: "/products/property-micro-insurance",
     navIcon: "bi-car-front",
   },
   {
-    id: 3,
-    title: "Accidental",
-    description: "Accidents are unpredictable, but your safety doesn't have to be.",
-    image: "https://nepalmicro.com/storage/files/products/nick-agus-arya-XAzU-hRgR8I-unsplash.jpg  ",
-    link: "/products/accidental-micro-insurance",
+    title: "Burglary Insurance",
+    icon: "🔒",
+    image: burglaryImg, // ← Imported
+    description: "Covers loss from burglary or housebreaking — ideal for homes, shops, and warehouses.",
+    link: "/products/burglary-insurance",
+    navIcon: "bi-lock-fill",
+  },
+  {
+    title: "Accident Insurance",
     icon: "🛡️",
+    image: accidentImg, // ← Imported
+    description: "Financial support for accidental death, disability, or medical costs — simple & fast.",
+    link: "/products/accident-insurance",
     navIcon: "bi-shield-fill",
   },
   {
-    id: 4,
-    title: "Burglary/Theft",
-    description: "Unexpected burglary losses can strike anytime, but your protection stays vigilant.",
-    image: "https://nepalmicro.com/storage/files/products/robber-holding-little-house.jpg  ",
-    link: "/products/burglary-theft-micro-insurance",
-    icon: "🔒",
-    navIcon: "bi-lock-fill",
-  },
+    title: "Marine Cargo Insurance",
+    icon: "🚢", // Changed from "fa-ship" to emoji for consistency
+    image: cargoImg, // ← Imported
+    description: "Secure goods in transit — protects against damage, theft, or natural risks by sea, air, or land.",
+    link: "/products/marine-cargo-insurance",
+    navIcon: "bi-ship-fill", 
+  }
 ];
 
 const HeroSlider = () => {
