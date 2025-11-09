@@ -50,7 +50,7 @@ const ClaimForm = () => {
             name="policynumber"
             value={formData.policynumber}
             onChange={handleChange}
-            placeholder="e.g. NMIC-2024-XXXX"
+            placeholder="e.g. STAR-2024-XXXX"
             required
           />
         </div>
