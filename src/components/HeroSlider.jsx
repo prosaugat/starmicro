@@ -1,10 +1,10 @@
 /// src/components/HeroSlider.jsx
 import React, { useEffect, useState } from "react";
 import ActionBtn from "./actionbtn";
-import affordable from "../assets/images/slides/affordable.jpeg";
-import reliable from "../assets/images/slides/reliable.jpeg";
-import trust from "../assets/images/slides/trust.jpeg";
-import sustainable from "../assets/images/slides/sustainable.jpeg";
+import affordable from "../assets/images/slides/affordable.png";
+import reliable from "../assets/images/slides/reliable.png";
+import trust from "../assets/images/slides/trustworthy.png";
+import sustainable from "../assets/images/slides/sustainable.png";
 
 
 const coreValues = [
