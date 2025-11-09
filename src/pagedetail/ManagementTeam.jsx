@@ -1,0 +1,53 @@
+// ManagementTeam.js
+import ceo from '../assets/images/management/CEO.jpg';
+import dceo from '../assets/images/management/DCEO.jpg';
+import gm from '../assets/images/management/GM.jpg';
+import ImageCard from '../ui/ImageCard';
+import TeamSlider from '../components/TeamSlider'; // Keep the import
+
+// Add 'showSlider' prop, defaulting to true
+const ManagementTeam = ({ showSlider = true }) => {
+  const info = [
+    {
+      image: ceo,
+      name: 'Mr. Bishwo Ram Timila',
+      position: 'Chief Executive Officer (CEO)',
+      appointmentDate: '21 Shrawan, 2080',
+    },
+    {
+      image: dceo,
+      name: 'Mr. Deependra Raj Gautam',
+      position: 'Deputy Chief Executive Officer (DCEO)',
+      appointmentDate: '1 Shrawan, 2080',
+    },
+    {
+      image: gm,
+      name: 'Ms. Kavita Sharma',
+      position: 'General Manager',
+      appointmentDate: '13 Kartik, 2080',
+    }
+  ];
+
+  return (
+    <div className="container py-4">
+      {/* Conditionally render the slider */}
+      {showSlider && <TeamSlider />}
+       <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Leadership Team</h2>
+      <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+        {info.map((member, index) => (
+          <div className="col" key={index}>
+            <ImageCard
+              image={member.image}
+              name={member.name}
+              position={member.position}
+              appointmentDate={member.appointmentDate}
+              bio={member.bio || ''}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default ManagementTeam;

@@ -1,0 +1,54 @@
+import React from "react";
+
+const downloads = [
+  { 
+    name: "Annual Financial Statement - FY 2079-80", 
+    path: "/downloads/Annual Financial Statement - FY 2079-80.pdf" 
+  },
+  { 
+    name: "Annual Financial Statement - FY 2080-81", 
+    path: "/downloads/Annual Financial Statement - FY 2080-81.pdf" 
+  },
+  { 
+    name: "1st Quarterly Financial Report - FY 2081-82", 
+    path: "/downloads/Website - 1st Quarter Financial Report FY 2081-82.pdf" 
+  },
+  { 
+    name: "2nd Quarterly Report - FY 2080-81", 
+    path: "/downloads/2ndQuarterlyReport.pdf" 
+  },
+  { 
+    name: "3rd Quarterly Report - FY 2080-81", 
+    path: "/downloads/3rdQuarterlyReport.pdf" 
+  },
+  { 
+    name: "4th Quarterly Report - FY 2080-81", 
+    path: "/downloads/4thQuarterlyReport.pdf" 
+  },
+];
+
+const Downloads = () => (
+  <div className="downloads-page container py-5">
+    <h2 className="downloads-page__title text-center mb-4 fw-bold">Downloads</h2>
+    <ul className="list-group">
+      {downloads.map((file, i) => (
+        <li
+          key={i}
+          className="downloads-page__item list-group-item d-flex align-items-center border rounded mb-3 shadow-sm"
+        >
+          <i className="fas fa-file-pdf downloads-page__icon me-3 text-danger fs-4"></i>
+          <a
+            href={file.path}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="downloads-page__link fw-semibold text-decoration-none"
+          >
+            {file.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+export default Downloads;
