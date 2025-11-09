@@ -1,56 +1,52 @@
 /// src/components/HeroSlider.jsx
 import React, { useEffect, useState } from "react";
 import ActionBtn from "./actionbtn";
+import affordable from "../assets/images/slides/affordable.jpeg";
+import reliable from "../assets/images/slides/reliable.jpeg";
+import trust from "../assets/images/slides/trust.jpeg";
+import sustainable from "../assets/images/slides/sustainable.jpeg";
 
-// Import images
-import motorImg from "../assets/images/slides/motor.jpeg";
-import propertyImg from "../assets/images/slides/property.jpeg";
-import burglaryImg from "../assets/images/slides/burglary.jpeg";
-import accidentImg from "../assets/images/slides/accident.jpeg";
-import cargoImg from "../assets/images/slides/cargo.jpeg";
 
-const slides = [
+const coreValues = [
   {
-    title: "Motor Insurance",
-    icon: "🚚",
-    image: motorImg, // ← Imported
-    description: "Affordable coverage for vehicles against accidents, theft, fire, and natural disasters.",
-    link: "/products/motor-insurance",
-    navIcon: "bi-truck",
+    id: 'S',
+    title: 'S – Sustainable',
+    description: 'We design long-term solutions that support Nepal’s financial resilience and inclusive growth.',
+    image: sustainable,
+    icon: '🌱',
+    navIcon: 'bi bi-tree', // Bootstrap Icon
+    link: '/about/sustainable'
   },
   {
-    title: "Property Micro Insurance",
-    icon: "🏠",
-    image: propertyImg, // ← Imported
-    description: "Protects homes, shops & small businesses from fire, flood, earthquake, and burglary.",
-    link: "/products/property-micro-insurance",
-    navIcon: "bi-car-front",
+    id: 'T',
+    title: 'T – Trustworthy',
+    description: 'Integrity, transparency, and accountability guide every interaction with our customers.',
+    image: trust,
+    icon: '🤝',
+    navIcon: 'bi bi-shield-check',
+    link: '/about/trustworthy'
   },
   {
-    title: "Burglary Insurance",
-    icon: "🔒",
-    image: burglaryImg, // ← Imported
-    description: "Covers loss from burglary or housebreaking — ideal for homes, shops, and warehouses.",
-    link: "/products/burglary-insurance",
-    navIcon: "bi-lock-fill",
+    id: 'A',
+    title: 'A – Affordable',
+    description: 'Premiums are tailored for low-income households and small businesses across Nepal.',
+    image: affordable,
+    icon: '💰',
+    navIcon: 'bi bi-wallet2',
+    link: '/about/affordable'
   },
   {
-    title: "Accident Insurance",
-    icon: "🛡️",
-    image: accidentImg, // ← Imported
-    description: "Financial support for accidental death, disability, or medical costs — simple & fast.",
-    link: "/products/accident-insurance",
-    navIcon: "bi-shield-fill",
-  },
-  {
-    title: "Marine Cargo Insurance",
-    icon: "🚢", // Changed from "fa-ship" to emoji for consistency
-    image: cargoImg, // ← Imported
-    description: "Secure goods in transit — protects against damage, theft, or natural risks by sea, air, or land.",
-    link: "/products/marine-cargo-insurance",
-    navIcon: "bi-ship-fill", 
+    id: 'R',
+    title: 'R – Reliable',
+    description: 'Fast, fair, and dependable claim settlements build lasting trust in every community we serve.',
+    image:reliable,
+    icon: '⚙️',
+    navIcon: 'bi bi-check2-circle',
+    link: '/about/reliable'
   }
 ];
+
+
 
 const HeroSlider = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -82,7 +78,7 @@ const HeroSlider = () => {
       data-bs-interval="5000"
     >
       <div className="carousel-inner h-100">
-        {slides.map((slide, idx) => (
+        {coreValues.map((slide, idx) => (
           <div key={slide.id} className={`carousel-item h-100 ${idx === 0 ? "active" : ""}`}>
             <div
               className="hero-slide-bg"
@@ -111,7 +107,7 @@ const HeroSlider = () => {
 
       {/* Bottom Navigation Icons */}
       <div className="hero-slider-nav position-absolute bottom-0 start-0 end-0 d-flex justify-content-center align-items-center gap-3 pb-3 z-3">
-        {slides.map((slide, idx) => (
+        {coreValues.map((slide, idx) => (
           <button
             key={idx}
             type="button"

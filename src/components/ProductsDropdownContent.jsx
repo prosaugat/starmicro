@@ -47,14 +47,14 @@ const ProductsDropdownContent = () => {
           {/* Single Diamond Image */}
           <div className="single-diamond-image mb-3">
             <img
-              src="https://nepalmicro.com/site/img/titlepic-1-1.png"
+              src=""
               alt="Trusted by customers"
               className="diamond-img"
             />
           </div>
 
           <p className="text-muted small mb-3">
-            Choose Nepal Micro Insurance for personalized coverage, transparent policies, and exceptional service...
+            Choose Star Micro Insurance for personalized coverage, transparent policies, and exceptional service...
           </p>
 
           <Link to="/products" className="products-dropdown__btn">
