@@ -29,7 +29,7 @@ const downloads = [
 
 const Downloads = () => (
   <div className="downloads-page container py-5">
-    <h2 className="downloads-page__title text-center mb-4 fw-bold">Downloads</h2>
+    <h2 className="downloads-page__title text-center mb-4 fw-bold"style={{ marginTop: '90px' }}>Downloads</h2>
     <ul className="list-group">
       {downloads.map((file, i) => (
         <li

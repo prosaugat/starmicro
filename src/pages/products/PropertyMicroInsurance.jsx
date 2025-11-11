@@ -3,7 +3,7 @@ import React from 'react';
 const PropertyMicroInsurance = () => {
   return (
     <div className="py-5">
-      <div className="container">
+      <div className="container" style={{ marginTop: '100px' }}>
         <h1 className="display-5 fw-bold">Property Micro Insurance</h1>
         <p className="lead">
           Your property represents years of hard work and investment. Our Property Micro Insurance safeguards homes, shops, and small enterprises from unforeseen events like fire, flood, earthquake, or burglary.

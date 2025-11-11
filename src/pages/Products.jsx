@@ -40,8 +40,8 @@ const Products = () => {
   const secondRow = products.slice(3);
 
   return (
-    <div className="py-5 py-md-6">
-      <div className="container">
+    <div className="py-5 py-md-6 page-products">
+      <div className="container " style={{ marginTop: '90px' }}>
         <h2 className="display-5 fw-bold text-center mb-2">Our Insured Products</h2>
         <p className="text-center text-muted mb-5">
           Affordable, simple, and tailored microinsurance solutions for individuals and small businesses across Nepal.

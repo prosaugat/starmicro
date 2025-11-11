@@ -25,11 +25,12 @@ const Navbar = () => {
     setIsCompanyOpen(false);
     setIsProductsOpen(false);
   };
-const handleDropdownLinkClick = () => {
-  setIsCompanyOpen(false);
-  setIsProductsOpen(false);
-  setIsMobileMenuOpen(false);
-};
+
+  const handleDropdownLinkClick = () => {
+    setIsCompanyOpen(false);
+    setIsProductsOpen(false);
+    setIsMobileMenuOpen(false);
+  };
 
   const handleCompanyMouseEnter = () => {
     if (companyTimeoutRef.current) clearTimeout(companyTimeoutRef.current);
@@ -59,49 +60,54 @@ const handleDropdownLinkClick = () => {
     { label: 'FAQ', to: '/faq', isDropdown: false },
     { label: 'Contact', to: '/contact', isDropdown: false },
   ];
-const productLinks = [
-  { to: '/products/motor-insurance', label: 'Motor Insurance' },
-  { to: '/products/property-micro-insurance', label: 'Property Micro Insurance' },
-  { to: '/products/burglary-insurance', label: 'Burglary Insurance' },
-  { to: '/products/accident-insurance', label: 'Accident Insurance' },
-  { to: '/products/marine-cargo-insurance', label: 'Marine Cargo Insurance' },
-];
+
+  const productLinks = [
+    { to: '/products/motor-insurance', label: 'Motor Insurance' },
+    { to: '/products/property-micro-insurance', label: 'Property Micro Insurance' },
+    { to: '/products/burglary-insurance', label: 'Burglary Insurance' },
+    { to: '/products/accident-insurance', label: 'Accident Insurance' },
+    { to: '/products/marine-cargo-insurance', label: 'Marine Cargo Insurance' },
+  ];
+
   return (
-    <header className="navbar-header sticky-top shadow-sm">
-      {/* Top Bar - Desktop only */}
-      <div className="navbar-top-bar d-none d-md-block">
-        <div className="container py-2 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <header className="navbar-header">
+      {/* Top Bar - Fixed */}
+      <div className="navbar-top-bar d-none d-md-block bg-dark text-white  position-fixed top-0 start-0 end-0 z-3"
+      >
+        <div className="container d-flex justify-content-between align-items-center">
           <div className="d-flex align-items-center gap-4">
-            <span className="navbar-contact-item">
-              <i className="fa fa-phone me-1"></i> 041-591453
+            <span className="navbar-contact-item d-flex align-items-center">
+              <i className="fa fa-phone me-2"></i> 041-591453
             </span>
-            <span className="navbar-contact-item">
-              <i className="fa fa-clock me-1"></i> 9:30–5:30pm (Sun–Thu) | 9:30–2:00pm (Fri)
+            <span className="navbar-contact-item d-flex align-items-center">
+              <i className="fa fa-clock me-2"></i> 9:30–5:30pm (Sun–Thu) | 9:30–2:00pm (Fri)
             </span>
           </div>
           <div className="d-flex align-items-center gap-4">
-            <span className="navbar-contact-item">
-              <i className="fa fa-envelope me-1"></i> info@starmicro.com
+            <span className="navbar-contact-item d-flex align-items-center">
+              <i className="fa fa-envelope me-2"></i> info@starmicro.com
             </span>
-            <span className="navbar-contact-item">
-              <i className="fa fa-map-marker-alt me-1"></i> Bhanuchowk, Dhanusha, Janakpur
+            <span className="navbar-contact-item d-flex align-items-center">
+              <i className="fa fa-map-marker-alt me-2"></i> Bhanuchowk, Dhanusha, Janakpur
             </span>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation */}
-      <nav className="navbar-main navbar navbar-expand-lg container py-2">
-        <div className="container-fluid">
-          <Link className="navbar-brand" to="/" onClick={closeAllMenus}>
+      {/* Main Navigation - Fixed */}
+      <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom w-100 position-fixed top-[40px] start-0 end-0 z-2">
+        <div className="container-fluid px-0">
+          {/* Logo on the left */}
+          <Link className="navbar-brand ms-3 px-2" to="/" onClick={closeAllMenus}>
             <img
               src={logo}
               alt="Star Micro Insurance"
-              height="40"
+              height="80"
               className="d-inline-block align-text-top"
             />
           </Link>
 
+          {/* Hamburger button for mobile */}
           <button
             className="navbar-toggler d-lg-none"
             type="button"
@@ -111,9 +117,9 @@ const productLinks = [
             <span className="navbar-toggler-icon"></span>
           </button>
 
-          {/* DESKTOP NAVIGATION — hidden on mobile */}
+          {/* Navigation Links on the right */}
           <div className="navbar-collapse d-none d-lg-block">
-            <ul className="navbar-nav ms-auto align-items-lg-center gap-3">
+            <ul className="navbar-nav ms-auto me-3 align-items-lg-center gap-3">
               {desktopNavItems.map((item, index) => {
                 if (item.isDropdown) {
                   return (
@@ -140,7 +146,7 @@ const productLinks = [
                           onMouseEnter={handleCompanyMouseEnter}
                           onMouseLeave={handleCompanyMouseLeave}
                         >
-                         <CompanyDropdownContent onLinkClick={handleDropdownLinkClick} />
+                          <CompanyDropdownContent onLinkClick={handleDropdownLinkClick} />
                         </div>
                       )}
                       {item.type === 'products' && isProductsOpen && (
@@ -167,16 +173,27 @@ const productLinks = [
           </div>
         </div>
       </nav>
- 
-     {/* MOBILE MENU — ONLY FOR SMALL SCREENS */}
 {isMobileMenuOpen && (
-  <div className="navbar-mobile-menu d-lg-none border-top p-4">
-    <div className="vstack gap-3">
+  <div 
+    className="navbar-mobile-menu d-lg-none border-top position-fixed top-[120px] start-0 end-0 z-1 bg-white" 
+    style={{ 
+      maxHeight: 'calc(100vh - 90px)', 
+      overflowY: 'auto',
+      top: '90px',
+      left: '0',
+      right: '0',
+      bottom: '0',
+      paddingBottom: '20px'
+    }}
+  >
+    
+
+    <div className="vstack gap-3 px-3 pt-3">
       <Link to="/" className="navbar-mobile-link" onClick={closeAllMenus}>
         Home
       </Link>
 
-      {/* Company Section — no <li> */}
+      {/* Company Section */}
       <div>
         <button
           className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
@@ -193,7 +210,6 @@ const productLinks = [
               { to: '/pagedetail/board-of-directors', label: 'Board of Directors' },
               { to: '/pagedetail/management-team', label: 'Management Team' },
               { to: '/pagedetail/department-head', label: 'Department Head' },
-              { to: '/pagedetail/province-head', label: 'Province Head' },
             ].map((item) => (
               <li key={item.to}>
                 <Link
@@ -209,7 +225,7 @@ const productLinks = [
         )}
       </div>
 
-      {/* Products Section — no <li> */}
+      {/* Products Section */}
       <div>
         <button
           className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"

@@ -152,4 +152,61 @@
     padding: 0.5rem;
     font-size: 0.75rem;
   }
+  .action-btn-container {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1030;
+}
+
+.action-btn-tab {
+  display: flex;
+  text-decoration: none;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 24px 0 0 24px;
+  overflow: hidden;
+  height: 48px;
+  align-items: center;
+  transition: width 0.3s ease, background-color 0.2s;
+  width: 48px;
+  white-space: nowrap;
+  box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+}
+
+.action-btn-tab:hover {
+  width: 220px;
+}
+
+.action-btn-icon-only,
+.action-btn-full {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 100%;
+}
+
+.action-btn-icon-only {
+  justify-content: center;
+}
+
+.action-btn-full {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.action-btn-tab:hover .action-btn-full {
+  opacity: 1;
+  visibility: visible;
+}
+
+.action-btn-tab:hover .action-btn-icon-only {
+  opacity: 0;
+  visibility: hidden;
+}
 }

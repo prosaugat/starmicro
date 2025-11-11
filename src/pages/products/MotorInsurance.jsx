@@ -3,7 +3,7 @@ import React from 'react';
 const MotorInsurance = () => {
   return (
     <div className="py-5">
-      <div className="container">
+      <div className="container" style={{ marginTop: '100px' }}>
         <h1 className="display-5 fw-bold">Motor Micro Insurance</h1>
         <p className="lead">
           Motor insurance protects you and your vehicle from financial losses due to accidents, theft, or third-party liabilities.<br />

@@ -3,7 +3,7 @@ import React from 'react';
 const MarineCargoInsurance = () => {
   return (
     <div className="py-5">
-      <div className="container">
+      <div className="container" style={{ marginTop: '100px' }}>
         <h1 className="display-5 fw-bold">Marine Insurance</h1>
         <p className="lead">
           Goods in transit face numerous risks, from theft to damage during shipment.

@@ -14,7 +14,7 @@ const Blog = () => {
   }, []);
 
   return (
-    <div className="blog-page container py-5 px-3">
+    <div className="blog-page container py-5 px-3"style={{ marginTop: '90px' }}>
       <h2 className="blog-page__title text-center fw-bold mb-5 fs-2">
         Latest Articles & Updates
       </h2>

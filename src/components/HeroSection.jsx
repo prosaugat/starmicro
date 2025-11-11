@@ -5,7 +5,7 @@ import IntroSection from "./IntroSection";
 
 const HeroSection = () => (
   <section className="hero-section py-5 text-center px-3">
-    <div className="container">
+    <div className="container"style={{ marginTop: '90px' }}>
       {/* Badge */}
       <motion.div
         className="hero-badge d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-4"

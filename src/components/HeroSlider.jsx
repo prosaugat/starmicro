@@ -76,6 +76,7 @@ const HeroSlider = () => {
       className="hero-slider carousel slide"
       data-bs-ride="carousel"
       data-bs-interval="5000"
+      style={{ marginTop: '90px' }}
     >
       <div className="carousel-inner h-100">
         {coreValues.map((slide, idx) => (
@@ -94,12 +95,7 @@ const HeroSlider = () => {
               <div className="fs-1 mb-2">{slide.icon}</div>
               <h1 className="fw-bold display-5 hero-slide-title">{slide.title}</h1>
               <p className="lead hero-slide-description">{slide.description}</p>
-              <a
-                href={slide.link}
-                className="hero-slide-btn"
-              >
-                Learn More →
-              </a>
+              
             </div>
           </div>
         ))}

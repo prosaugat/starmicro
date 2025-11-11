@@ -4,20 +4,20 @@ import prajuni from '../assets/images/75.jpg';
 import shreya from '../assets/images/76.jpg';
 import sita from '../assets/images/77.jpg';
 import anoj from '../assets/images/78.jpg';
-import ImageCard from '../ui/ImageCard';
-import TeamSlider from '../components/TeamSlider'; // Keep the import
+import BodCard from '../ui/BodCard';
 
-// Add 'showSlider' prop, defaulting to true
-const BoardOfDirectors = ({ showSlider = true }) => {
+const BoardOfDirectors = () => {
   const directors = [
     {
+      id: 1,
       image: prajuni,
       name: 'Ms. Prajuni Bajracharya',
-      position: 'Chairwoman',
+      position: 'Chairman',
       appointmentDate: '2023-08-30',
       bio: 'Ms. Prajuni Bajracharya, Chairman of Star Micro Insurance, is a seasoned business leader with over a decade of experience in government contracting and supply services. As Director of Perun Enterprises Pvt. Ltd., she has successfully led projects for Nepal Electricity Authority, Nepal Army, and Police Forces. Her strengths include strategic planning, project management, stakeholder relations, and financial compliance.'
     },
     {
+      id: 2,
       image: shreya,
       name: 'Ms. Shreya Rungta',
       position: 'Director',
@@ -25,13 +25,15 @@ const BoardOfDirectors = ({ showSlider = true }) => {
       bio: 'Ms. Shreya Rungta serves as the Managing Director of Jagdamba Synthetics (P) Ltd. since March 2018, where she has successfully led growth and innovation in the synthetics industry. As a Board Member of Star Micro Insurance, she brings expertise in strategic planning, team leadership, and stakeholder management, contributing to the company’s positive and progressive work culture.'
     },
     {
+      id: 3,
       image: sita,
       name: 'Mr. Sita Prasad Pokharel',
       position: 'Director',
       appointmentDate: '2023-08-30',
-      bio: 'Mr. Pokharel is a distinguished legal expert with extensive experience in Nepal’s administrative and judicial systems. He has served as a Legal Officer in various government ministries, contributed to the implementation of the VAT system in Nepal, and worked as a Chief Returning Officer and District Judge. His vast legal and regulatory expertise strengthens the company’s compliance and governance framework.'
+      bio: 'Mr. Pokharel is a distinguished legal expert with extensive experience in Nepal\'s administrative and judicial systems. He has served as a Legal Officer in various government ministries, contributed to the implementation of the VAT system in Nepal, and worked as a Chief Returning Officer and District Judge. His vast legal and regulatory expertise strengthens the company\'s compliance and governance framework.'
     },
     {
+      id: 4,
       image: anoj,
       name: 'Mr. Anoj Karmacharya',
       position: 'Independent Director',
@@ -44,35 +46,36 @@ const BoardOfDirectors = ({ showSlider = true }) => {
   const otherDirectors = directors.slice(1);
 
   return (
-    <div className="container py-5">
-      {/* Conditionally render the slider */}
-      {showSlider && <TeamSlider />}
-      <h2 className="mb-5 text-center fw-bold">Meet Our Board of Directors</h2>
+    <div className="container py-5" style={{ marginTop: '90px' }}>
+      <h2 className="mb-5 text-center fw-bold" style={{ marginTop: '-80px', paddingTop: '80px' }}>
+        Board of Directors
+      </h2>
 
       {/* Chairman: Full-width, Centered */}
       <div className="row justify-content-center mb-5">
-        <div className="col-lg-4 col-md-6 col-12">
-          <ImageCard
-            image={chairman.image}
+        <div className="col-lg-4 col-md-6 col-12 d-flex justify-content-center ">
+          <BodCard
+           image={chairman.image}
             name={chairman.name}
             position={chairman.position}
             appointmentDate={chairman.appointmentDate}
             bio={chairman.bio}
           />
+           
         </div>
       </div>
 
       {/* Other Directors: 3 in a row */}
       <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
-        {otherDirectors.map((member, index) => (
-          <div className="col" key={index}>
-            <ImageCard
-              image={member.image}
+        {otherDirectors.map((member) => (
+          <div className="col d-flex justify-content-center"  key={member.id}>
+              <BodCard
+             image={member.image}
               name={member.name}
               position={member.position}
               appointmentDate={member.appointmentDate}
               bio={member.bio}
-            />
+          />
           </div>
         ))}
       </div>

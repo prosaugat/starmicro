@@ -3,7 +3,7 @@ import React from 'react';
 const AccidentInsurance = () => {
   return (
     <div className="py-5">
-      <div className="container">
+      <div className="container" style={{ marginTop: '90px' }}>
         <h1 className="display-5 fw-bold">Accidental Insurance</h1>
         <p className="lead">
           Accidents can happen at any time, and the financial impact can be severe.

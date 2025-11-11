@@ -49,7 +49,7 @@ const Branches = () => {
     <div className="branches-container" style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
       <h2 style={{ textAlign: 'center', marginBottom: '30px' }}>Our Branches</h2>
 
-      <h3>Main Offices</h3>
+      <h3 style={{ marginTop: '90px' }}>Main Offices</h3>
       <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '40px' }}>
         <thead>
           <tr style={{ backgroundColor: '#f2f2f2' }}>

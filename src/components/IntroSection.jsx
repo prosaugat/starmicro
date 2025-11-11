@@ -3,7 +3,7 @@ import React from 'react';
 const IntroSection = () => {
   return (
     <section className="py-5 bg-light">
-      <div className="container">
+      <div className="container"style={{ marginTop: '90px' }}>
         <div className="row justify-content-center">
           <div className="col-lg-8 text-center">
             <h2 className="h3 mb-4">About Star Micro Insurance</h2>

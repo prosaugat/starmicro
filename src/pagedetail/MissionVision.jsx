@@ -3,7 +3,7 @@ import React from "react";
 
 const MissionVision = () => {
   return (
-    <div className="about-page container py-5 px-3">
+    <div className="about-page container py-5 px-3"style={{ marginTop: '90px' }}>
       <h2 className="text-center fw-bold mb-5 fs-1">Company Overview </h2>
 
       {/* Company Overview */}

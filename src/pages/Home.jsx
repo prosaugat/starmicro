@@ -9,13 +9,14 @@ import WhyTrustUs from '../components/WhyTrustUs';
 const Home = () => {
   return (
     <>
-      <SEO
+      <div className="page-home">
+        <SEO
         title="Home"
         description="Explore affordable non-life insurance solutions and claim services for peace of mind."
       />
-        <HeroSlider />
+      <HeroSlider />
       <HeroSection />
-    
+
 
       {/* Insurance Products Section */}
       <section className="py-5 py-md-6 bg-white">
@@ -27,10 +28,19 @@ const Home = () => {
       </section>
 
       {/* Why People Trust Us Section */}
-      
-      <WhyChooseUs />
-      <WhyTrustUs />
-      
+      <section className="why-choose-us">
+        <WhyChooseUs />
+      </section>
+      <section className="why-choose-us">
+
+      </section>
+      <section className="why-trust-section">
+        <WhyTrustUs />
+      </section>
+      </div>
+
+
+
 
     </>
   );

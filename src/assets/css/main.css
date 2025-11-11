@@ -29,16 +29,18 @@ body {
   --brand-primary: #e6a600;
 
   /* Backgrounds */
-  --bg-primary: #ffffff;
+  --bg-primary: #FDFDFD;
   --bg-secondary: #f8f9fa;
   --bg-input: #ffffff;
+   --neutral-mid: #DFD3B6;
+  --neutral-dark: #2A2A2A;
 
   /* Text */
   --text-primary: #000000;
   --text-secondary: #6c757d;
 
   /* Borders */
-  --border-color: #dee2e6;
+  --border-color: #F5F5F5;
 
   /* Accents & Links */
   --accent: var(--brand-primary);
@@ -271,7 +273,6 @@ body {
   font-size: 0.8rem;
 }
 
-
 /* =========================
    DARK FOOTER THEME
    ========================= */
@@ -307,7 +308,6 @@ body {
   margin-bottom: 0.25rem;
 }
 
-/* Rest of your styles (navbar, hero, etc.) remain unchanged below... */
 /* =========================
    DROPDOWN CONTENT
    ========================= */
@@ -405,7 +405,6 @@ body {
   border-bottom: 1px solid var(--accent);
 }
 
-
 /* =========================
    PRODUCTS DROPDOWN
    ========================= */
@@ -482,6 +481,7 @@ body {
 .product-card .btn-outline-secondary {
   transition: all 0.2s ease;
 }
+
 /* =========================
    NAVBAR
    ========================= */
@@ -489,6 +489,7 @@ body {
 .navbar-main {
   background-color: var(--bg-primary);
 }
+
 .navbar-top-bar {
   background-color: #343a40;
   color: white;
@@ -532,6 +533,7 @@ body {
   z-index: 1050;
   margin: 0 auto;
 }
+
 /* Hover effect for navbar links */
 .navbar-main .nav-link:hover,
 .navbar-main .nav-link:focus {
@@ -631,6 +633,7 @@ body {
   margin: 0 auto 1rem;
   display: block;
 }
+
 /* =========================
    HERO SECTION
    ========================= */
@@ -805,14 +808,16 @@ body {
 .bio-overlay .bio-content {
   text-align: center;
 }
+
 .bio-overlay .bio-text {
   font-size: 0.875rem;
   line-height: 1.5;
   max-width: 100%;
-  overflow-y: auto; /* Optional: add scrollbar if too long */
+  overflow-y: auto;
   padding: 0.5rem 0;
-  text-align: left; /* Left align for readability */
+  text-align: left;
 }
+
 .bio-overlay h5,
 .bio-overlay p {
   margin: 0.4rem 0;
@@ -834,7 +839,6 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-
 /* =========================
    TEAM SLIDER
    ========================= */
@@ -845,11 +849,7 @@ body {
   background-color: var(--bg-secondary);
   border-radius: 0.5rem;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.075);
-  height: 50cap
-}
-
-.carousel-item {
-  height: 100%;
+  height: 50cap;
 }
 
 .team-slide-bg {
@@ -857,7 +857,6 @@ body {
   height: 100%;
   background-size: cover;
   background-position: center;
-  /* No filter — keep image clean and bright */
 }
 
 .team-slide-overlay {
@@ -866,20 +865,8 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)); /* Soft dark overlay for text contrast */
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
   pointer-events: none;
-}
-
-.carousel-caption {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: transparent;
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
-  text-align: justify;
-  max-width: 30%;
-  padding: 0 1rem;
 }
 
 .team-slide-title {
@@ -890,7 +877,6 @@ body {
   text-transform: uppercase;
   margin: 0;
   padding: 1rem 2rem;
-  
   border-radius: 0.5rem;
   display: inline-block;
 }
@@ -927,6 +913,7 @@ body {
   color: var(--text-primary);
   font-size: 1.5rem;
 }
+
 .carousel-indicators button {
   width: 10px;
   height: 10px;
@@ -942,6 +929,7 @@ body {
   width: 12px;
   height: 12px;
 }
+
 /* Compact Officer Card - Footer */
 .officer-card-full {
   height: auto;
@@ -952,12 +940,12 @@ body {
 }
 
 .officer-card-full .officer-image-col {
-  flex: 0 0 90px; /* Reduced from 180px → 90px */
+  flex: 0 0 90px;
   background-color: #fafafa;
 }
 
 .officer-card-full .officer-info-col {
-  padding: 0.6rem 0.9rem; /* Reduced padding */
+  padding: 0.6rem 0.9rem;
   font-size: 0.825rem;
   justify-content: center;
 }
@@ -985,7 +973,6 @@ body {
   gap: 0.3rem;
 }
 
-
 .product-page .product-page {
   background-color: var(--bg-secondary);
   padding: 3rem 0;
@@ -1009,6 +996,7 @@ body {
   margin-bottom: 0.5rem;
   color: var(--text-secondary);
 }
+
 .action-btn-container {
   position: fixed;
   right: 0;
@@ -1017,27 +1005,26 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  z-index: 1030; /* Above most content */
+  z-index: 1030;
 }
 
 .action-btn-tab {
   display: flex;
   text-decoration: none;
   color: #fff;
-  background: var(--accent); /* Bootstrap primary */
+  background: var(--accent);
   border-radius: 24px 0 0 24px;
   overflow: hidden;
   height: 48px;
   align-items: center;
   transition: width 0.3s ease, background-color 0.2s;
-  width: 48px; /* Only icon visible */
+  width: 48px;
   white-space: nowrap;
   box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
 }
 
 .action-btn-tab:hover {
-  width: 220px; /* Full width on hover */
-  background-color: var(--accent); /* Slightly darker on hover */
+  width: 220px;
 }
 
 .action-btn-icon-only,
@@ -1067,6 +1054,7 @@ body {
   opacity: 0;
   visibility: hidden;
 }
+
 /* Hero Slider Navigation Icons */
 .hero-slider-nav .hero-nav-btn {
   width: 40px;
@@ -1086,4 +1074,13 @@ body {
 
 .hero-slider-nav .hero-nav-btn.active i {
   color: var(--text-primary) !important;
+}
+
+.image-card-container .image-or-bio {
+  transition: opacity 0.3s ease, transform 0.3s ease !important;
+}
+
+.image-card-container:hover .image-or-bio {
+  opacity: 0 !important;
+  transform: scale(0.95) !important;
 }

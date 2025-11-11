@@ -65,7 +65,7 @@ const WhyTrustUs = () => {
 
   return (
     <section className="why-choose-us py-5 py-md-6">
-      <div className="container">
+      <div className="container"style={{ marginTop: '90px' }}>
         <div className="row justify-content-center">
           <div className="col-lg-8 col-xl-7">
             {/* Logo */}

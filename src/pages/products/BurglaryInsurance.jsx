@@ -3,7 +3,7 @@ import React from 'react';
 const BurglaryInsurance = () => {
   return (
     <div className="py-5">
-      <div className="container">
+      <div className="container" style={{ marginTop: '100px' }}>
         <h1 className="display-5 fw-bold">Burglary Insurance</h1>
         <p className="lead">
           Unexpected theft or burglary can cause not only financial loss but also emotional distress.

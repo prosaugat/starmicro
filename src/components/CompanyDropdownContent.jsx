@@ -1,11 +1,12 @@
 // src/components/CompanyDropdownContent.jsx
+
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ceomessage from '../assets/images/management/ceomessage.jpg';
 import logo from '../assets/images/logo.png';
 import prajuni from '../assets/images/75.jpg';
 
-const CompanyDropdownContent = () => {
+const CompanyDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
   const managementLinks = [
     { to: '/pagedetail/board-of-directors', label: 'Board of Directors' },
     { to: '/pagedetail/management-team', label: 'Management Team' },
@@ -46,7 +47,11 @@ const CompanyDropdownContent = () => {
                 </p>
               </div>
             </div>
-            <Link to="/pagedetail/mission-vision" className="company-dropdown__btn mt-auto">
+            <Link
+              to="/pagedetail/mission-vision"
+              className="company-dropdown__btn mt-auto"
+              onClick={onLinkClick} // 👈 Close dropdown when clicked
+            >
               Learn More →
             </Link>
           </div>
@@ -60,7 +65,11 @@ const CompanyDropdownContent = () => {
               <p className="card-text">
                 40+ branches and growing across Nepal for your convenience.
               </p>
-              <Link to="/branches" className="btn btn-primary">
+              <Link
+                to="/branches"
+                className="btn btn-primary"
+                onClick={onLinkClick} // 👈 Close dropdown when clicked
+              >
                 View Branches →
               </Link>
             </div>
@@ -73,6 +82,7 @@ const CompanyDropdownContent = () => {
                   <Link
                     to={item.to}
                     className="text-muted hover:text-primary d-inline-block"
+                    onClick={onLinkClick} // 👈 Close dropdown when clicked
                   >
                     {item.label}
                   </Link>
@@ -87,10 +97,11 @@ const CompanyDropdownContent = () => {
           <div className="h-100 d-flex flex-column">
             <div className="card mb-3">
               <img src={prajuni} className="card-img-top" />
-              <div className="card-body"style={{background:'transparent'}}>
+              <div className="card-body" style={{ background: 'transparent' }}>
                 <h5 className="card-title">Message from Chairwoman</h5>
-                <p className={`text-muted medium mb-0 ${expandedChairperson ? '' : 'line-clamp-3'}`} >
-                  At Star Micro Insurance, our commitment is simple — we try to create a safer and more secure future for everyone we serve. Our journey began with a clear and important purpose — to bring insurance to every corner of Nepal....</p>
+                <p className={`text-muted medium mb-0 ${expandedChairperson ? '' : 'line-clamp-3'}`}>
+                  At Star Micro Insurance, our commitment is simple — we try to create a safer and more secure future for everyone we serve. Our journey began with a clear and important purpose — to bring insurance to every corner of Nepal....
+                </p>
                 <button
                   onClick={() => setExpandedChairperson(!expandedChairperson)}
                   className="btn btn-link p-0 text-muted small mt-2"
@@ -99,7 +110,6 @@ const CompanyDropdownContent = () => {
                 </button>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -107,13 +117,13 @@ const CompanyDropdownContent = () => {
         <div className="col-md-3">
           <div className=" h-100 d-flex flex-column">
             <div className="card mb-3">
-              <img src={ceomessage}
-                alt="CEO" className="card-img-top" />
+              <img src={ceomessage} alt="CEO" className="card-img-top" />
               <div className="card-body">
                 <h5 className="card-title">Message from CEO</h5>
                 <p className={`text-muted medium mb-0 ${expandedCEO ? '' : 'line-clamp-3'}`}>
                   At Star Micro Insurance, our vision is clear and purposeful: to make essential insurance accessible and affordable for every individual in Nepal, regardless of economic standing. Since our foundation, we have remained committed to empowering those who have long been underserved...
-                </p> <button
+                </p>
+                <button
                   onClick={() => setExpandedCEO(!expandedCEO)}
                   className="btn btn-link p-0 text-muted small mt-2"
                 >

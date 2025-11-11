@@ -108,7 +108,7 @@ const renderAnswer = (answer) => {
 
 const FAQ = () => {
   return (
-    <div className="container py-5">
+    <div className="container py-5"style={{ marginTop: '90px' }}>
       <h2 className="text-center mb-5 fw-bold display-5">Frequently Asked Questions</h2>
       <div className="row justify-content-center">
         <div className="col-lg-9">

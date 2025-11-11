@@ -3,8 +3,8 @@ import ContactForm from '../components/ContactForm';
 
 const Contact = () => {
   return (
-    <div className="py-5 py-md-6">
-      <div className="container">
+    <div className="py-5 py-md-6 page-contact">
+      <div className="container"style={{ marginTop: '90px' }}>
         <div className="mb-5 mb-md-6">
           <h1 className="display-5 fw-bold text-primary">Secure Your Future with Confidence</h1>
           <p className="text-muted">
@@ -17,7 +17,7 @@ const Contact = () => {
           {/* Left Column: Info Cards */}
           <div className="col-lg-4 ">
            <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.385728303313!2d84.4207559753231!3d27.01228927632275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3994e5a5b0e3b0e3%3A0x5b0e3b0e3b0e3b0e!2sBhanuchowk%2C%20Dhanusha%2C%20Janakpur!5e0!3m2!1sen!2snp!4v1712345678901!5m2!1sen!2snp"
+             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.206182208272!2d85.314474180731!3d27.71091961476364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19b788703d0b%3A0x74279ebef95b6c38!2sStar%20Micro%20Insurance%20Co.%20Ltd!5e0!3m2!1sen!2snp!4v1762854523296!5m2!1sen!2snp"
             title="Star Micro Insurance Location"
             width="100%"
             height="100%"
