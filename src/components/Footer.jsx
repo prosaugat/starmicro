@@ -71,9 +71,7 @@ const Footer = () => {
             </ul>
           </div>
             </div>
-          </div>
-
-          
+          </div>          
 
           {/* Column 4: Contact & Location */}
           <div className="col-lg-3 col-md-6">
@@ -146,7 +144,7 @@ const Footer = () => {
               <a
                 key={icon}
                 href="#"
-                className="text-white text-decoration-none"
+                className="footer__social-btn"
                 aria-label={label}
               >
                 <i className={`fab fa-${icon}`}></i>
