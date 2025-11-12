@@ -1,4 +1,3 @@
-// src/components/HeroSection.jsx
 import React from "react";
 import { motion } from "framer-motion";
 import IntroSection from "./IntroSection";
@@ -33,14 +32,7 @@ const HeroSection = () => (
           Approved by Nepal Insurance Authority
         </span>
       </motion.div>
-
-     
-     
-      
-       <IntroSection />
-      
-
-      
+       <IntroSection />      
     </div>
   </section>
 );

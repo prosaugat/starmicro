@@ -1,9 +1,15 @@
+// src/pages/products/MotorInsurance.jsx
 import React from 'react';
+import SEO from '../../components/SEO'; // Adjust path as needed
 
 const MotorInsurance = () => {
   return (
-    <div className="py-5">
-      <div className="container" style={{ marginTop: '100px' }}>
+    <div className="page-product-detail">
+      <SEO
+        title="Motor Insurance"
+        description="Get comprehensive motor insurance coverage for private and commercial vehicles."
+      />
+      <div className="container py-5" style={{ marginTop: '100px' }}>
         <h1 className="display-5 fw-bold">Motor Micro Insurance</h1>
         <p className="lead">
           Motor insurance protects you and your vehicle from financial losses due to accidents, theft, or third-party liabilities.<br />

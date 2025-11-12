@@ -1,9 +1,15 @@
+// src/pages/products/BurglaryInsurance.jsx
 import React from 'react';
+import SEO from '../../components/SEO'; // Adjust path as needed
 
 const BurglaryInsurance = () => {
   return (
-    <div className="py-5">
-      <div className="container" style={{ marginTop: '100px' }}>
+    <div className="page-product-detail">
+      <SEO
+        title="Burglary Insurance"
+        description="Secure your business or home with our burglary insurance coverage."
+      />
+      <div className="container py-5" style={{ marginTop: '100px' }}>
         <h1 className="display-5 fw-bold">Burglary Insurance</h1>
         <p className="lead">
           Unexpected theft or burglary can cause not only financial loss but also emotional distress.

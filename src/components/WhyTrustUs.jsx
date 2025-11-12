@@ -1,4 +1,3 @@
-// src/components/WhyTrustUs.jsx
 import React, { useState } from 'react';
 import logo from '../assets/images/logo.png';
 
@@ -68,15 +67,7 @@ const WhyTrustUs = () => {
       <div className="container"style={{ marginTop: '90px' }}>
         <div className="row justify-content-center">
           <div className="col-lg-8 col-xl-7">
-            {/* Logo */}
-            <div className="text-center mb-4">
-              <img
-                src={logo}
-                alt="Star Micro Insurance"
-                className="img-fluid"
-                 style={{ maxHeight: '200px', width: 'auto' }}
-              />
-            </div>
+            
 
             {/* Tabs */}
             <div className="d-flex flex-wrap justify-content-center gap-2 mb-4">

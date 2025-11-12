@@ -26,9 +26,19 @@
   background: linear-gradient(to right, #f8f9fa 0%, #ffffff 100%);
 }
 
+/* Special Effect for Home Page Hero */
+.page-home .hero-slider {
+  min-height: calc(100vh - 90px);
+  background: linear-gradient(120deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.page-home .hero-slide-bg {
+  filter: brightness(75%) saturate(120%);
+}
+
 /* About Page - Different Background Texture */
 .page-about {
-  --bg-primary: #f9f9f9;
+  --bg-primary: #f9f9f9; /* Slightly different base background */
 }
 
 .page-about .main-content {
@@ -43,7 +53,7 @@
 
 /* Products Page - Product-focused Theme */
 .page-products {
-  --bg-primary: #f8f9fa;
+  --bg-primary: #f8f9fa; /* Slightly different base background */
 }
 
 .page-products .product-page {
@@ -58,7 +68,7 @@
 
 /* Contact Page - Warm, Trusting Vibe */
 .page-contact {
-  --bg-primary: #f8f9fa;
+  --bg-primary: #f8f9fa; /* Slightly different base background */
 }
 
 .page-contact .contact-form {
@@ -78,6 +88,119 @@
   border-radius: 5px 0 0 5px;
 }
 
+/* Blog Page - Clean, Readable */
+.page-blog {
+  --bg-primary: #ffffff; /* Clean white base */
+}
+
+.page-blog .blog-content {
+  background-color: #fdfdfd; /* Slight off-white for content area */
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+}
+
+.page-blog .blog-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-blog .blog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+/* Downloads Page - Organized, File-focused */
+.page-downloads {
+  --bg-primary: #f7f8fa; /* Muted background */
+}
+
+.page-downloads .download-item {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 0.375rem;
+  transition: border-color 0.2s ease;
+}
+
+.page-downloads .download-item:hover {
+  border-color: var(--accent);
+}
+
+/* Claim Page - Focused, Process-oriented */
+.page-claim {
+  --bg-primary: #f9f9fa; /* Calming background */
+}
+
+.page-claim .claim-form-container {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+}
+
+/* FAQ Page - Clear, Accessible */
+.page-faq {
+  --bg-primary: #f8f9fc; /* Light, open feel */
+}
+
+.page-faq .faq-item {
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+}
+
+.page-faq .faq-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Team Page - Professional, People-focused */
+.page-team {
+  --bg-primary: #f8fafb; /* Clean, professional */
+}
+
+.page-team .team-member-card {
+  background-color: white;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-team .team-member-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+/* Branches Page - Map/Location-focused */
+.page-branches {
+  --bg-primary: #f6f8f9; /* Neutral background */
+}
+
+.page-branches .branch-card {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.page-branches .branch-card:hover {
+  border-color: var(--accent);
+}
+
+/* Individual Product Pages */
+.page-product-detail {
+  --bg-primary: #f9fafb; /* Clean background for product details */
+}
+
+.page-product-detail .product-detail-content {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+}
+
 /* All Pages - Unique Header Effects */
 .page-home .navbar-top-bar {
   background: linear-gradient(to right, #2c3e50 0%, #1a2530 100%);
@@ -95,26 +218,57 @@
   background: linear-gradient(to right, #2c3e50 0%, #34495e 100%);
 }
 
+.page-blog .navbar-top-bar {
+  background: linear-gradient(to right, #2c3e50 0%, #2c3e50 100%); /* Darker, consistent */
+}
+
+.page-downloads .navbar-top-bar {
+  background: linear-gradient(to right, #34495e 0%, #34495e 100%); /* Medium grey */
+}
+
+.page-claim .navbar-top-bar {
+  background: linear-gradient(to right, #1a2530 0%, #1a2530 100%); /* Darker, focused */
+}
+
+.page-faq .navbar-top-bar {
+  background: linear-gradient(to right, #2c3e50 0%, #34495e 100%); /* Mix */
+}
+
+.page-team .navbar-top-bar {
+  background: linear-gradient(to right, #1a2530 0%, #2c3e50 100%); /* Professional dark */
+}
+
+.page-branches .navbar-top-bar {
+  background: linear-gradient(to right, #34495e 0%, #2c3e50 100%); /* Mix */
+}
+
+.page-product-detail .navbar-top-bar {
+  background: linear-gradient(to right, #2c3e50 0%, #34495e 100%); /* Mix */
+}
+
 /* Page Transitions */
 .page-home,
 .page-about,
 .page-products,
-.page-contact {
+.page-contact,
+.page-blog,
+.page-downloads,
+.page-claim,
+.page-faq,
+.page-team,
+.page-branches,
+.page-product-detail {
   transition: all 0.4s ease;
-}
-
-/* Special Effect for Home Page Hero */
-.page-home .hero-slider {
-  min-height: calc(100vh - 90px);
-  background: linear-gradient(120deg, #f8f9fa 0%, #ffffff 100%);
-}
-
-.page-home .hero-slide-bg {
-  filter: brightness(75%) saturate(120%);
 }
 
 /* Unique Footer for Contact Page */
 .page-contact .footer-dark {
   background: linear-gradient(135deg, #121212 0%, #1a1a2e 100%);
   border-top: 3px solid var(--accent);
+}
+
+/* Unique Footer for other pages if needed */
+.page-about .footer-dark,
+.page-products .footer-dark {
+  background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%);
 }

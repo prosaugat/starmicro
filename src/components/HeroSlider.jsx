@@ -1,4 +1,3 @@
-/// src/components/HeroSlider.jsx
 import React, { useEffect, useState } from "react";
 import ActionBtn from "./actionbtn";
 import affordable from "../assets/images/slides/affordable.png";

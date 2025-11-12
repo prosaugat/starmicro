@@ -1,4 +1,5 @@
 import React from "react";
+import SEO from '../components/SEO';
 
 const downloads = [
   { 
@@ -40,26 +41,32 @@ const downloads = [
 ];
 
 const Downloads = () => (
-  <div className="downloads-page container py-5">
-    <h2 className="downloads-page__title text-center mb-4 fw-bold"style={{ marginTop: '90px' }}>Downloads</h2>
-    <ul className="list-group">
-      {downloads.map((file, i) => (
-        <li
-          key={i}
-          className="downloads-page__item list-group-item d-flex align-items-center border rounded mb-3 shadow-sm"
-        >
-          <i className="fas fa-file-pdf downloads-page__icon me-3 text-danger fs-4"></i>
-          <a
-            href={file.path}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="downloads-page__link fw-semibold text-decoration-none"
+  <div className="page-downloads">
+    <SEO
+      title="Downloads"
+      description="Access important forms, policies, and documents."
+    />
+    <div className="container py-5">
+      <h2 className="downloads-page__title text-center mb-4 fw-bold" style={{ marginTop: '90px' }}>Downloads</h2>
+      <ul className="list-group">
+        {downloads.map((file, i) => (
+          <li
+            key={i}
+            className="downloads-page__item list-group-item d-flex align-items-center border rounded mb-3 shadow-sm"
           >
-            {file.name}
-          </a>
-        </li>
-      ))}
-    </ul>
+            <i className="fas fa-file-pdf downloads-page__icon me-3 text-danger fs-4"></i>
+            <a
+              href={file.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="downloads-page__link fw-semibold text-decoration-none"
+            >
+              {file.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 );
 

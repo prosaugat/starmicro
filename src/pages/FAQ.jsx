@@ -1,5 +1,5 @@
-// src/pages/FAQ.jsx
 import React from "react";
+import SEO from '../components/SEO';
 
 const faqs = [
   {
@@ -108,37 +108,43 @@ const renderAnswer = (answer) => {
 
 const FAQ = () => {
   return (
-    <div className="container py-5"style={{ marginTop: '90px' }}>
-      <h2 className="text-center mb-5 fw-bold display-5">Frequently Asked Questions</h2>
-      <div className="row justify-content-center">
-        <div className="col-lg-9">
-          <div className="accordion" id="faqAccordion">
-            {faqs.map((faq, i) => (
-              <div className="accordion-item mb-3 shadow-sm border-0 rounded" key={i}>
-                <h2 className="accordion-header" id={`heading${i}`}>
-                  <button
-                    className={`accordion-button ${i !== 0 ? "collapsed" : ""}`}
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target={`#collapse${i}`}
-                    aria-expanded={i === 0 ? "true" : "false"}
-                    aria-controls={`collapse${i}`}
+    <div className="page-faq">
+      <SEO
+        title="Frequently Asked Questions"
+        description="Find answers to common questions about our insurance products and services."
+      />
+      <div className="container py-5" style={{ marginTop: '90px' }}>
+        <h2 className="text-center mb-5 fw-bold display-5">Frequently Asked Questions</h2>
+        <div className="row justify-content-center">
+          <div className="col-lg-9">
+            <div className="accordion" id="faqAccordion">
+              {faqs.map((faq, i) => (
+                <div className="accordion-item mb-3 shadow-sm border-0 rounded" key={i}>
+                  <h2 className="accordion-header" id={`heading${i}`}>
+                    <button
+                      className={`accordion-button ${i !== 0 ? "collapsed" : ""}`}
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target={`#collapse${i}`}
+                      aria-expanded={i === 0 ? "true" : "false"}
+                      aria-controls={`collapse${i}`}
+                    >
+                      {faq.question}
+                    </button>
+                  </h2>
+                  <div
+                    id={`collapse${i}`}
+                    className={`accordion-collapse collapse ${i === 0 ? "show" : ""}`}
+                    aria-labelledby={`heading${i}`}
+                    data-bs-parent="#faqAccordion"
                   >
-                    {faq.question}
-                  </button>
-                </h2>
-                <div
-                  id={`collapse${i}`}
-                  className={`accordion-collapse collapse ${i === 0 ? "show" : ""}`}
-                  aria-labelledby={`heading${i}`}
-                  data-bs-parent="#faqAccordion"
-                >
-                  <div className="accordion-body">
-                    {renderAnswer(faq.answer)}
+                    <div className="accordion-body">
+                      {renderAnswer(faq.answer)}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

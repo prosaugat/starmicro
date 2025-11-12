@@ -1,9 +1,15 @@
+// src/pages/products/MarineCargoInsurance.jsx
 import React from 'react';
+import SEO from '../../components/SEO'; // Adjust path as needed
 
 const MarineCargoInsurance = () => {
   return (
-    <div className="py-5">
-      <div className="container" style={{ marginTop: '100px' }}>
+    <div className="page-product-detail">
+      <SEO
+        title="Marine Cargo Insurance"
+        description="Protect your goods in transit with our comprehensive marine cargo insurance."
+      />
+      <div className="container py-5" style={{ marginTop: '100px' }}>
         <h1 className="display-5 fw-bold">Marine Insurance</h1>
         <p className="lead">
           Goods in transit face numerous risks, from theft to damage during shipment.

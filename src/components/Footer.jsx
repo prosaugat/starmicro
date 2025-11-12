@@ -75,7 +75,8 @@ const Footer = () => {
 
           {/* Column 4: Contact & Location */}
           <div className="col-lg-3 col-md-6">
-            <iframe
+           <div className="map-responsive-container">
+             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.206182208272!2d85.314474180731!3d27.71091961476364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19b788703d0b%3A0x74279ebef95b6c38!2sStar%20Micro%20Insurance%20Co.%20Ltd!5e0!3m2!1sen!2snp!4v1762854523296!5m2!1sen!2snp"
               width="600"
               height="300"
@@ -88,6 +89,7 @@ const Footer = () => {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             ></iframe>
+           </div>
           </div>                        
         </div>
 

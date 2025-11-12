@@ -13,6 +13,7 @@ body {
   background-color: var(--bg-primary);
   overflow-x: hidden;
   margin: 0;
+  background-color: var(--bg-secondary);
 }
 
 #root {
@@ -26,47 +27,58 @@ body {
    ========================= */
 :root {
   /* Brand */
-  --brand-primary: #e6a600;
+  --brand-primary: #e6a600; 
+  --brand-accent: #D4AF37; 
 
   /* Backgrounds */
-  --bg-primary: #FDFDFD;
-  --bg-secondary: #f8f9fa;
-  --bg-input: #ffffff;
-   --neutral-mid: #DFD3B6;
-  --neutral-dark: #2A2A2A;
-
+  --bg-primary: #b2afa58c;
+  --bg-secondary: #e3ded38a;
+  --bg-input: #fffbfb5e;
+  
   /* Text */
-  --text-primary: #000000;
-  --text-secondary: #6c757d;
+  --text-primary: #1F1F1F;
+  --text-secondary: #555555;
 
   /* Borders */
-  --border-color: #F5F5F5;
-
-  /* Accents & Links */
-  --accent: var(--brand-primary);
+  --border-color: #E0E0E0;
 
   /* Buttons */
   --btn-primary-bg: var(--brand-primary);
-  --btn-primary-color: #000000;
+  --btn-primary-color: #fff;
 }
+
+
+
+/* General Improvements */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+section {
+  background-color: var(--bg-secondary);
+  padding: 3rem 0;
+}
+
 
 /* =========================
    UTILITY CLASSES
    ========================= */
 .text-accent {
-  color: var(--accent) !important;
+  color: var(--brand-primary) !important;
 }
 
 .btn-accent {
-  display: inline-block;
-  background-color: var(--accent);
-  color: var(--text-primary);
-  padding: 0.5rem 1rem;
+  background-color: var(--brand-accent);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
   border-radius: 50rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
 }
+
+
 
 .btn-accent:hover {
   opacity: 0.9;

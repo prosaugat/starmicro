@@ -1,31 +1,30 @@
-/* :root { */
+:root {
   /* BRAND COLORS */
-  /* --primary: #5A4632;    */
-  /* --accent: #e6a600;     Bright Gold */
-  /* --neutral-light: #F4F4F4;
+  --primary: #5A4632;   
+  --accent: #e6a600;   
+  --neutral-light: #F4F4F4;
   --neutral-mid: #DFD3B6;
   --neutral-dark: #2A2A2A;
-  --white: #ffffff; */
+  --white: #ffffff;
 
   /* UI BG */
-  /* --bg-primary: var(--white);
+  --bg-primary: var(--white);
   --bg-secondary: var(--neutral-light);
-  --bg-input: var(--white); */
+  --bg-input: var(--white);
 
   /* TEXT */
-  /* --text-primary: var(--neutral-dark);
-  --text-secondary: #6c757d; */
-/* TEXT
+  --text-primary: var(--neutral-dark);
+  --text-secondary: #6c757d;
+/* TEXT */
   --text-heading: var(--accent);
-  --text-body: var(--neutral-dark); */
-
-  /* BUTTONS
+  --text-body: var(--neutral-dark); 
+ /* BUTTONS */
   --btn-bg: var(--primary);
-  --btn-text: var(--neutral-dark); */
+  --btn-text: var(--neutral-dark); 
   /* BORDERS */
-  /* --border-color: #dcdcdc; */
+  --border-color: #dcdcdc;
 
   /* BUTTONS */
-  /* --btn-primary-bg: var(--accent);
+  --btn-primary-bg: var(--accent);
   --btn-primary-color: var(--neutral-dark);
-} */
+}

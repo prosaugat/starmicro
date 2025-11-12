@@ -1,9 +1,15 @@
+// src/pages/products/AccidentInsurance.jsx
 import React from 'react';
+import SEO from '../../components/SEO'; // Adjust path as needed
 
 const AccidentInsurance = () => {
   return (
-    <div className="py-5">
-      <div className="container" style={{ marginTop: '90px' }}>
+    <div className="page-product-detail">
+      <SEO
+        title="Accidental Insurance"
+        description="Protect yourself and your family with our comprehensive accidental insurance coverage."
+      />
+      <div className="container py-5" style={{ marginTop: '90px' }}>
         <h1 className="display-5 fw-bold">Accidental Insurance</h1>
         <p className="lead">
           Accidents can happen at any time, and the financial impact can be severe.

@@ -1,9 +1,15 @@
+// src/pages/products/PropertyMicroInsurance.jsx
 import React from 'react';
+import SEO from '../../components/SEO'; // Adjust path as needed
 
 const PropertyMicroInsurance = () => {
   return (
-    <div className="py-5">
-      <div className="container" style={{ marginTop: '100px' }}>
+    <div className="page-product-detail">
+      <SEO
+        title="Property Micro Insurance"
+        description="Safeguard your property with our comprehensive property micro insurance coverage."
+      />
+      <div className="container py-5" style={{ marginTop: '100px' }}>
         <h1 className="display-5 fw-bold">Property Micro Insurance</h1>
         <p className="lead">
           Your property represents years of hard work and investment. Our Property Micro Insurance safeguards homes, shops, and small enterprises from unforeseen events like fire, flood, earthquake, or burglary.

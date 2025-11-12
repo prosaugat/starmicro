@@ -1,4 +1,5 @@
 import React from 'react';
+import SEO from '../components/SEO';
 import ProductCard from '../components/ProductCard';
 
 const Products = () => {
@@ -40,8 +41,12 @@ const Products = () => {
   const secondRow = products.slice(3);
 
   return (
-    <div className="py-5 py-md-6 page-products">
-      <div className="container " style={{ marginTop: '90px' }}>
+    <div className="page-products">
+      <SEO
+        title="Insurance Products"
+        description="Explore our range of non-life insurance products tailored for you."
+      />
+      <div className="container py-5" style={{ marginTop: '90px' }}>
         <h2 className="display-5 fw-bold text-center mb-2">Our Insured Products</h2>
         <p className="text-center text-muted mb-5">
           Affordable, simple, and tailored microinsurance solutions for individuals and small businesses across Nepal.
@@ -77,4 +82,4 @@ const Products = () => {
   );
 };
 
-export default Products;
+export default Products;  
