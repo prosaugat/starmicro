@@ -8,22 +8,34 @@ const downloads = [
   { 
     name: "Annual Financial Statement - FY 2080-81", 
     path: "/downloads/Annual Financial Statement - FY 2080-81.pdf" 
+  },  
+  { 
+    name: "2nd Quarterly Report - FY 2080-81", 
+    path: "/downloads/2ndQuarterlyReport80-81.pdf" 
+  },
+  { 
+    name: "3rd Quarterly Report - FY 2080-81", 
+    path: "/downloads/3rdQuarterlyReport80-81.pdf" 
+  },
+  { 
+    name: "4th Quarterly Report - FY 2080-81", 
+    path: "/downloads/4thQuarterlyReport80-81.pdf" 
   },
   { 
     name: "1st Quarterly Financial Report - FY 2081-82", 
     path: "/downloads/Website - 1st Quarter Financial Report FY 2081-82.pdf" 
   },
   { 
-    name: "2nd Quarterly Report - FY 2080-81", 
-    path: "/downloads/2ndQuarterlyReport.pdf" 
+    name: "2nd Quarterly Financial Report - FY 2081-82", 
+    path: "/downloads/2ndQuarterFinancialReportFY2081-82.pdf" 
   },
   { 
-    name: "3rd Quarterly Report - FY 2080-81", 
-    path: "/downloads/3rdQuarterlyReport.pdf" 
+    name: "3rd Quarterly Financial Report - FY 2081-82", 
+    path: "/downloads/3rdQuarterFinancialReportFY2081-82.pdf" 
   },
   { 
-    name: "4th Quarterly Report - FY 2080-81", 
-    path: "/downloads/4thQuarterlyReport.pdf" 
+    name: "4th Quarterly Financial Report - FY 2081-82", 
+    path: "/downloads/4thQuarterFinancialReportFY2081-82.pdf" 
   },
 ];
 
