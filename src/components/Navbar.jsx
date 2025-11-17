@@ -173,108 +173,108 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
-{isMobileMenuOpen && (
-  <div 
-    className="navbar-mobile-menu d-lg-none border-top position-fixed top-[120px] start-0 end-0 z-1 bg-white" 
-    style={{ 
-      maxHeight: 'calc(100vh - 90px)', 
-      overflowY: 'auto',
-      top: '90px',
-      left: '0',
-      right: '0',
-      bottom: '0',
-      paddingBottom: '20px'
-    }}
-  >
-    
-
-    <div className="vstack gap-3 px-3 pt-3">
-      <Link to="/" className="navbar-mobile-link" onClick={closeAllMenus}>
-        Home
-      </Link>
-
-      {/* Company Section */}
-      <div>
-        <button
-          className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
-          onClick={() => setIsCompanyOpen(!isCompanyOpen)}
+      {isMobileMenuOpen && (
+        <div
+          className="navbar-mobile-menu d-lg-none border-top position-fixed top-[120px] start-0 end-0 z-1 bg-white"
+          style={{
+            maxHeight: 'calc(100vh - 90px)',
+            overflowY: 'auto',
+            top: '90px',
+            left: '0',
+            right: '0',
+            bottom: '0',
+            paddingBottom: '20px'
+          }}
         >
-          Company
-          <i className={`fa ${isCompanyOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
-        </button>
-        {isCompanyOpen && (
-          <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
-            {[
-              { to: '/about', label: 'About Us' },
-              { to: '/pagedetail/mission-vision', label: 'Mission & Vision' },
-              { to: '/pagedetail/board-of-directors', label: 'Board of Directors' },
-              { to: '/pagedetail/management-team', label: 'Management Team' },
-              { to: '/pagedetail/department-head', label: 'Department Head' },
-            ].map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className="navbar-mobile-sublink d-block py-1"
-                  onClick={closeAllMenus}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
 
-      {/* Products Section */}
-      <div>
-        <button
-          className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
-          onClick={() => setIsProductsOpen(!isProductsOpen)}
-        >
-          Products
-          <i className={`fa ${isProductsOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
-        </button>
-        {isProductsOpen && (
-          <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
-            {productLinks.map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className="navbar-mobile-sublink d-block py-1"
-                  onClick={closeAllMenus}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link
-                to="/products"
-                className="navbar-mobile-sublink d-block py-1 text-muted small"
-                onClick={closeAllMenus}
+
+          <div className="vstack gap-3 px-3 pt-3">
+            <Link to="/" className="navbar-mobile-link" onClick={closeAllMenus}>
+              Home
+            </Link>
+
+            {/* Company Section */}
+            <div>
+              <button
+                className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
+                onClick={() => setIsCompanyOpen(!isCompanyOpen)}
               >
-                View All Products
-              </Link>
-            </li>
-          </ul>
-        )}
-      </div>
+                Company
+                <i className={`fa ${isCompanyOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
+              </button>
+              {isCompanyOpen && (
+                <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
+                  {[
+                    { to: '/about', label: 'About Us' },
+                    { to: '/pagedetail/mission-vision', label: 'Mission & Vision' },
+                    { to: '/pagedetail/board-of-directors', label: 'Board of Directors' },
+                    { to: '/pagedetail/management-team', label: 'Management Team' },
+                    { to: '/pagedetail/department-head', label: 'Department Head' },
+                  ].map((item) => (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        className="navbar-mobile-sublink d-block py-1"
+                        onClick={closeAllMenus}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
 
-      <Link to="/blog" className="navbar-mobile-link" onClick={closeAllMenus}>
-        Blogs
-      </Link>
-      <Link to="/downloads" className="navbar-mobile-link" onClick={closeAllMenus}>
-        Downloads
-      </Link>
-      <Link to="/faq" className="navbar-mobile-link" onClick={closeAllMenus}>
-        FAQ
-      </Link>
-      <Link to="/contact" className="navbar-mobile-link" onClick={closeAllMenus}>
-        Contact
-      </Link>
-    </div>
-  </div>
-)}
+            {/* Products Section */}
+            <div>
+              <button
+                className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
+                onClick={() => setIsProductsOpen(!isProductsOpen)}
+              >
+                Products
+                <i className={`fa ${isProductsOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
+              </button>
+              {isProductsOpen && (
+                <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
+                  {productLinks.map((item) => (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        className="navbar-mobile-sublink d-block py-1"
+                        onClick={closeAllMenus}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link
+                      to="/products"
+                      className="navbar-mobile-sublink d-block py-1 text-muted small"
+                      onClick={closeAllMenus}
+                    >
+                      View All Products
+                    </Link>
+                  </li>
+                </ul>
+              )}
+            </div>
+
+            <Link to="/blog" className="navbar-mobile-link" onClick={closeAllMenus}>
+              Blogs
+            </Link>
+            <Link to="/downloads" className="navbar-mobile-link" onClick={closeAllMenus}>
+              Downloads
+            </Link>
+            <Link to="/faq" className="navbar-mobile-link" onClick={closeAllMenus}>
+              FAQ
+            </Link>
+            <Link to="/contact" className="navbar-mobile-link" onClick={closeAllMenus}>
+              Contact
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

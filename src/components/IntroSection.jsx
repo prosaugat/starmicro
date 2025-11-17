@@ -1,9 +1,12 @@
+// src/components/IntroSection.jsx
 import React from 'react';
 
 const IntroSection = () => {
+  // Removed the section wrapper and marginTop style
+  // This component now just provides content within the HeroSection container
   return (
-    <section className="py-5 bg-light">
-      <div className="container"style={{ marginTop: '90px' }}>
+    <div className="py-5 bg-light"> {/* Or bg-primary, bg-white based on theme */}
+      <div className="container">
         <div className="row justify-content-center">
           <div className="col-lg-8 text-center">
             <h2 className="h3 mb-4">About Star Micro Insurance</h2>
@@ -16,7 +19,7 @@ const IntroSection = () => {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

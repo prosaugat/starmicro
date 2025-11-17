@@ -8,6 +8,7 @@ import './assets/css/pages.css';
 import './assets/css/responsive.css';
 import './assets/css/theme.css';
 import AppRouter from './routes/AppRouter';
+import './App.css';
 
 function App() {
   useEffect(() => {

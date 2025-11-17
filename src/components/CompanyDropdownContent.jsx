@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ceomessage from '../assets/images/management/ceomessage.jpg';
-import logo from '../assets/images/logo.png';
+// import logo from '../assets/images/logo.png';
 import prajuni from '../assets/images/75.jpg';
 
 const CompanyDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
@@ -23,12 +23,12 @@ const CompanyDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
         {/* COLUMN 1: Logo + Vision & Mission */}
         <div className="col-md-3 d-flex flex-column gap-3" >
           <div className="d-flex align-items-center">
-            <img
+            {/* <img
               src={logo}
               alt="Star Micro Insurance"
               className="img-fluid rounded"
               height="60"
-            />
+            /> */}
           </div>
 
           <div className="card flex-grow-1 d-flex flex-column justify-content-between">
@@ -49,7 +49,7 @@ const CompanyDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
             </div>
             <Link
               to="/pagedetail/mission-vision"
-              className="company-dropdown__btn mt-auto"
+              className="btn btn-link p-0 text-start text-accent" // Use utility class for link style
               onClick={onLinkClick} // 👈 Close dropdown when clicked
             >
               Learn More →
@@ -81,7 +81,7 @@ const CompanyDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
                 <li key={i} className="mb-1">
                   <Link
                     to={item.to}
-                    className="text-muted hover:text-primary d-inline-block"
+                    className="text-muted d-inline-block link-hover-gold" // Use utility class for hover effect
                     onClick={onLinkClick} // 👈 Close dropdown when clicked
                   >
                     {item.label}
@@ -96,15 +96,16 @@ const CompanyDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
         <div className="col-md-3">
           <div className="h-100 d-flex flex-column">
             <div className="card mb-3">
-              <img src={prajuni} className="card-img-top" />
-              <div className="card-body" style={{ background: 'transparent' }}>
-                <h5 className="card-title">Message from Chairwoman</h5>
-                <p className={`text-muted medium mb-0 ${expandedChairperson ? '' : 'line-clamp-3'}`}>
+              <img src={prajuni} className="card-img-top" alt="Chairperson" />
+              <div className="card-body"> {/* Removed inline style */}
+                <h5 className="card-title">Message from Chairman</h5>
+                <p className={`card-text text-muted mb-0 ${expandedChairperson ? '' : 'line-clamp-3'}`}>
                   At Star Micro Insurance, our commitment is simple — we try to create a safer and more secure future for everyone we serve. Our journey began with a clear and important purpose — to bring insurance to every corner of Nepal....
                 </p>
                 <button
+                  type="button" // Explicitly set button type
                   onClick={() => setExpandedChairperson(!expandedChairperson)}
-                  className="btn btn-link p-0 text-muted small mt-2"
+                  className="btn btn-link p-0 text-muted small mt-2 link-hover-gold" // Use utility class for hover effect
                 >
                   {expandedChairperson ? 'Read Less' : 'Read More →'}
                 </button>
@@ -120,12 +121,13 @@ const CompanyDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
               <img src={ceomessage} alt="CEO" className="card-img-top" />
               <div className="card-body">
                 <h5 className="card-title">Message from CEO</h5>
-                <p className={`text-muted medium mb-0 ${expandedCEO ? '' : 'line-clamp-3'}`}>
+                <p className={`card-text text-muted mb-0 ${expandedCEO ? '' : 'line-clamp-3'}`}>
                   At Star Micro Insurance, our vision is clear and purposeful: to make essential insurance accessible and affordable for every individual in Nepal, regardless of economic standing. Since our foundation, we have remained committed to empowering those who have long been underserved...
                 </p>
                 <button
+                  type="button" // Explicitly set button type
                   onClick={() => setExpandedCEO(!expandedCEO)}
-                  className="btn btn-link p-0 text-muted small mt-2"
+                  className="btn btn-link p-0 text-muted small mt-2 link-hover-gold" // Use utility class for hover effect
                 >
                   {expandedCEO ? 'Read Less' : 'Read More →'}
                 </button>

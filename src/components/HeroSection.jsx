@@ -1,11 +1,12 @@
+// src/components/HeroSection.jsx
 import React from "react";
 import { motion } from "framer-motion";
 import IntroSection from "./IntroSection";
 
 const HeroSection = () => (
   <section className="hero-section py-5 text-center px-3">
-    <div className="container"style={{ marginTop: '90px' }}>
-      {/* Badge */}
+    {/* Badge and IntroSection are now within the container */}
+    <div className="container-fluid px-0"> {/* Or px-lg-3 if padding needed */}
       <motion.div
         className="hero-badge d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-4"
         initial={{ opacity: 0, scale: 0.9 }}
@@ -32,7 +33,8 @@ const HeroSection = () => (
           Approved by Nepal Insurance Authority
         </span>
       </motion.div>
-       <IntroSection />      
+      {/* IntroSection now acts as a self-contained section */}
+      <IntroSection />
     </div>
   </section>
 );

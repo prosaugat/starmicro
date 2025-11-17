@@ -30,15 +30,18 @@ import MarineCargoInsurance from "../pages/products/MarineCargoInsurance";
 import Branches from "../pages/branches";
 // Assuming you have a NotFoundPage component
 import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
+import NoticeModal from "../components/popver/NoticeModal";
+
 
 const AppRouter = () => (
   <Router>
+
     <Navbar />
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/products" element={<Products />} />
-      <Route path="/branches" element={<Branches />}/>
+      <Route path="/branches" element={<Branches />} />
       {/*  Individual Product Detail Pages */}
       <Route path="/products/motor-insurance" element={<MotorInsurance />} />
       <Route path="/products/property-micro-insurance" element={<PropertyMicroInsurance />} />
@@ -76,7 +79,10 @@ const AppRouter = () => (
       {/* Catch-all route for 404s - should be the last Route */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+   
+
     <Footer />
+
   </Router>
 );
 

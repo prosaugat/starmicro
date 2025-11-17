@@ -4,8 +4,7 @@ import SEO from '../components/SEO';
 import WhyChooseUs from '../components/WhyChooseUs';
 import HeroSlider from '../components/HeroSlider';
 import Products from './Products';
-import WhyTrustUs from '../components/WhyTrustUs';
-import MilestonesAnimation from '../components/MilestonesAnimation';
+import NoticeModal from '../components/popver/NoticeModal';
 
 const Home = () => {
   return (
@@ -15,12 +14,16 @@ const Home = () => {
           title="Home"
           description="Explore affordable non-life insurance solutions and claim services for peace of mind."
         />
-        <HeroSlider />
-        <HeroSection />
+        <section className="hero-section">
+          <div className="container-fluid px-0">
+            <HeroSlider />
+            <HeroSection />
+          </div>
+        </section>
 
 
         {/* Insurance Products Section */}
-        <section className="py-5 py-md-6 bg-white">
+        <section className="py-5 py-md-6"style={{background:" #523001b1", borderBottom:"5px solid var(--accent)"}}>
           <div className="container">
             <div className="row g-4">
               <Products />
@@ -29,17 +32,14 @@ const Home = () => {
         </section>
 
         {/* Why People Trust Us Section */}
-        <section className="why-choose-us">
-          <WhyChooseUs />
-        </section>
-        <div className="row justify-content-center g-4 mb-5">
-          <MilestonesAnimation />
-        </div>
-        <section className="why-trust-section">
-          <WhyTrustUs />
-        </section>
-      </div>
+        <WhyChooseUs />
 
+ {/* <section className="roadblock"> */}
+
+      <NoticeModal />
+    {/* </section> */}
+      </div>
+      
 
 
 
