@@ -66,18 +66,7 @@ const NoticeModal = () => {
             />
           </div>
 
-          {/* Important Notice Text */}
-          <div className="notice-text">
-            <strong>Important Notice:</strong> This document contains the unaudited quarterly financial results of Star Micro Insurance Company Limited. The figures are subject to change as per the direction of the regulator and statutory auditor.
-          </div>
-
-          {/* Action Button */}
-          <button
-            onClick={handleClose}
-            className="action-button"
-          >
-            I Understand & Close
-          </button>
+          
         </div>
       </div>
     </section>

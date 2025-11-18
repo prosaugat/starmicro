@@ -1,0 +1,26 @@
+/* Global Intro Component Styles */
+.global-intro {
+  /* Bootstrap doesn't have z-index utility classes by default */
+  z-index: 10000 !important;
+  text-align: center;
+}
+
+.text-white-75 {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.max-w-md {
+  max-width: 28rem;
+}
+
+.max-w-xl {
+  max-width: 36rem;
+}
+
+.text-gray-200 {
+  color: #e2e8f0;
+}
+html{
+    box-sizing: border-box;
+    background-color: goldenrod
+}

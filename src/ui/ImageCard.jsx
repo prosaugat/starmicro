@@ -9,7 +9,7 @@ const ImageCard = ({ image, name, position, appointmentDate, bio }) => {
       </div>
 
       {/* Always Visible: Name + Position */}
-      <div className="card-body p-3 text-center" style={{border:'1px solid grey'}}>
+      <div className="card-body p-3 text-center" style={{border:'none'}}>
         <h5 className="card-title mb-0">{name}</h5>
         <p className="card-text small text-muted mb-1">{position}</p>
       </div>

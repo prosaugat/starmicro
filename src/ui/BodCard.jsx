@@ -67,7 +67,7 @@ const BodCard = ({ image, name, position, bio }) => {
          className="card-body p-3 text-center"
          style={{
            background: 'white',
-           borderTop: 'none',
+           border: 'none',
            borderBottomLeftRadius: '0.375rem',
            borderBottomRightRadius: '0.375rem',
            transition: 'background 0.3s ease'

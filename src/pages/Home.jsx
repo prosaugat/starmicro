@@ -5,6 +5,7 @@ import WhyChooseUs from '../components/WhyChooseUs';
 import HeroSlider from '../components/HeroSlider';
 import Products from './Products';
 import NoticeModal from '../components/popver/NoticeModal';
+import CEOMessage from '../pagedetail/CeoMessage';
 
 const Home = () => {
   return (
@@ -17,27 +18,20 @@ const Home = () => {
         <section className="hero-section">
           <div className="container-fluid px-0">
             <HeroSlider />
-            <HeroSection />
+            {/* <HeroSection /> */}
           </div>
         </section>
 
-
-        {/* Insurance Products Section */}
-        <section className="py-5 py-md-6"style={{background:" #523001b1", borderBottom:"5px solid var(--accent)"}}>
-          <div className="container">
-            <div className="row g-4">
-              <Products />
-            </div>
-          </div>
-        </section>
+ <Products />
+       <main className="main-content">
+<CEOMessage />
+       </main>
 
         {/* Why People Trust Us Section */}
         <WhyChooseUs />
 
- {/* <section className="roadblock"> */}
 
       <NoticeModal />
-    {/* </section> */}
       </div>
       
 

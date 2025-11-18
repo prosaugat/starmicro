@@ -4,6 +4,7 @@ import prajuni from '../assets/images/75.jpg';
 import shreya from '../assets/images/76.jpg';
 import sita from '../assets/images/77.jpg';
 import anoj from '../assets/images/78.jpg';
+import asmit from '../assets/images/79.jpg';
 import BodCard from '../ui/BodCard';
 
 const BoardOfDirectors = () => {
@@ -34,6 +35,14 @@ const BoardOfDirectors = () => {
     },
     {
       id: 4,
+      image: asmit,
+      name: 'Mr. Asmit Acharya',
+      position: 'Director',
+      appointmentDate: '2025-08-21',
+      bio:''
+    },
+    {
+      id: 5,
       image: anoj,
       name: 'Mr. Anoj Karmacharya',
       position: 'Independent Director',
@@ -43,7 +52,7 @@ const BoardOfDirectors = () => {
   ];
 
   const chairman = directors[0];
-  const otherDirectors = directors.slice(1);
+  const otherDirectors = directors.slice(1,5);
 
   return (
     <div className="container py-5" style={{ marginTop: '90px' }}>

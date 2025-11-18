@@ -38,14 +38,7 @@ const WhyChooseUs = () => {
         'With a growing network of branches, agents, and partners nationwide, we make micro insurance accessible to rural and urban populations alike.',
 
     },
-    {
-      id: 'financial-inclusion',
-      icon: 'bi bi-graph-up',
-      title: 'Commitment to Financial Inclusion',
-      description:
-        'We promote financial inclusion by providing affordable insurance solutions that empower underserved and marginalized groups to manage risk and build resilience.',
-
-    },
+    
   ];
 
 

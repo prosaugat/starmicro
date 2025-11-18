@@ -1,7 +1,7 @@
 // src/components/ProductsDropdownContent.jsx
 
 import { Link } from 'react-router-dom';
-
+import trust from '../assets/images/trust.jpeg';
 const ProductsDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
   const products = [
     {
@@ -49,7 +49,7 @@ const ProductsDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
           {/* Single Diamond Image (placeholder) */}
           <div className="single-diamond-image mb-3">
             <img
-              src="" // 👈 Add actual image path later
+              src={trust}
               alt="Trusted by customers"
               className="diamond-img"
             />

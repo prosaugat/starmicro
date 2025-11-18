@@ -1267,3 +1267,95 @@ section {
   transform: translateY(-1px);
 }
 
+/* CEO Section */
+.ceo-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+}
+
+.ceo-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start;
+}
+
+.ceo-content {
+  flex: 1;
+  padding-right: 2rem;
+}
+
+.ceo-content h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--primary);
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.ceo-text {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.ceo-signature {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid #e0e0e0;
+}
+
+.ceo-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 0.3rem;
+}
+
+.ceo-title {
+  font-size: 1rem;
+  color: #666;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.company-name {
+  font-size: 0.95rem;
+  color: #888;
+}
+
+.ceo-photo-wrapper {
+  position: sticky;
+  top: 4rem;
+  width: 480px;
+  flex-shrink: 0;
+}
+
+.ceo-photo {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .ceo-container {
+    flex-direction: column;
+  }
+
+  .ceo-photo-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    top: 0;
+  }
+
+  .ceo-content {
+    padding-right: 0;
+  }
+}

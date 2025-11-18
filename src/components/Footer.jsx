@@ -100,33 +100,26 @@ const Footer = () => {
         {/* Officer Cards Row */}
         <div className="row g-4 mb-4">
           <div className="col-lg-6 col-md-12">
-            <div className="bg-dark p-3 rounded-3 border border-secondary h-100 d-flex align-items-center">
-              <div className="d-flex align-items-center gap-3">
-                {/* Image is now a rectangle, not a circle */}
-                <img src={dceo} alt="Deependra Raj Gautam" className="rounded-3" width="80" height="80" />
-                <div>
-                  <h5 className="h6 fw-bold text-warning mb-1">Information Officer</h5>
-                  <p className="fw-bold mb-1">Deependra Raj Gautam</p>
-                  <p className="small text-white mb-1">Deputy Chief Executive Officer</p>
-                  <p className="mb-0"><i className="fas fa-phone me-1"></i> 9851046090</p>
-                </div>
-              </div>
-            </div>
+            <OfficerCard
+              image={dceo}
+              title="Information Officer"
+              name="Deependra Raj Gautam"
+              position="Deputy Chief Executive Officer"
+              contactNo="9851046090"
+            />
+          
+           
           </div>
 
           <div className="col-lg-6 col-md-12">
-            <div className="bg-dark p-3 rounded-3 border border-secondary h-100 d-flex align-items-center">
-              <div className="d-flex align-items-center gap-3">
-                {/* Image is now a rectangle, not a circle */}
-                <img src={brand} alt="Aman Bhatta" className="rounded-3" width="80" height="80" />
-                <div>
-                  <h5 className="h6 fw-bold text-warning mb-1">Nodal Officer</h5>
-                  <p className="fw-bold mb-1">Aman Bhatta</p>
-                  <p className="small text-white mb-1">Dy. Manager / Admin and Branding Head</p>
-                  <p className="mb-0"><i className="fas fa-phone me-1"></i> 9802356514</p>
-                </div>
-              </div>
-            </div>
+            <OfficerCard
+              image={brand}
+              title="Nodal Officer"
+              name="Aman Bhatta"
+              position="Dy. Manager / Admin and Branding Head"
+              contactNo="9802356514"
+            />
+            
           </div>
         </div>
 

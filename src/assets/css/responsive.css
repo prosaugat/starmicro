@@ -353,60 +353,90 @@
     border-radius: 0.375rem;
   }
 }
-/* === MEDIA QUERIES FOR TABLET/DESKTOP === */
+/* =========================
+   ROADBLOCK NOTICE STYLES
+   ========================= */
+/* === MEDIA QUERIES FOR TABLET/DESKTOP - Adjustments for Full Content View === */
 @media (min-width: 768px) {
   .roadblock-wrap {
     padding: 0;
+    /* We add a max-width here to prevent the content from stretching too wide 
+       on huge desktop monitors, but the modal still fills 95vh. */
+    max-width: 900px; 
   }
 
   .roadblock__notice {
-    max-width: 90%;
-    margin: 0 auto;
-    border-radius: 12px;
-    height: auto;
+    /* Overriding border-radius to give it a slightly contained 'page' look, 
+       but keeping 100% width/height inheritance for the full content feel. */
+    border-radius: 8px;
+    height: 100%;
+    width: 100%;
   }
 
   .skip-ad {
     top: 1.5rem;
-    right: .5rem;
-  }
-
-  .desktop-view img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .notice-text {
-    font-size: 1rem;
-    padding: 1.25rem;
-  }
-
-  .action-button {
-    font-size: 1.125rem;
-    padding: 0.875rem 2rem;
+    right: 1.5rem;
   }
 }
-
+@media (min-width: 150.40px) {
+ .skip-ad {
+    top: 15rem;
+    right: .5rem;
+  }
+  }
+  @media (min-width: 249.20px) {
+ .skip-ad {
+    top: 12rem;
+    right: .5rem;
+  }
+  }
+    @media (min-width: 325.20px) {
+ .skip-ad {
+    top: 10rem;
+    right: .5rem;
+  }
+  }
+      @media (min-width: 420px) {
+ .skip-ad {
+    top: 6rem;
+    right: .5rem;
+  }
+  }
+        @media (min-width: 530px) {
+ .skip-ad {
+    top: 4rem;
+    right: .5rem;
+  }
+  }
+  
+         @media (min-width: 630px) {
+ .skip-ad {
+    top: 1.5rem;
+    right: .5rem;
+  }
+}
 @media (min-width: 1024px) {
   .roadblock-wrap {
-    padding: 0;
-  }
-
-  .roadblock__notice {
-    max-width: 80%;
-    border-radius: 12px;
+    max-width: 1000px;
   }
 
   .skip-ad {
     top: 2rem;
-    right: 8rem;
+    right: 14rem;
   }
-
-  .desktop-view img {
-    max-width: 100%;
-    height: auto;
-  }
+ 
 }
+
+.notice-text {
+  font-size: 1rem;
+  padding: 1.25rem;
+}
+
+.action-button {
+  font-size: 1.125rem;
+  padding: 0.875rem 2rem;
+}
+
 /* =========================
    ACTION BUTTONS - TOUCH-FRIENDLY
    ========================= */

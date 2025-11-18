@@ -31,6 +31,8 @@ import Branches from "../pages/branches";
 // Assuming you have a NotFoundPage component
 import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
 import NoticeModal from "../components/popver/NoticeModal";
+import CEOMessage from "../pagedetail/CeoMessage";
+import ChairpersonMessage from "../pagedetail/ChairpersonMessage";
 
 
 const AppRouter = () => (
@@ -54,6 +56,8 @@ const AppRouter = () => (
       <Route path="/contact" element={<Contact />} />
       <Route path="/faq" element={<FAQ />} />
       <Route path="/team" element={<Team />} />
+      <Route path="/ceo-message" element={<CEOMessage/>} />
+        <Route path="/chairperson-message" element={<ChairpersonMessage/>} />
       <Route path="/pagedetail/board-of-directors" element={<BoardOfDirectors />} />
       <Route path="/pagedetail/management-team" element={<ManagementTeam />} />
       <Route path="/pagedetail/department-head" element={<DepartmentHead />} />
