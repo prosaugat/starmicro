@@ -1,41 +1,42 @@
 // src/components/GlobalIntro.jsx
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import GradientText from './GradientText';
-import './css/GlobalIntro.css';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import logo from '../assets/images/logo.png';
+import './css/GlobalIntro.css';
 const coreValues = [
   {
-    id: '1',
-    title: 'Sustainable',
-    icon: '🌱',
-    description: 'Sustainable Protection for Every Generation'
+    id: "1",
+    title: "Sustainable",
+    icon: "🌱",
+    description: "Sustainable Protection for Every Generation",
   },
   {
-    id: '2',
-    title: 'Trustworthy',
-    icon: '🤝',
-    description: 'Trust That Stands the Test of Time'
+    id: "2",
+    title: "Trustworthy",
+    icon: "🤝",
+    description: "Trust That Stands the Test of Time",
   },
   {
-    id: '3',
-    title: 'Affordable',
-    icon: '💰',
-    description: 'Affordable Security, Uncompromised Care'
+    id: "3",
+    title: "Affordable",
+    icon: "💰",
+    description: "Affordable Security, Uncompromised Care",
   },
   {
-    id: '4',
-    title: 'Reliable',
-    icon: '⚙️',
-    description: 'Reliable When It Matters Most'
+    id: "4",
+    title: "Reliable",
+    icon: "⚙️",
+    description: "Reliable When It Matters Most",
   },
   {
-    id: '5',
-    title: 'Star Micro Insurance',
-    icon: '⭐',
-    description: 'Shining a Light on Inclusive Insurance Solutions'
-  }
+    id: "5",
+    title: "Star Micro Insurance",
+    icon: "⭐",
+    description: "Shining a Light on Inclusive Insurance Solutions",
+  },
 ];
+
+
 
 const GlobalIntro = ({ onCompleted }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -50,7 +51,7 @@ const GlobalIntro = ({ onCompleted }) => {
         }
         return prev + 1;
       });
-    }, 3000);
+    }, 2250);
 
     return () => clearInterval(timer);
   }, [onCompleted]);
@@ -59,18 +60,19 @@ const GlobalIntro = ({ onCompleted }) => {
   const isLastItem = currentIndex === coreValues.length - 1;
 
   return (
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
       <motion.div
         key={currentIndex}
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.8 }}
-        className="global-intro fixed w-100 h-100 top-0 start-0 z-index-10000 overflow-hidden"
+        className="position-fixed top-0 start-0 w-100 h-100"
         style={{
-          background: 'linear-gradient(90deg, #000 0%, #D4AF37 50%, #000000ff 100%)',
+          zIndex: 9999,
+          background: "linear-gradient(90deg, #000 0%, #D4AF37 50%, #000 100%)",
+          overflow: "hidden",
         }}
       >
-        {/* CENTERED WITH BOOTSTRAP — NO PADDING */}
         <div className="h-100 d-flex align-items-center justify-content-center">
           {isLastItem ? (
             <motion.div
@@ -80,59 +82,85 @@ const GlobalIntro = ({ onCompleted }) => {
               transition={{ duration: 0.6, ease: "easeOut" }}
               className="text-center px-3"
             >
-              <div className="d-flex justify-content-center mb-4">
-                <div 
-                  className="d-flex align-items-center justify-content-center rounded-circle"
-                  style={{
-                    width: "64px",
-                    height: "64px",
-                    background: 'linear-gradient(135deg, #D4AF37 0%, #958d60ff 100%)',
-                    boxShadow: '0 4px 12px rgba(212, 175, 55, 0.4)'
-                  }}
-                >
-                  <img src={logo} alt="logo" />
-                </div>
+              {/* Logo Box */}
+              <div
+                className="ms-3 px-2"
+              >
+                <img
+                  src={logo}
+                  alt="Star Micro Insurance"
+                  height="80"
+                  className="d-inline-block align-text-top"
+                />
               </div>
-              
-              <h1 className="display-5 fw-bold mb-2">
-                <GradientText 
-                  colors={['#D4AF37', '#FFD700']}
-                  animationSpeed={5}
-                >
-                  Star Micro Insurance
-                </GradientText>
+
+
+              <h1
+                className="fw-bold mb-2 text-white" // Added text-white
+                style={{
+                  fontSize: "clamp(2rem, 5vw, 3.5rem)", // Responsive font size
+                  textShadow: "0 2px 4px rgba(0,0,0,0.3)" // Added subtle shadow for readability
+                }}
+              >
+                <h3 className="text-warning">Star Micro Insurance</h3>
               </h1>
-              
-              <p className="text-gray-200 fs-5 max-w-md mx-auto">
+
+              <p
+                className="mx-auto text-black" // Added text-black
+                style={{
+                  maxWidth: "480px",
+                  fontSize: "clamp(1rem, 2.5vw, 1.25rem)", // Responsive font size
+                  fontWeight: "500"
+                }}
+              >
                 Shining a Light on Inclusive Insurance Solutions
               </p>
             </motion.div>
           ) : (
+            // Regular slides
             <motion.div
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -30, opacity: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-center max-w-2xl px-3"
+              className="text-center px-3"
+              style={{ maxWidth: "720px" }}
             >
-              <div className="d-flex align-items-center justify-content-center gap-3 mb-3">
-                <span className="text-white-75 fs-3 fw-medium">We are</span>
-                <span className="fs-2">{current.icon}</span>
-                
-                <GradientText 
-                  colors={['#D4AF37', '#FFD700']}
-                  animationSpeed={8}
-                  className="fs-3 fw-bold"
+              <div className="d-flex align-items-center justify-content-center flex-wrap gap-3 mb-3">
+                <span
+                  className="fw-bold text-white" // Added text-white
+                  style={{ fontSize: "clamp(1.2rem, 3vw, 1.5rem)" }} // Responsive size
+                >
+                  We are
+                </span>
+                <span
+                  style={{
+                    fontSize: "clamp(2.5rem, 6vw, 3.5rem)", // Responsive size
+                    display: "inline-block"
+                  }}
+                >
+                  {current.icon}
+                </span>
+
+                <h1 className="text-warning"
+                  style={{
+                    fontSize: "clamp(1.5rem, 4vw, 2rem)", // Responsive size
+                  }}
                 >
                   {current.title}
-                </GradientText>
+                </h1>
               </div>
 
               <motion.p
                 initial={{ y: 15, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.2 }}
-                className="text-white-75 fs-5 max-w-xl mx-auto"
+                className="mx-auto text-black" // Added text-white
+                style={{
+                  maxWidth: "600px",
+                  fontSize: "clamp(1.1rem, 3vw, 1.3rem)", // Responsive size
+                  fontWeight: "500"
+                }}
               >
                 {current.description}
               </motion.p>
