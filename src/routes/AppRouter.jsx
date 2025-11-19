@@ -1,5 +1,5 @@
 // AppRouter.jsx
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Home from "../pages/Home";
 import About from "../pages/About";
 import Products from "../pages/Products";
@@ -28,16 +28,16 @@ import BurglaryInsurance from "../pages/products/BurglaryInsurance";
 import AccidentInsurance from "../pages/products/AccidentInsurance";
 import MarineCargoInsurance from "../pages/products/MarineCargoInsurance";
 import Branches from "../pages/branches";
-// Assuming you have a NotFoundPage component
-import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
-import NoticeModal from "../components/popver/NoticeModal";
 import CEOMessage from "../pagedetail/CeoMessage";
 import ChairpersonMessage from "../pagedetail/ChairpersonMessage";
+// Assuming you have a NotFoundPage component
+import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
+import ScrollToTop from "../components/ScrolltoTop";
 
 
 const AppRouter = () => (
-  <Router>
-
+  <>
+  <ScrollToTop />
     <Navbar />
     <Routes>
       <Route path="/" element={<Home />} />
@@ -87,7 +87,7 @@ const AppRouter = () => (
 
     <Footer />
 
-  </Router>
+  </>
 );
 
 export default AppRouter;

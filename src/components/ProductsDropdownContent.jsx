@@ -1,8 +1,8 @@
 // src/components/ProductsDropdownContent.jsx
-
 import { Link } from 'react-router-dom';
 import trust from '../assets/images/trust.jpeg';
-const ProductsDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
+
+const ProductsDropdownContent = ({ onLinkClick }) => {
   const products = [
     {
       "title": "Motor Insurance",
@@ -28,12 +28,7 @@ const ProductsDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
       "description": "Financial support for accidental death, disability, or medical costs — simple & fast.",
       "path": "/products/accident-insurance"
     },
-    {
-      "title": "Marine Cargo Insurance",
-      "icon": "fa-ship",
-      "description": "Secure goods in transit — protects against damage, theft, or natural risks by sea, air, or land.",
-      "path": "/products/marine-cargo-insurance"
-    }
+    
   ];
 
   return (
@@ -41,17 +36,18 @@ const ProductsDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
       <div className="row g-3">
         {/* Left Column: Why People Trust Us */}
         <div className="col-md-4">
-          <h3 className="products-dropdown__heading">Why People Trust Us:</h3>
-          <h4 className="products-dropdown__subheading">
+          <h3 className="products-dropdown__heading text-primary fw-bold">Why People Trust Us:</h3>
+          <h4 className="products-dropdown__subheading mt-2">
             Tailored Protection, Transparent Policies, Unmatched Care.
           </h4>
 
-          {/* Single Diamond Image (placeholder) */}
+          {/* Single Diamond Image */}
           <div className="single-diamond-image mb-3">
             <img
               src={trust}
               alt="Trusted by customers"
-              className="diamond-img"
+              className="diamond-img img-fluid rounded shadow-sm"
+              style={{ maxHeight: '200px', objectFit: 'cover' }}
             />
           </div>
 
@@ -61,32 +57,50 @@ const ProductsDropdownContent = ({ onLinkClick }) => { // 👈 Accept prop
 
           <Link
             to="/products"
-            className="products-dropdown__btn"
-            onClick={onLinkClick} // 👈 Close dropdown when clicked
+            className="btn btn-primary rounded-pill px-4 py-2"
+            onClick={onLinkClick}
           >
-            View all Services →
+            View all Services
           </Link>
         </div>
 
-        {/* Right Columns: Products in Small Cards */}
+        {/* Right Columns: Products in Modern Cards */}
         <div className="col-md-8">
-          <div className="row g-2">
+          <div className="row g-3">
             {/* Product Cards */}
             {products.map((item, i) => (
               <div key={i} className="col-md-6">
-                <Link
-                  to={item.path}
-                  className="product-card d-block"
-                  onClick={onLinkClick} // 👈 Close dropdown when clicked
-                >
-                  <div className="d-flex gap-2 align-items-start">
-                    <i className={`fa ${item.icon} fa-lg text-muted`}></i>
-                    <div>
-                      <h5 className="products-dropdown__product-title">{item.title}</h5>
-                      <p className="text-muted small mb-0">{item.description}</p>
+                <div className="product-card h-100 p-3 border-0 bg-light-subtle rounded-3 transition-all"
+                     style={{ 
+                       boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
+                       transition: 'all 0.3s ease',
+                       cursor: 'pointer'
+                     }}
+                     onMouseEnter={(e) => {
+                       e.target.style.transform = 'translateY(-5px)';
+                       e.target.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+                     }}
+                     onMouseLeave={(e) => {
+                       e.target.style.transform = 'translateY(0)';
+                       e.target.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+                     }}>
+                  <Link
+                    to={item.path}
+                    className="text-decoration-none d-block h-100"
+                    onClick={onLinkClick}
+                  >
+                    <div className="d-flex gap-3 align-items-start">
+                      <div className=" rounded-circle d-flex align-items-center justify-content-center"
+                           style={{ width: '40px', height: '40px' }}>
+                        <i className={`fa ${item.icon} text-primary`}></i>
+                      </div>
+                      <div>
+                        <h5 className="product-title mb-2 fw-semibold">{item.title}</h5>
+                        <p className="text-muted small mb-0">{item.description}</p>
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                </div>
               </div>
             ))}
           </div>

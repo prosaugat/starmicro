@@ -6,8 +6,9 @@ import management from '../assets/images/teamPhotos/management.jpg';
 import ImageCard from '../ui/ImageCard';
 import TeamSlider from '../components/TeamSlider'; // Keep the import
 import '../assets/css/slides.css';
+
 // Add 'showSlider' prop, defaulting to true
-const ManagementTeam = ({ showSlider = true }) => {
+const ManagementTeam = () => {
   const info = [
     {
       image: ceo,
@@ -28,32 +29,36 @@ const ManagementTeam = ({ showSlider = true }) => {
       appointmentDate: '13 Kartik, 2080',
     }
   ];
-const slide = {
+
+  const heroimage = {
     name: "MANAGEMENT TEAM",
     image: management,
   };
+
   return (
-    <div className="container py-4">  <div className="team-card-container">
-      <div className="team-card">
-        {/* Team Image */}
-        <div
-          className="team-card-image"
+    <div className="container py-4" style={{marginTop:'90px'}}>
+      {/* Hero Section */}
+      <div className="hero-section position-relative mb-5" style={{height: '650px'}}>
+        {/* Background Image with Opacity Filter */}
+        <div 
+          className="position-absolute top-0 start-0 w-100 h-100"
           style={{
-            backgroundImage: `url(${slide.image})`,
+            backgroundImage: `url(${heroimage.image})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            height: '800px', // Fixed height for consistency
+            filter: 'brightness(0.7)', // Adds opacity effect
+            zIndex: 0
           }}
-        >{/* Card Content */}
-        <div className="team-card-content">
-          <h3 className="team-card-title fw-bold">{slide.name}</h3>
-        </div>
-        </div>
-
+        />
         
+        {/* Text Content */}
+        <div className="position-absolute top-50 start-0 w-100 text-center text-white" style={{transform: 'translateY(-50%)', zIndex: 1}}>
+          <h1 className="hero-title fw-bold">{heroimage.name}</h1>
+        </div>
       </div>
-    </div>
-       <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Leadership Team</h2>
+
+      {/* Management Team Section */}
+      <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Leadership Team</h2>
       <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
         {info.map((member, index) => (
           <div className="col d-flex justify-content-center" key={index}>

@@ -13,7 +13,7 @@ const coreValues = [
     description: 'We design long-term solutions that support Nepal’s financial resilience and inclusive growth.',
     image: sustainable,
     icon: '🌱',
-    navIcon: 'bi bi-tree', // Bootstrap Icon
+    navIcon: 'bi bi-tree',
     link: '/about/sustainable'
   },
   {
@@ -47,6 +47,7 @@ const coreValues = [
 
 const HeroSlider = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const carousel = document.getElementById("heroCarousel");
@@ -60,9 +61,17 @@ const HeroSlider = () => {
       if (bsCarousel) bsCarousel.next();
     }, 5000);
 
+    // Scroll listener to hide nav icons after scrolling
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50); // Hide after 50px scroll
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
     return () => {
       clearInterval(interval);
       carousel.removeEventListener("slid.bs.carousel", handleSlide);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -73,7 +82,6 @@ const HeroSlider = () => {
         className="hero-slider carousel slide"
         data-bs-ride="carousel"
         data-bs-interval="5000"
-      // Removed inline style, handled by CSS
       >
         <div className="carousel-inner h-100">
           {coreValues.map((slide, idx) => (
@@ -92,15 +100,18 @@ const HeroSlider = () => {
                 <div className="fs-1 mb-2">{slide.icon}</div>
                 <h1 className="fw-bold display-5 hero-slide-title">{slide.title}</h1>
                 <p className="lead hero-slide-description">{slide.description}</p>
-                {/* Example button if needed */}
-                {/* <a href={slide.link} className="hero-slide-btn">Learn More</a> */}
               </div>
             </div>
           ))}
         </div>
 
-        {/* Removed the entire Bottom Navigation Icons section */}
-        <div className="hero-slider-nav position-absolute bottom-0 start-0 end-0 d-flex justify-content-center align-items-center gap-3 pb-3 z-3">
+        {/* Bottom Navigation Icons - Hidden on scroll */}
+        {/* <div 
+          className={`hero-slider-nav position-absolute bottom-0 start-0 end-0 d-flex justify-content-center align-items-center gap-3 pb-3 z-3 transition-opacity ${
+            isScrolled ? 'opacity-0' : 'opacity-100'
+          }`}
+          style={{ transition: 'opacity 0.3s ease-out' }}
+        >
           {coreValues.map((slide, idx) => (
             <button
               key={idx}
@@ -114,13 +125,13 @@ const HeroSlider = () => {
               <i className={`${slide.navIcon} fs-5`}></i>
             </button>
           ))}
-        </div>
+        </div> */}
+
         <div className="d-none d-md-block">
           <ActionBtn />
         </div>
-
-
       </div>
+
       {/* Mobile Action Buttons - Outside the Slider as a Row */}
       <div className="d-md-none action-btn-mobile-container">
         <div className="action-btn-mobile-row">

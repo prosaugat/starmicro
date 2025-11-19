@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
 import CompanyDropdownContent from './CompanyDropdownContent';
 import ProductsDropdownContent from './ProductsDropdownContent';
+import './css/Navbar.css';
 
 const Navbar = () => {
   const [isCompanyOpen, setIsCompanyOpen] = useState(false);
@@ -97,14 +98,15 @@ const Navbar = () => {
       {/* Main Navigation - Fixed */}
       <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom w-100 position-fixed top-[40px] start-0 end-0 z-2">
         <div className="container-fluid px-0">
-          {/* Logo on the left */}
-          <Link className="navbar-brand ms-3 px-2" to="/" onClick={closeAllMenus}>
-            <img
-              src={logo}
-              alt="Star Micro Insurance"
-              height="80"
-              className="d-inline-block align-text-top"
-            />
+          {/* Logo on the left - with responsive sizing */}
+          <Link className="navbar-brand ms-3 px-2 d-flex align-items-center" to="/" onClick={closeAllMenus}>
+            <div className="logo-container d-flex align-items-center justify-content-center">
+              <img
+                src={logo}
+                alt="Star Micro Insurance"
+                className="navbar-logo"
+              />
+            </div>
           </Link>
 
           {/* Hamburger button for mobile */}
@@ -186,8 +188,6 @@ const Navbar = () => {
             paddingBottom: '20px'
           }}
         >
-
-
           <div className="vstack gap-3 px-3 pt-3">
             <Link to="/" className="navbar-mobile-link" onClick={closeAllMenus}>
               Home

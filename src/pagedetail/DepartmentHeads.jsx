@@ -10,10 +10,9 @@ import claim from '../assets/images/hod/claim.jpg';
 import ImageCard from '../ui/ImageCard';
 import TeamSlider from '../components/TeamSlider'; // Keep the import
 import hod from '../assets/images/hod/hod.jpg';
-// import '../assets/css/slides.css';
 import '../assets/css/slides.css';
-// Add 'showSlider' prop, defaulting to true
-const DepartmentHeads = ({ showSlider = true }) => {
+
+const DepartmentHeads = () => {
   const info = [
     {
       image: hr,
@@ -58,35 +57,37 @@ const DepartmentHeads = ({ showSlider = true }) => {
       appointmentDate: '17 Bhadra, 2080',
     },
   ];
-const slide = {
-    name: "DEPARTment TEAM",
+
+  const heroimage = {
+    name: "DEPARTMENT TEAM",
     image: hod,
   };
+
   return (
-    <div className="container py-4" >
-      <div className="container py-4">  <div className="team-card-container">
-      <div className="team-card">
-        {/* Team Image */}
-        <div
-          className="team-card-image"
+    <div className="container py-4" style={{marginTop:'90px'}}>
+      {/* Hero Section */}
+      <div className="hero-section position-relative mb-5" style={{height: '500px'}}>
+        {/* Background Image with Opacity Filter */}
+        <div 
+          className="position-absolute top-0 start-0 w-100 h-100"
           style={{
-            backgroundImage: `url(${slide.image})`,
+            backgroundImage: `url(${heroimage.image})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            height: '800px', // Fixed height for consistency
+            filter: 'brightness(0.7)', // Adds opacity effect
+            zIndex: 0
           }}
-        >{/* Card Content */}
-        <div className="team-card-content">
-          <h3 className="team-card-title fw-bold">{slide.name}</h3>
-        </div>
-        </div>
-
+        />
         
+        {/* Text Content */}
+        <div className="position-absolute top-50 start-0 w-100 text-center text-white" style={{transform: 'translateY(-50%)', zIndex: 1}}>
+          <h1 className="hero-title fw-bold">{heroimage.name}</h1>
+        </div>
       </div>
-    </div>
-    </div>
+
+      {/* Department Heads Section */}
       <div className="row g-4">
-         <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Department Heads</h2>
+        <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Department Heads</h2>
         {info.map((member, index) => (
           <div key={index} className="col-md-4 d-flex justify-content-center">
             <ImageCard

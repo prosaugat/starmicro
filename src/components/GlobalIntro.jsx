@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from '../assets/images/logo.png';
 import './css/GlobalIntro.css';
+
 const coreValues = [
   {
     id: "1",
@@ -36,17 +37,36 @@ const coreValues = [
   },
 ];
 
-
-
 const GlobalIntro = ({ onCompleted }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [introCompleted, setIntroCompleted] = useState(false);
 
   useEffect(() => {
+    // Reliable page refresh detection
+    const isRefresh = 
+      (performance && 
+        performance.getEntriesByType('navigation')[0]?.type === 'reload') ||
+      (window.performance && 
+        window.performance.navigation.type === 1);
+
+    // If not a refresh and intro already shown, skip it
+    if (!isRefresh && sessionStorage.getItem('introShown') === 'true') {
+      setIntroCompleted(true);
+      onCompleted();
+      return;
+    }
+
+    // Show intro on refresh or first visit
     const timer = setInterval(() => {
       setCurrentIndex((prev) => {
         if (prev >= coreValues.length - 1) {
           clearInterval(timer);
-          setTimeout(onCompleted, 1000);
+          // Mark intro as shown for this session (for navigation)
+          sessionStorage.setItem('introShown', 'true');
+          setIntroCompleted(true);
+          setTimeout(() => {
+            onCompleted();
+          }, 1000);
           return prev;
         }
         return prev + 1;
@@ -55,6 +75,10 @@ const GlobalIntro = ({ onCompleted }) => {
 
     return () => clearInterval(timer);
   }, [onCompleted]);
+
+  if (introCompleted) {
+    return null;
+  }
 
   const current = coreValues[currentIndex];
   const isLastItem = currentIndex === coreValues.length - 1;
@@ -83,9 +107,7 @@ const GlobalIntro = ({ onCompleted }) => {
               className="text-center px-3"
             >
               {/* Logo Box */}
-              <div
-                className="ms-3 px-2"
-              >
+              <div className="ms-3 px-2">
                 <img
                   src={logo}
                   alt="Star Micro Insurance"
@@ -94,27 +116,19 @@ const GlobalIntro = ({ onCompleted }) => {
                 />
               </div>
 
-
               <h1
-                className="fw-bold mb-2 text-white" // Added text-white
+                className="fw-bold mb-2 text-white"
                 style={{
-                  fontSize: "clamp(2rem, 5vw, 3.5rem)", // Responsive font size
-                  textShadow: "0 2px 4px rgba(0,0,0,0.3)" // Added subtle shadow for readability
+                  fontSize: "clamp(2rem, 5vw, 3.5rem)",
+                  textShadow: "0 2px 4px rgba(0,0,0,0.3)"
                 }}
               >
-                <h3 className="text-warning">Star Micro Insurance</h3>
+                Star Micro Insurance
               </h1>
-
-              <p
-                className="mx-auto text-black" // Added text-black
-                style={{
-                  maxWidth: "480px",
-                  fontSize: "clamp(1rem, 2.5vw, 1.25rem)", // Responsive font size
-                  fontWeight: "500"
-                }}
-              >
+              
+              <h3 className="text-warning mb-3">
                 Shining a Light on Inclusive Insurance Solutions
-              </p>
+              </h3>
             </motion.div>
           ) : (
             // Regular slides
@@ -128,23 +142,24 @@ const GlobalIntro = ({ onCompleted }) => {
             >
               <div className="d-flex align-items-center justify-content-center flex-wrap gap-3 mb-3">
                 <span
-                  className="fw-bold text-white" // Added text-white
-                  style={{ fontSize: "clamp(1.2rem, 3vw, 1.5rem)" }} // Responsive size
+                  className="fw-bold text-white"
+                  style={{ fontSize: "clamp(1.2rem, 3vw, 1.5rem)" }}
                 >
                   We are
                 </span>
                 <span
                   style={{
-                    fontSize: "clamp(2.5rem, 6vw, 3.5rem)", // Responsive size
+                    fontSize: "clamp(2.5rem, 6vw, 3.5rem)",
                     display: "inline-block"
                   }}
                 >
                   {current.icon}
                 </span>
 
-                <h1 className="text-warning"
+                <h1 
+                  className="text-warning m-0"
                   style={{
-                    fontSize: "clamp(1.5rem, 4vw, 2rem)", // Responsive size
+                    fontSize: "clamp(1.5rem, 4vw, 2rem)",
                   }}
                 >
                   {current.title}
@@ -155,10 +170,10 @@ const GlobalIntro = ({ onCompleted }) => {
                 initial={{ y: 15, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.2 }}
-                className="mx-auto text-black" // Added text-white
+                className="mx-auto text-white"
                 style={{
                   maxWidth: "600px",
-                  fontSize: "clamp(1.1rem, 3vw, 1.3rem)", // Responsive size
+                  fontSize: "clamp(1.1rem, 3vw, 1.3rem)",
                   fontWeight: "500"
                 }}
               >
