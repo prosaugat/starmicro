@@ -1,24 +1,23 @@
 /* src/styles/pages/download.css */
 
 .download-item {
+  padding: 1rem !important; /* ← Added padding */
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   border-bottom: 1px solid #eee !important;
   border-radius: 4px;
 }
 
 .download-item:hover {
-  border-bottom: 2px solid #D4AF37 !important; /* Gold bottom border */
-  background-color: rgba(212, 175, 55, 0.05); /* Subtle gold tint */
-  color: #D4AF37 !important; /* Gold text color */
+  border-bottom: 2px solid #D4AF37 !important;
+  background-color: rgba(212, 175, 55, 0.05);
+  color: #D4AF37 !important;
 }
 
-/* Ensure child text elements inherit gold color on hover */
 .download-item:hover h5,
 .download-item:hover .badge {
   color: #D4AF37 !important;
 }
 
-/* Button hover effects */
 .download-item:hover .btn-outline-orange {
   border-color: #D4AF37;
   color: #D4AF37;
