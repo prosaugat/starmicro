@@ -95,6 +95,11 @@ const FAQ = () => {
   const [filteredFaqs, setFilteredFaqs] = useState(faqs);
   const [showNoResults, setShowNoResults] = useState(false);
 
+  // Add the toggleAccordion function
+  const toggleAccordion = (index) => {
+    setActiveIndex(activeIndex === index ? null : index);
+  };
+
   useEffect(() => {
     if (!searchTerm.trim()) {
       setFilteredFaqs(faqs);
