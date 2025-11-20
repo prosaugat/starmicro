@@ -1,4 +1,5 @@
-// DepartmentHeads.js
+// src/pages/DepartmentHeads.js
+
 import React from 'react';
 import hr from '../assets/images/hod/hr.jpg';
 import finance from '../assets/images/hod/finance.jpg';
@@ -8,9 +9,7 @@ import underwriting from '../assets/images/hod/underwriting.jpg';
 import it from '../assets/images/hod/it.jpg';
 import claim from '../assets/images/hod/claim.jpg';
 import ImageCard from '../ui/ImageCard';
-import TeamSlider from '../components/TeamSlider'; // Keep the import
 import hod from '../assets/images/hod/hod.jpg';
-import '../assets/css/slides.css';
 
 const DepartmentHeads = () => {
   const info = [
@@ -24,7 +23,7 @@ const DepartmentHeads = () => {
       image: finance,
       name: 'Mr. Prabin Pandey',
       position: 'Head of Finance',
-      appointmentDate: ' 11 Bhadra, 2080',
+      appointmentDate: '11 Bhadra, 2080',
     },
     {
       image: brand,
@@ -38,7 +37,7 @@ const DepartmentHeads = () => {
       position: 'Head of Reinsurance',
       appointmentDate: '2 Magh, 2080',
     },
-     {
+    {
       image: underwriting,
       name: 'Mr. Santosh Gharti',
       position: 'Head of Underwriting Department',
@@ -64,43 +63,48 @@ const DepartmentHeads = () => {
   };
 
   return (
-    <div className="container py-4" style={{marginTop:'90px'}}>
-      {/* Hero Section */}
-      <div className="hero-section position-relative mb-5" style={{height: '500px'}}>
-        {/* Background Image with Opacity Filter */}
+    <>
+      {/* Hero Section - Full Width */}
+      <div className="hero-section position-relative" style={{ height: '450px', overflow: 'hidden' }}>
         <div 
-          className="position-absolute top-0 start-0 w-100 h-100"
+          className="position-absolute top-0 start-0 w-100 h-100 department-hero-bg"
           style={{
             backgroundImage: `url(${heroimage.image})`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            filter: 'brightness(0.7)', // Adds opacity effect
+            backgroundPosition: 'center 30%', // Default: Desktop view
+            filter: 'brightness(0.7)',
             zIndex: 0
           }}
         />
         
-        {/* Text Content */}
-        <div className="position-absolute top-50 start-0 w-100 text-center text-white" style={{transform: 'translateY(-50%)', zIndex: 1}}>
-          <h1 className="hero-title fw-bold">{heroimage.name}</h1>
+        <div className="position-absolute top-50 start-0 w-100 text-center text-white" style={{ transform: 'translateY(-50%)', zIndex: 1 }}>
+          <h1 className="hero-title fw-bold fs-h1" style={{
+            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.5)'
+          }}>
+            {heroimage.name}
+          </h1>
         </div>
       </div>
 
-      {/* Department Heads Section */}
-      <div className="row g-4">
-        <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Department Heads</h2>
-        {info.map((member, index) => (
-          <div key={index} className="col-md-4 d-flex justify-content-center">
-            <ImageCard
-              image={member.image}
-              name={member.name}
-              position={member.position}
-              appointmentDate={member.appointmentDate}
-              bio={member.bio || ''}
-            />
-          </div>
-        ))}
+      {/* Content Section - Inside Container */}
+      <div className="container py-5 py-md-5">
+        <h2 className="mb-4 mb-md-5 text-center fs-h2">Meet Our Department Heads</h2>
+        <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+          {info.map((member, index) => (
+            <div key={index} className="col d-flex justify-content-center">
+              <ImageCard
+                image={member.image}
+                name={member.name}
+                position={member.position}
+                appointmentDate={member.appointmentDate}
+                bio={member.bio || ''}
+              />
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

@@ -1,16 +1,17 @@
 // src/components/ClaimForm.jsx
+
 import React, { useState } from 'react';
 
 const ClaimForm = () => {
   const [formData, setFormData] = useState({
-    policynumber: '', // Changed from policynumber
-    insuredname: '', // Changed from insuredname (matches Name of Insured)
-    phonenumber: '', // Changed from phonenumber (matches Contact Number)
-    email: '', // Matches Email
-    typeofinsurance: '', // New field for Type of Insurance
-    datetimeofincident: '', // New field for Date and Time of Incident
-    descriptionofloss: '', // New field for Description of Loss/Damage
-    placeofincident: '', // New field for Place of Incident
+    policynumber: '',
+    insuredname: '',
+    phonenumber: '',
+    email: '',
+    typeofinsurance: '',
+    datetimeofincident: '',
+    descriptionofloss: '',
+    placeofincident: '',
   });
 
   const handleChange = (e) => {
@@ -23,8 +24,6 @@ const ClaimForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Check for required fields as per your requirements
-    // Assuming Policy Number, Name of Insured, Contact Number, Date/Time of Incident are required
     if (!formData.policynumber || !formData.insuredname || !formData.phonenumber || !formData.datetimeofincident) {
       alert('Please fill in all required fields (Policy Number, Name of Insured, Contact Number, Date/Time of Incident).');
       return;
@@ -35,17 +34,17 @@ const ClaimForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="claim-form">
-      <h2 className="claim-form__title">Claim Intimation Form</h2>
+      <h2 className="claim-form__title fs-h2 mb-md">Claim Intimation Form</h2>
 
-      <div className="row g-3">
+      <div className="row g-4">
         {/* Policy Number */}
         <div className="col-12">
-          <label htmlFor="policynumber" className="form-label">
+          <label htmlFor="policynumber" className="form-label fs-body mb-sm">
             Policy Number <span className="text-danger">*</span>
           </label>
           <input
             type="text"
-            className="form-control claim-form__input"
+            className="form-control claim-form__input fs-body"
             id="policynumber"
             name="policynumber"
             value={formData.policynumber}
@@ -57,12 +56,12 @@ const ClaimForm = () => {
 
         {/* Name of Insured */}
         <div className="col-12">
-          <label htmlFor="insuredname" className="form-label">
+          <label htmlFor="insuredname" className="form-label fs-body mb-sm">
             Name of Insured <span className="text-danger">*</span>
           </label>
           <input
             type="text"
-            className="form-control claim-form__input"
+            className="form-control claim-form__input fs-body"
             id="insuredname"
             name="insuredname"
             value={formData.insuredname}
@@ -74,12 +73,12 @@ const ClaimForm = () => {
 
         {/* Contact Number */}
         <div className="col-md-6">
-          <label htmlFor="phonenumber" className="form-label">
+          <label htmlFor="phonenumber" className="form-label fs-body mb-sm">
             Contact Number <span className="text-danger">*</span>
           </label>
           <input
             type="tel"
-            className="form-control claim-form__input"
+            className="form-control claim-form__input fs-body"
             id="phonenumber"
             name="phonenumber"
             value={formData.phonenumber}
@@ -91,10 +90,12 @@ const ClaimForm = () => {
 
         {/* Email */}
         <div className="col-md-6">
-          <label htmlFor="email" className="form-label">Email</label>
+          <label htmlFor="email" className="form-label fs-body mb-sm">
+            Email
+          </label>
           <input
             type="email"
-            className="form-control claim-form__input"
+            className="form-control claim-form__input fs-body"
             id="email"
             name="email"
             value={formData.email}
@@ -105,11 +106,11 @@ const ClaimForm = () => {
 
         {/* Type of Insurance */}
         <div className="col-12">
-          <label htmlFor="typeofinsurance" className="form-label">
+          <label htmlFor="typeofinsurance" className="form-label fs-body mb-sm">
             Type of Insurance
           </label>
           <select
-            className="form-select claim-form__input"
+            className="form-select claim-form__input fs-body"
             id="typeofinsurance"
             name="typeofinsurance"
             value={formData.typeofinsurance}
@@ -126,12 +127,12 @@ const ClaimForm = () => {
 
         {/* Date and Time of Incident */}
         <div className="col-md-6">
-          <label htmlFor="datetimeofincident" className="form-label">
+          <label htmlFor="datetimeofincident" className="form-label fs-body mb-sm">
             Date and Time of Incident <span className="text-danger">*</span>
           </label>
           <input
             type="datetime-local"
-            className="form-control claim-form__input"
+            className="form-control claim-form__input fs-body"
             id="datetimeofincident"
             name="datetimeofincident"
             value={formData.datetimeofincident}
@@ -142,12 +143,12 @@ const ClaimForm = () => {
 
         {/* Place of Incident */}
         <div className="col-md-6">
-          <label htmlFor="placeofincident" className="form-label">
+          <label htmlFor="placeofincident" className="form-label fs-body mb-sm">
             Place of Incident <span className="text-danger">*</span>
           </label>
           <input
             type="text"
-            className="form-control claim-form__input"
+            className="form-control claim-form__input fs-body"
             id="placeofincident"
             name="placeofincident"
             value={formData.placeofincident}
@@ -159,11 +160,11 @@ const ClaimForm = () => {
 
         {/* Description of Loss/Damage */}
         <div className="col-12">
-          <label htmlFor="descriptionofloss" className="form-label">
+          <label htmlFor="descriptionofloss" className="form-label fs-body mb-sm">
             Description of Loss/Damage
           </label>
           <textarea
-            className="form-control claim-form__input"
+            className="form-control claim-form__input fs-body"
             id="descriptionofloss"
             name="descriptionofloss"
             rows="4"
@@ -175,11 +176,11 @@ const ClaimForm = () => {
 
         {/* Submit Button */}
         <div className="col-12">
-          <button type="submit" className="claim-form__submit-btn">
+          <button type="submit" className="claim-form__submit-btn btn btn-primary w-100 fs-body py-2">
             Submit Claim Intimation
           </button>
-          <small className="claim-form__note">
-            We’ll review your claim and contact you within 2–3 business days.
+          <small className="claim-form__note d-block mt-sm fs-small text-muted">
+            We'll review your claim and contact you within 2–3 business days.
           </small>
         </div>
       </div>

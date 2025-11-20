@@ -1,13 +1,11 @@
-// ManagementTeam.js
+// src/pages/ManagementTeam.js
+
 import ceo from '../assets/images/management/CEO.jpg';
 import dceo from '../assets/images/management/DCEO.jpg';
 import gm from '../assets/images/management/GM.jpg';
 import management from '../assets/images/teamPhotos/management.jpg';
 import ImageCard from '../ui/ImageCard';
-import TeamSlider from '../components/TeamSlider'; // Keep the import
-import '../assets/css/slides.css';
 
-// Add 'showSlider' prop, defaulting to true
 const ManagementTeam = () => {
   const info = [
     {
@@ -36,43 +34,49 @@ const ManagementTeam = () => {
   };
 
   return (
-    <div className="container py-4" style={{marginTop:'90px'}}>
-      {/* Hero Section */}
-      <div className="hero-section position-relative mb-5" style={{height: '650px'}}>
-        {/* Background Image with Opacity Filter */}
+    <>
+      {/* Full Width Hero Section with responsive background positioning */}
+      <div className="w-100 position-relative" style={{ height: '600px', overflow: 'hidden' }}>
         <div 
           className="position-absolute top-0 start-0 w-100 h-100"
           style={{
             backgroundImage: `url(${heroimage.image})`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            filter: 'brightness(0.7)', // Adds opacity effect
+            backgroundPosition: 'center top', // 👈 Key change: Focus on top of image to show faces
+            filter: 'brightness(0.7)',
             zIndex: 0
           }}
         />
         
-        {/* Text Content */}
-        <div className="position-absolute top-50 start-0 w-100 text-center text-white" style={{transform: 'translateY(-50%)', zIndex: 1}}>
-          <h1 className="hero-title fw-bold">{heroimage.name}</h1>
+        <div className="position-absolute top-50 start-50 w-100 text-center text-white" style={{ transform: 'translate(-50%, -50%)', zIndex: 1 }}>
+          <h1 className="hero-title fw-bold fs-h1" style={{ 
+            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.5)'
+          }}>
+            {heroimage.name}
+          </h1>
         </div>
       </div>
 
-      {/* Management Team Section */}
-      <h2 className="mb-4 text-center text-lg font-weight-bold">Meet Our Leadership Team</h2>
-      <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
-        {info.map((member, index) => (
-          <div className="col d-flex justify-content-center" key={index}>
-            <ImageCard
-              image={member.image}
-              name={member.name}
-              position={member.position}
-              appointmentDate={member.appointmentDate}
-              bio={member.bio || ''}
-            />
-          </div>
-        ))}
+      {/* Content Section */}
+      <div className="container py-5 py-md-5">
+        {/* Management Team Section */}
+        <h2 className="mb-4 mb-md-5 text-center fs-h2">Meet Our Leadership Team</h2>
+        <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+          {info.map((member, index) => (
+            <div className="col d-flex justify-content-center" key={index}>
+              <ImageCard
+                image={member.image}
+                name={member.name}
+                position={member.position}
+                appointmentDate={member.appointmentDate}
+                bio={member.bio || ''}
+              />
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

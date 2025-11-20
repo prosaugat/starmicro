@@ -8,7 +8,8 @@ import './assets/css/main.css';
 import './assets/css/pages.css';
 import './assets/css/responsive.css';
 import './assets/css/theme.css';
-
+import AppRouter from './routes/AppRouter';
+import './styles/custom-utilities.css'
 const App = () => {
    useEffect(() => {
     AOS.init({ duration: 800, once: true });
@@ -16,7 +17,9 @@ const App = () => {
 
   return (
     <Router>
-      <AppContent />
+      {/* <AppRouter /> */}
+      {/* removed as user performance degraded */}
+      <AppContent/> 
     </Router>
   );
 };

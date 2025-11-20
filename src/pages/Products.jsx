@@ -1,8 +1,9 @@
+// src/pages/Products.jsx
+
 import React from 'react';
 import SEO from '../components/SEO';
 import ProductCard from '../components/ProductCard';
 
-// Define your SVG icons as strings
 const motorIconSvg = `
   <svg fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
     <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
@@ -31,7 +32,6 @@ const accidentIconSvg = `
     <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
   </svg>
 `;
-
 
 const Products = () => {
   const products = [
@@ -63,7 +63,6 @@ const Products = () => {
         "Financial protection against unexpected accidents and injuries. Stay covered with comprehensive personal accident insurance plans.",
       path: "/products/accident-insurance",
     },
-   
   ];
   
   return (
@@ -73,60 +72,20 @@ const Products = () => {
         description="Explore our range of non-life insurance products tailored for you."
       />
 
-      {/* Header Section */}
-      <section
-        className="py-5 py-md-6"
-        style={{
-          background: "linear-gradient(135deg, #faf8f3 0%, #ffffff 100%)",
-        }}
-      >
-        <div className="container" style={{marginTop:'90px'}}>
+      <section className="py-md">
+        <div className="container" style={{ marginTop: '90px' }}>
           <div className="text-center mb-5">
-            <h1
-              className="display-4 fw-bold mb-3"
-              style={{
-                fontSize: "3.5rem",
-                fontWeight: 700,
-                color: "#000",
-                letterSpacing: "-1px",
-              }}
-            >
-             Our <span className="text-warning">Insured Products</span>
+            <h1 className="fs-h1 mb-3">
+              Our <span className="text-warning">Insured Products</span>
             </h1>
-            <p
-              className="lead"
-              style={{
-                fontSize: "1.3rem",
-                color: "#666",
-                maxWidth: "700px",
-                margin: "0 auto",
-              }}
-            >
+            <p className="text-muted fs-body mx-auto" style={{ maxWidth: "700px" }}>
               Protect what matters most with our tailored insurance products designed for your peace of mind
             </p>
           </div>
 
-          {/* Products Grid - MODIFIED FOR DESKTOP STRUCTURE */}
-          <div
-            className="row g-4 mb-4"
-            style={{
-              display: "grid",
-              gap: "30px",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              "@media (minWidth: 1200px)": {
-                gridTemplateColumns: "repeat(5, 1fr)",
-                justifyContent: "center",
-              },
-            }}
-          >
+          <div className="row g-4">
             {products.map((product, index) => (
-              <div
-                key={index}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
+              <div key={index} className="col-md-6 col-lg-3">
                 <ProductCard
                   title={product.title}
                   iconSvg={product.iconSvg}
@@ -136,7 +95,6 @@ const Products = () => {
               </div>
             ))}
           </div>
-          
         </div>
       </section>
     </div>

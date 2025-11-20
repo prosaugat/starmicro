@@ -1,4 +1,5 @@
 // src/components/Navbar.jsx
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
@@ -10,8 +11,42 @@ const Navbar = () => {
   const [isCompanyOpen, setIsCompanyOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false); // Track if any dropdown is open
   const companyTimeoutRef = useRef(null);
   const productsTimeoutRef = useRef(null);
+
+  // Prevent scrolling when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      // Add overflow hidden to body
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+    } else {
+      // Restore normal scrolling
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+    }
+
+    return () => {
+      // Clean up when component unmounts
+      if (isMobileMenuOpen) {
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width = '';
+      }
+    };
+  }, [isMobileMenuOpen]);
+
+  // Update body class when dropdown state changes
+  useEffect(() => {
+    if (isDropdownOpen) {
+      document.body.classList.add('dropdown-open');
+    } else {
+      document.body.classList.remove('dropdown-open');
+    }
+  }, [isDropdownOpen]);
 
   // Cleanup timeouts on unmount
   useEffect(() => {
@@ -25,30 +60,40 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
     setIsCompanyOpen(false);
     setIsProductsOpen(false);
+    setIsDropdownOpen(false); // Also close dropdown state
   };
 
   const handleDropdownLinkClick = () => {
     setIsCompanyOpen(false);
     setIsProductsOpen(false);
     setIsMobileMenuOpen(false);
+    setIsDropdownOpen(false); // Also close dropdown state
   };
 
   const handleCompanyMouseEnter = () => {
     if (companyTimeoutRef.current) clearTimeout(companyTimeoutRef.current);
     setIsCompanyOpen(true);
+    setIsDropdownOpen(true); // Set dropdown open state
   };
 
   const handleCompanyMouseLeave = () => {
-    companyTimeoutRef.current = setTimeout(() => setIsCompanyOpen(false), 300);
+    companyTimeoutRef.current = setTimeout(() => {
+      setIsCompanyOpen(false);
+      setIsDropdownOpen(false); // Clear dropdown open state
+    }, 300);
   };
 
   const handleProductsMouseEnter = () => {
     if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
     setIsProductsOpen(true);
+    setIsDropdownOpen(true); // Set dropdown open state
   };
 
   const handleProductsMouseLeave = () => {
-    productsTimeoutRef.current = setTimeout(() => setIsProductsOpen(false), 300);
+    productsTimeoutRef.current = setTimeout(() => {
+      setIsProductsOpen(false);
+      setIsDropdownOpen(false); // Clear dropdown open state
+    }, 300);
   };
 
   // Desktop nav items (shared structure)
@@ -73,8 +118,7 @@ const Navbar = () => {
   return (
     <header className="navbar-header">
       {/* Top Bar - Fixed */}
-      <div className="navbar-top-bar d-none d-md-block bg-dark text-white  position-fixed top-0 start-0 end-0 z-3"
-      >
+      <div className="navbar-top-bar d-none d-md-block bg-dark text-white position-fixed top-0 start-0 end-0 z-3">
         <div className="container d-flex justify-content-between align-items-center">
           <div className="d-flex align-items-center gap-4">
             <span className="navbar-contact-item d-flex align-items-center">
@@ -96,7 +140,7 @@ const Navbar = () => {
       </div>
 
       {/* Main Navigation - Fixed */}
-      <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom w-100 position-fixed top-[40px] start-0 end-0 z-2">
+      <nav className="navbar navbar-main navbar-expand-lg navbar-light bg-white border-bottom w-100 position-fixed top-[40px] start-0 end-0 z-2">
         <div className="container-fluid px-0">
           {/* Logo on the left - with responsive sizing */}
           <Link className="navbar-brand ms-3 px-2 d-flex align-items-center" to="/" onClick={closeAllMenus}>
@@ -153,7 +197,7 @@ const Navbar = () => {
                       )}
                       {item.type === 'products' && isProductsOpen && (
                         <div
-                          className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2"
+                          className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[1200px]"
                           onMouseEnter={handleProductsMouseEnter}
                           onMouseLeave={handleProductsMouseLeave}
                         >
@@ -177,14 +221,11 @@ const Navbar = () => {
       </nav>
       {isMobileMenuOpen && (
         <div
-          className="navbar-mobile-menu d-lg-none border-top position-fixed top-[120px] start-0 end-0 z-1 bg-white"
+          className="navbar-mobile-menu d-lg-none border-top position-fixed start-0 end-0 z-1 bg-white"
           style={{
-            maxHeight: 'calc(100vh - 90px)',
+            top: '65px', // matches new navbar position on small screens
+            maxHeight: 'calc(100vh - 65px)',
             overflowY: 'auto',
-            top: '90px',
-            left: '0',
-            right: '0',
-            bottom: '0',
             paddingBottom: '20px'
           }}
         >

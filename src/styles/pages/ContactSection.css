@@ -1,0 +1,142 @@
+/* src/components/ContactSection.css */
+.contact-section {
+  background: #373737;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(230, 166, 0, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #e6a600 0%, #ffbd1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.contact-item {
+  position: relative;
+  padding-left: 25px;
+}
+
+.contact-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #e6a600 0%, #ffbd1a 100%);
+}
+
+.contact-link:hover {
+  color: #e6a600 !important;
+}
+
+.contact-form-side {
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.contact-form-side:hover {
+  box-shadow: 0 10px 30px rgba(230, 166, 0, 0.2) !important;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #e6a600 0%, #ffbd1a 100%);
+  border: none;
+  color: #000;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(230, 166, 0, 0.4) !important;
+}
+
+.submit-button:active {
+  transform: translateY(-1px);
+}
+
+/* Bootstrap form control styles */
+.form-control {
+  background-color: #f8f8f8;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 1rem;
+  color: #000;
+  font-family: 'Satoshi', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #e6a600;
+  background: #fff;
+}
+
+.form-control-lg {
+  font-size: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+  .contact-section::before {
+    display: none;
+  }
+  
+  .contact-info-side {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-header h2 {
+    font-size: 3rem !important;
+  }
+  
+  .contact-item {
+    padding-left: 15px;
+  }
+  
+  .contact-value {
+    font-size: 1.2rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-section {
+    padding: 40px 20px;
+  }
+  
+  .contact-form-side {
+    padding: 30px 20px !important;
+  }
+  
+  .form-title {
+    font-size: 1.7rem !important;
+  }
+  
+  .form-control-lg {
+    padding: 14px 16px !important;
+  }
+}

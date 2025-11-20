@@ -192,6 +192,7 @@
 /* Individual Product Pages */
 .page-product-detail {
   --bg-primary: #f9fafb; /* Clean background for product details */
+  margin-top: 30px;
 }
 
 .page-product-detail .product-detail-content {

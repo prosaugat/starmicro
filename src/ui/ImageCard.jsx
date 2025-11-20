@@ -1,26 +1,60 @@
-// src/ui/ImageCard.jsx
-import React from 'react';
+// src/ui/ImageCard.js
+
+import React, { useState } from "react";
 
 const ImageCard = ({ image, name, position, appointmentDate, bio }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
-    <div className="image-card-container   ">
-      <div className="image-card">
-        <img src={image} alt={name} className="img-fluid" />
-      </div>
+    <div className="d-flex align-items-center justify-content-center p-1">
+      <div
+        style={{ maxWidth: "18rem" }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        {/* IMAGE + OVERLAY */}
+        <div className="position-relative">
+          <img
+            src={image}
+            alt="image"
+            className="card-img-top img-fluid"
+            style={{
+              opacity: isHovered ? 0.3 : 1,
+              transition: "opacity 0.3s ease",
+            }}
+          />
 
-      {/* Always Visible: Name + Position */}
-      <div className="card-body p-3 text-center" style={{border:'none'}}>
-        <h5 className="card-title mb-0">{name}</h5>
-        <p className="card-text small text-muted mb-1">{position}</p>
-      </div>
+          {/* OVERLAY CONTENT */}
+          <div
+            className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-md bg-white"
+            style={{
+              opacity: isHovered ? 0.9 : 0,
+              transition: "opacity 0.3s ease",
+              pointerEvents: "none",
+              border:'1px solid #e6a600'
+            }}
+          >
+            <div className="text-center">
+              <h5 className="fw-bold mb-sm fs-h3">{name}</h5>
+              <p className="text-secondary mb-sm fs-small">{position}</p>
+              {appointmentDate && <p className="small mb-sm fs-small">{appointmentDate}</p>}
+              <p className="mb-0 fs-small">{bio}</p>
+            </div>
+          </div>
+        </div>
 
-      {/* Hover Overlay: Bio + Appointment Date */}
-      <div className="bio-overlay">
-        <div className="bio-content">
-          <h5>{name}</h5>
-          <p className="small mb-1">{position}</p>
-          <p className="small text-accent mb-2">{appointmentDate}</p>
-          <p className="bio-text">{bio}</p>
+        {/* CARD BODY */}
+        <div
+          className="card-body text-center p-md"
+          style={{
+            opacity: isHovered ? 0 : 1,
+            visibility: isHovered ? "hidden" : "visible",
+            transition: "opacity 0.3s ease",
+            height: "auto",
+          }}
+        >
+          <h5 className="fw-bold mb-sm fs-h3">{name}</h5>
+          <p className="text-dark mb-0 fs-small">{position}</p>
         </div>
       </div>
     </div>

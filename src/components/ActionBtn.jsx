@@ -1,4 +1,5 @@
 // src/components/ActionBtn.jsx
+
 import React from 'react';
 
 const ActionBtn = () => {
@@ -9,20 +10,20 @@ const ActionBtn = () => {
   ];
 
   return (
-    <div className="action-btn-container">
+    <div className="action-btn-container d-flex gap-md">
       {actions.map((item, i) => (
         <a
           key={i}
           href={item.href}
           aria-label={item.label}
-          className="action-btn-tab"
+          className="action-btn-tab d-flex align-items-center justify-content-center rounded-3"
         >
-          <div className="action-btn-icon-only">
-            <i className={`${item.icon} fs-5`}></i>
+          <div className="action-btn-icon-only d-flex align-items-center justify-content-center">
+            <i className={`${item.icon} fs-lg`}></i>
           </div>
-          <div className="action-btn-full">
-            <i className={`${item.icon} fs-5 me-2`}></i>
-            <span>{item.label}</span>
+          <div className="action-btn-full d-none d-lg-flex align-items-center">
+            <i className={`${item.icon} fs-lg me-md`}></i>
+            <span className="fs-body">{item.label}</span>
           </div>
         </a>
       ))}

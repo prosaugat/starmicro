@@ -1,0 +1,71 @@
+/* Import Satoshi (optional - if hosted via CDN or local fonts) */
+/* Example: 
+@import url('https://fonts.cdnfonts.com/css/satoshi');
+*/
+@import url('https://fonts.cdnfonts.com/css/satoshi');
+
+/* Global Typography */
+:root {
+  /* Font family */
+  --font-family-base: 'Satoshi', sans-serif;
+
+  /* Typography Scale */
+  --font-size-h1: 2.5rem;   /* 40px */
+  --font-size-h2: 2rem;     /* 32px */
+  --font-size-body: 1rem;   /* 16px */
+  --font-size-small: 0.875rem; /* 14px */
+
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+}
+
+/* Apply Satoshi globally */
+body, html {
+  font-family: var(--font-family-base);
+}
+
+/* Typography utilities */
+.fs-h1 { 
+  font-size: var(--font-size-h1) !important; 
+  font-family: var(--font-family-base) !important;
+}
+
+.fs-h2 { 
+  font-size: var(--font-size-h2) !important; 
+  font-family: var(--font-family-base) !important;
+}
+
+.fs-body { 
+  font-size: var(--font-size-body) !important; 
+  font-family: var(--font-family-base) !important;
+}
+
+.fs-small { 
+  font-size: var(--font-size-small) !important; 
+  font-family: var(--font-family-base) !important;
+}
+
+/* Spacing — padding */
+.p-xs { padding: var(--space-xs) !important; }
+.p-sm { padding: var(--space-sm) !important; }
+.p-md { padding: var(--space-md) !important; }
+.p-lg { padding: var(--space-lg) !important; }
+.p-xl { padding: var(--space-xl) !important; }
+
+/* Spacing — margins */
+.m-xs { margin: var(--space-xs) !important; }
+.m-sm { margin: var(--space-sm) !important; }
+.m-md { margin: var(--space-md) !important; }
+.m-lg { margin: var(--space-lg) !important; }
+.m-xl { margin: var(--space-xl) !important; }
+
+/* Vertical spacing helpers */
+.mt-md { margin-top: var(--space-md) !important; }
+.mb-lg { margin-bottom: var(--space-lg) !important; }
+.pt-sm { padding-top: var(--space-sm) !important; }
+.pb-xl { padding-bottom: var(--space-xl) !important; }

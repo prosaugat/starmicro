@@ -1,4 +1,5 @@
-// BoardOfDirectors.js
+// src/pages/BoardOfDirectors.js
+
 import React from 'react';
 import prajuni from '../assets/images/75.jpg';
 import shreya from '../assets/images/76.jpg';
@@ -23,7 +24,7 @@ const BoardOfDirectors = () => {
       name: 'Ms. Shreya Rungta',
       position: 'Director',
       appointmentDate: '2023-08-30',
-      bio: 'Ms. Shreya Rungta serves as the Managing Director of Jagdamba Synthetics (P) Ltd. since March 2018, where she has successfully led growth and innovation in the synthetics industry. As a Board Member of Star Micro Insurance, she brings expertise in strategic planning, team leadership, and stakeholder management, contributing to the company’s positive and progressive work culture.'
+      bio: 'Ms. Shreya Rungta serves as the Managing Director of Jagdamba Synthetics (P) Ltd. since March 2018, where she has successfully led growth and innovation in the synthetics industry. As a Board Member of Star Micro Insurance, she brings expertise in strategic planning, team leadership, and stakeholder management, contributing to the company`s positive and progressive work culture.'
     },
     {
       id: 3,
@@ -55,36 +56,33 @@ const BoardOfDirectors = () => {
   const otherDirectors = directors.slice(1,5);
 
   return (
-    <div className="container py-5" style={{ marginTop: '90px' }}>
-      <h2 className="mb-5 text-center fw-bold" style={{ marginTop: '-80px', paddingTop: '80px' }}>
-        Board of Directors
-      </h2>
+    <div className="container py-md" style={{ marginTop: '90px' }}>
+      <h2 className="mb-md text-center fs-h2">Board of Directors</h2>
 
       {/* Chairman: Full-width, Centered */}
-      <div className="row justify-content-center mb-5">
-        <div className="col-lg-4 col-md-6 col-12 d-flex justify-content-center ">
+      <div className="row justify-content-center mb-md">
+        <div className="col-lg-4 col-md-6 col-12 d-flex justify-content-center">
           <BodCard
-           image={chairman.image}
+            image={chairman.image}
             name={chairman.name}
             position={chairman.position}
             appointmentDate={chairman.appointmentDate}
             bio={chairman.bio}
           />
-           
         </div>
       </div>
 
       {/* Other Directors: 3 in a row */}
       <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
         {otherDirectors.map((member) => (
-          <div className="col d-flex justify-content-center"  key={member.id}>
-              <BodCard
-             image={member.image}
+          <div className="col d-flex justify-content-center" key={member.id}>
+            <BodCard
+              image={member.image}
               name={member.name}
               position={member.position}
               appointmentDate={member.appointmentDate}
               bio={member.bio}
-          />
+            />
           </div>
         ))}
       </div>

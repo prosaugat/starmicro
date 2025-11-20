@@ -1,5 +1,7 @@
-import React from "react";
-import SEO from '../components/SEO';
+// src/pages/FAQ.jsx
+
+import React, { useState, useEffect } from 'react';
+import '../styles/pages/FAQ.css'
 
 const faqs = [
   {
@@ -83,69 +85,132 @@ const faqs = [
   },
   {
     question: "Where can I find company updates or notices?",
-    answer: "All official updates, public notices, and announcements are published on our website’s notice popup section and in the News page."
+    answer: "All official updates, public notices, and announcements are published on our website's notice popup section and in the News page."
   }
 ];
 
-const renderAnswer = (answer) => {
-  if (typeof answer === 'string') {
-    return <p className="mb-0">{answer}</p>;
-  }
+const FAQ = () => {
+  const [activeIndex, setActiveIndex] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filteredFaqs, setFilteredFaqs] = useState(faqs);
+  const [showNoResults, setShowNoResults] = useState(false);
 
-  return answer.map((part, idx) => {
-    if (Array.isArray(part)) {
+  useEffect(() => {
+    if (!searchTerm.trim()) {
+      setFilteredFaqs(faqs);
+      setShowNoResults(false);
+      return;
+    }
+
+    const results = faqs.filter(faq =>
+      faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (typeof faq.answer === 'string'
+        ? faq.answer.toLowerCase().includes(searchTerm.toLowerCase())
+        : JSON.stringify(faq.answer).toLowerCase().includes(searchTerm.toLowerCase()))
+    );
+
+    setFilteredFaqs(results);
+    setShowNoResults(results.length === 0);
+  }, [searchTerm]);
+
+  const renderAnswer = (answer) => {
+    if (typeof answer === 'string') {
+      return <p className="fs-body">{answer}</p>;
+    }
+
+    if (Array.isArray(answer)) {
+      const [firstPart, list, lastPart] = answer;
+
       return (
-        <ul key={idx} className="mb-2 ps-4" style={{ color: 'var(--text-secondary)' }}>
-          {part.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
+        <div>
+          {firstPart && <p className="fs-body">{firstPart}</p>}
+
+          {Array.isArray(list) && (
+            <ul className="ps-4 mb-0">
+              {list.map((item, idx) => (
+                <li key={idx} className="fs-small mb-md">{item}</li>
+              ))}
+            </ul>
+          )}
+
+          {lastPart && <p className="fs-body">{lastPart}</p>}
+        </div>
       );
     }
-    return <p key={idx} className="mb-2">{part}</p>;
-  });
-};
 
-const FAQ = () => {
+    return <p className="fs-body">{JSON.stringify(answer)}</p>;
+  };
+
   return (
-    <div className="page-faq">
-      <SEO
-        title="Frequently Asked Questions"
-        description="Find answers to common questions about our insurance products and services."
-      />
-      <div className="container py-5" style={{ marginTop: '90px' }}>
-        <h2 className="text-center mb-5 fw-bold display-5">Frequently Asked Questions</h2>
-        <div className="row justify-content-center">
-          <div className="col-lg-9">
-            <div className="accordion" id="faqAccordion">
-              {faqs.map((faq, i) => (
-                <div className="accordion-item mb-3 shadow-sm border-0 rounded" key={i}>
-                  <h2 className="accordion-header" id={`heading${i}`}>
-                    <button
-                      className={`accordion-button ${i !== 0 ? "collapsed" : ""}`}
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target={`#collapse${i}`}
-                      aria-expanded={i === 0 ? "true" : "false"}
-                      aria-controls={`collapse${i}`}
-                    >
-                      {faq.question}
-                    </button>
-                  </h2>
-                  <div
-                    id={`collapse${i}`}
-                    className={`accordion-collapse collapse ${i === 0 ? "show" : ""}`}
-                    aria-labelledby={`heading${i}`}
-                    data-bs-parent="#faqAccordion"
-                  >
-                    <div className="accordion-body">
-                      {renderAnswer(faq.answer)}
-                    </div>
-                  </div>
+    <div className="bg-light py-md min-vh-100">
+      <div className="container">
+        <div className="text-center mb-md">
+          <h1 className="fs-h1 fw-bold mb-md">How can we help?</h1>
+          <p className="lead text-muted w-md-75 mx-auto fs-body">
+            Answers to common questions about <span className="text-warning fw-bold">Star Micro Insurance</span> services, claims, and payments.
+          </p>
+        </div>
+
+        <div className="search-wrapper mx-auto mb-md" style={{ maxWidth: '600px' }}>
+          <input
+            type="text"
+            className="search-input form-control form-control-lg rounded-pill py-2 px-5 fs-body"
+            placeholder="Search for a question..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <svg
+            className="search-icon position-absolute top-50 start-0 translate-middle-y ms-3"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
+            <path d="M21.71 20.29l-5.01-5.01C17.54 13.68 18 11.91 18 10c0-4.41-3.59-8-8-8S2 5.59 2 10s3.59 8 8 8c1.91 0 3.68-.46 5.28-1.3l5.01 5.01c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" />
+          </svg>
+        </div>
+
+        <div className="faq-container">
+          {filteredFaqs.map((faq, index) => (
+            <div
+              key={index}
+              className={`faq-item card border-0 shadow-sm mb-md overflow-hidden ${activeIndex === index ? 'active' : ''}`}
+            >
+              <div
+                className="faq-question card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center"
+                onClick={() => toggleAccordion(index)}
+                style={{ cursor: 'pointer' }}
+              >
+                <h5 className="mb-0 fs-h4 fw-semibold">{faq.question}</h5>
+                <div className="toggle-icon">
+                  <div className="toggle-line horizontal"></div>
+                  <div className="toggle-line vertical"></div>
                 </div>
-              ))}
+              </div>
+              <div
+                className={`faq-answer card-body p-0 overflow-hidden ${activeIndex === index ? 'show' : ''}`}
+                style={{ maxHeight: activeIndex === index ? '1000px' : '0', transition: 'max-height 0.4s ease-out' }}
+              >
+                <div className="p-md pt-0">
+                  {renderAnswer(faq.answer)}
+                </div>
+              </div>
             </div>
+          ))}
+        </div>
+
+        {showNoResults && (
+          <div className="no-results text-center py-md">
+            <p className="fs-body">No questions found matching your search.</p>
           </div>
+        )}
+
+        <div className="contact-box rounded-4 p-md text-center text-white my-md"
+          style={{ background: 'linear-gradient(135deg, #e6a600 0%, #ffbd1a 100%)' }}>
+          <h3 className="h3 fw-bold mb-md">Still have questions?</h3>
+          <p className="mb-md fs-body">Our support team is just a call away.</p>
+          <a href="/contact" className="contact-button btn btn-light fw-bold px-5 py-2 rounded-pill fs-body">
+            Contact Support
+          </a>
         </div>
       </div>
     </div>

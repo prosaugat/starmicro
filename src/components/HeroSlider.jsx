@@ -1,4 +1,5 @@
 // src/components/HeroSlider.jsx
+
 import React, { useEffect, useState } from "react";
 import ActionBtn from "./actionbtn";
 import affordable from "../assets/images/slides/affordable.png";
@@ -13,8 +14,6 @@ const coreValues = [
     description: 'We design long-term solutions that support Nepal’s financial resilience and inclusive growth.',
     image: sustainable,
     icon: '🌱',
-    navIcon: 'bi bi-tree',
-    link: '/about/sustainable'
   },
   {
     id: 'T',
@@ -22,8 +21,6 @@ const coreValues = [
     description: 'Integrity, transparency, and accountability guide every interaction with our customers.',
     image: trust,
     icon: '🤝',
-    navIcon: 'bi bi-shield-check',
-    link: '/about/trustworthy'
   },
   {
     id: 'A',
@@ -31,8 +28,6 @@ const coreValues = [
     description: 'Premiums are tailored for low-income households and small businesses across Nepal.',
     image: affordable,
     icon: '💰',
-    navIcon: 'bi bi-wallet2',
-    link: '/about/affordable'
   },
   {
     id: 'R',
@@ -40,8 +35,6 @@ const coreValues = [
     description: 'Fast, fair, and dependable claim settlements build lasting trust in every community we serve.',
     image: reliable,
     icon: '⚙️',
-    navIcon: 'bi bi-check2-circle',
-    link: '/about/reliable'
   }
 ];
 
@@ -61,9 +54,8 @@ const HeroSlider = () => {
       if (bsCarousel) bsCarousel.next();
     }, 5000);
 
-    // Scroll listener to hide nav icons after scrolling
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50); // Hide after 50px scroll
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -93,57 +85,32 @@ const HeroSlider = () => {
                 }}
               ></div>
 
-              {/* Overlay for better text contrast */}
               <div className="hero-slide-overlay"></div>
 
               <div className="carousel-caption d-md-block text-start">
-                <div className="fs-1 mb-2">{slide.icon}</div>
-                <h1 className="fw-bold display-5 hero-slide-title">{slide.title}</h1>
-                <p className="lead hero-slide-description">{slide.description}</p>
+                <div className="fs-h1 mb-md">{slide.icon}</div>
+                <h1 className="fw-bold fs-h1 hero-slide-title">{slide.title}</h1>
+                <p className="hero-slide-description fs-body">{slide.description}</p>
               </div>
             </div>
           ))}
         </div>
-
-        {/* Bottom Navigation Icons - Hidden on scroll */}
-        {/* <div 
-          className={`hero-slider-nav position-absolute bottom-0 start-0 end-0 d-flex justify-content-center align-items-center gap-3 pb-3 z-3 transition-opacity ${
-            isScrolled ? 'opacity-0' : 'opacity-100'
-          }`}
-          style={{ transition: 'opacity 0.3s ease-out' }}
-        >
-          {coreValues.map((slide, idx) => (
-            <button
-              key={idx}
-              type="button"
-              data-bs-target="#heroCarousel"
-              data-bs-slide-to={idx}
-              className={`hero-nav-btn d-flex align-items-center justify-content-center p-2 rounded ${activeIndex === idx ? 'active' : ''
-                }`}
-              aria-label={`Slide ${idx + 1}: ${slide.title}`}
-            >
-              <i className={`${slide.navIcon} fs-5`}></i>
-            </button>
-          ))}
-        </div> */}
-
         <div className="d-none d-md-block">
           <ActionBtn />
         </div>
       </div>
 
-      {/* Mobile Action Buttons - Outside the Slider as a Row */}
       <div className="d-md-none action-btn-mobile-container">
         <div className="action-btn-mobile-row">
-          <a href="#" className="action-btn-mobile" aria-label="Buy Policies">
+          <a href="#" className="action-btn-mobile fs-small" aria-label="Buy Policies">
             <i className="bi bi-credit-card fs-4"></i>
             <span>Buy Policies</span>
           </a>
-          <a href="#" className="action-btn-mobile" aria-label="Premium Calculator">
+          <a href="#" className="action-btn-mobile fs-small" aria-label="Premium Calculator">
             <i className="bi bi-calculator fs-4"></i>
             <span>Calculator</span>
           </a>
-          <a href="/claim" className="action-btn-mobile" aria-label="Make a Claim">
+          <a href="/claim" className="action-btn-mobile fs-small" aria-label="Make a Claim">
             <i className="bi bi-heart fs-4"></i>
             <span>Make a Claim</span>
           </a>
