@@ -11,9 +11,6 @@ const coreValues = [
   },
 ];
 
-;
-
-
 const GlobalIntro = ({ onCompleted }) => {
   const [stage, setStage] = useState('typing');
   const [displayText, setDisplayText] = useState("");
@@ -43,12 +40,11 @@ const GlobalIntro = ({ onCompleted }) => {
 
     const typeNextText = () => {
       if (currentTextIndex >= texts.length) {
-        // All texts completed
         sessionStorage.setItem('introShown', 'true');
         setTimeout(() => {
           setIntroCompleted(true);
           onCompleted();
-        }, 200); // Reduced from 600ms
+        }, 50); // Final delay reduced to 50ms
         return;
       }
 
@@ -56,19 +52,19 @@ const GlobalIntro = ({ onCompleted }) => {
       index = 0;
       setDisplayText("");
 
-      // Ultra-fast typing (20ms per character)
+      // Ultra-fast typing (5ms per character)
       typingInterval = setInterval(() => {
         if (index <= currentText.length) {
           setDisplayText(currentText.slice(0, index));
           index++;
         } else {
           clearInterval(typingInterval);
-          // Move to next text after minimal delay
+          // Minimal delay before next text
           textSequenceTimer = setTimeout(() => {
             setCurrentTextIndex(prev => prev + 1);
-          }, 100); // Reduced from 1500ms to 100ms
+          }, 20); // Reduced to 20ms
         }
-      }, 30); // Ultra-fast typing speed (reduced from 60ms)
+      }, 20); // Ultra-fast typing speed (5ms per character)
     };
 
     typeNextText();
@@ -89,7 +85,7 @@ const GlobalIntro = ({ onCompleted }) => {
         key={`text-${currentTextIndex}`}
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.2, ease: "easeOut" }} // Faster fade (reduced from 0.6s)
+        transition={{ duration: 0.1, ease: "easeOut" }} // Faster fade (100ms)
         className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
         style={{
           zIndex: 9999,
@@ -98,7 +94,6 @@ const GlobalIntro = ({ onCompleted }) => {
         }}
       >
         <div className="text-center px-3">
-          {/* Compact logo */}
           <div className="mb-3">
             <img
               src={logo}
@@ -108,9 +103,8 @@ const GlobalIntro = ({ onCompleted }) => {
             />
           </div>
 
-          {/* Ultra-fast typing animation */}
           <h1
-            className="fw-bold  mb-0"
+            className="fw-bold mb-0"
             style={{
               fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
               letterSpacing: "-0.03em",
@@ -119,9 +113,7 @@ const GlobalIntro = ({ onCompleted }) => {
               color:'var(--accent)'
             }}
             dangerouslySetInnerHTML={{ __html: displayText.replace(/\n/g, "<br/>") }}
-          >
-
-          </h1>
+          />
         </div>
       </motion.div>
     </AnimatePresence>

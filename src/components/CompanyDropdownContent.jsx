@@ -35,7 +35,7 @@ const CompanyDropdownContent = ({ onLinkClick }) => {
               <hr class="hr-small" />
               <h5 className="card-title fs-h4 mt-3 mb-2">Branches</h5>
               <p className="card-text fs-body mb-2">
-                40+ branches and growing across Nepal for your convenience.
+                20+ branches and growing across Nepal for your convenience.
                 <br />
                 <Link
                   to="/branches"

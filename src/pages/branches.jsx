@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import '../styles/pages/branches.css'
+import nepalMap from '../assets/images/nepalMap.png'
 const Branches = () => {
   const [selectedProvince, setSelectedProvince] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -64,8 +65,8 @@ const Branches = () => {
 
   // Generate email based on branch name
   const generateEmail = (branch) => {
-    const branchName = branch.type === 'main' 
-      ? branch.location 
+    const branchName = branch.type === 'main'
+      ? branch.location
       : branch.subBranch;
     return `${branchName.toLowerCase().replace(/\s+/g, '')}@starmicro.com.np`;
   };
@@ -110,15 +111,44 @@ const Branches = () => {
         </div>
       </header>
 
-      {/* HERO SECTION */}
-      <section className="text-white py-5"
-        style={{ background: "linear-gradient(90deg,#0d6efd,#20c997)" }}>
-        <div className="container text-center">
-          <h2 className="display-5 fw-bold mb-3">Our Branch Network Across Nepal</h2>
-          <p className="lead w-75 mx-auto">
-            Serving communities throughout Nepal with accessible microinsurance solutions.
-            Find your nearest branch today.
-          </p>
+      {/* HERO SECTION WITH MAP */}
+      <section className="text-white py-5 position-relative overflow-hidden"
+        style={{
+          background: "linear-gradient(90deg,#0d6efd,#20c997)",
+          minHeight: '500px'
+        }}>
+        {/* Map Background */}
+        <div className="position-absolute top-0 start-0 w-100 h-100 overflow-hidden">
+          <img
+            src={nepalMap}
+            alt="Nepal Map"
+            className="w-100 h-100 object-fit-cover opacity-20"
+            style={{ zIndex: 1 }}
+          />
+        </div>
+
+        {/* Content Overlay */}
+        <div className="container position-relative" style={{ zIndex: 2 }}>
+          <div className="row align-items-center">
+            <div className="col-lg-6">
+              <h2 className="display-5 fw-bold mb-3">Our Branch Network Across Nepal</h2>
+              <p className="lead w-75">
+                Serving communities throughout Nepal with accessible microinsurance solutions.
+                Find your nearest branch today.
+              </p>
+            </div>
+            <div className="col-lg-6 d-none d-lg-block">
+              <div className="d-flex justify-content-center">
+                <div className="border border-3 border-white rounded-circle p-2 d-flex align-items-center justify-content-center"
+                  style={{ width: '250px', height: '250px', background: 'rgba(255,255,255,0.1)' }}>
+                  <div className="text-center">
+                    <div className="fs-1 fw-bold">{filteredBranches.length}</div>
+                    <div className="small">Branches</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -128,25 +158,26 @@ const Branches = () => {
           <div className="row gy-3 align-items-center">
             <div className="col-md-8 d-flex gap-3">
               <div className="position-relative flex-grow-1">
-                <input
-                  type="text"
-                  className="form-control py-2"
-                  placeholder="Search branches by district, address, or contact..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
 
-              <select
-                className="form-select py-2"
-                value={selectedProvince}
-                onChange={(e) => setSelectedProvince(e.target.value)}
-              >
-                <option value="all">All Provinces</option>
-                {provinces.map((province, index) => (
-                  <option key={index} value={province}>{province}</option>
-                ))}
-              </select>
+                <select
+                  className="form-select py-2"
+                  value={selectedProvince}
+                  onChange={(e) => setSelectedProvince(e.target.value)}
+                >
+                  <option value="all">All Provinces</option>
+                  {provinces.map((province, index) => (
+                    <option key={index} value={province}>{province}</option>
+                  ))}
+                </select>
+              </div>
+              <input
+                type="text"
+                className="form-control py-2"
+                placeholder="Search branches by district, address, or contact..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+
             </div>
 
             <div className="col-md-4 text-md-end text-muted fw-semibold">
@@ -168,22 +199,22 @@ const Branches = () => {
           <div className="branches-grid">
             {filteredBranches.map((branch, i) => {
               // Compute branch name based on type
-              const branchName = branch.type === 'main' 
-                ? `${branch.location} Office` 
+              const branchName = branch.type === 'main'
+                ? `${branch.location} Office`
                 : `${branch.subBranch} Branch`;
-              
+
               // Get contact person (use generic for main offices)
-              const contactPerson = branch.type === 'main' 
-                ? "Branch Manager" 
+              const contactPerson = branch.type === 'main'
+                ? "Branch Manager"
                 : branch.contact || "N/A";
-              
+
               // Generate email and phone details
               const email = generateEmail(branch);
               const { display: phoneDisplay, tel: phoneTel } = getPhoneDetails(branch.phone);
 
               return (
-                <div 
-                  key={i} 
+                <div
+                  key={i}
                   className="branch-card"
                   data-province={branch.province.toLowerCase().replace(/\s+/g, '')}
                   data-district={branch.district.toLowerCase().replace(/\s+/g, '')}
@@ -225,15 +256,15 @@ const Branches = () => {
             })}
           </div>
 
-          <div 
-            className="no-results" 
-            id="noResults" 
+          <div
+            className="no-results"
+            id="noResults"
             style={{ display: filteredBranches.length === 0 ? 'block' : 'none' }}
           >
             No branches found matching your search.
           </div>
         </div>
-      </section>     
+      </section>
     </div>
   );
 };
