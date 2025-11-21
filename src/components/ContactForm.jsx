@@ -1,7 +1,7 @@
 // src/components/ContactForm.jsx
 
 import React, { useState } from 'react';
-import '../styles/pages/ContactSection.css'
+import '../styles/pages/ContactSection.css';
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -22,6 +22,7 @@ const ContactForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
+    // Reset form after submission
     setFormData({
       firstName: '',
       lastName: '',
@@ -33,84 +34,142 @@ const ContactForm = () => {
 
   return (
     <>
-      <h3 className="form-title fs-h3 fw-bold mb-md text-dark">Send us a message</h3>
+      <h3 className="form-title fs-3 fw-bold mb-5" style={{ color: '#000', fontSize: '2rem' }}>
+        Send us a message
+      </h3>
 
-      <form onSubmit={handleSubmit}>
-        <div className="row g-4">
-          <div className="col-md-6">
-            <div className="form-group mb-md">
-              <label className="text-dark fw-medium fs-small">First Name</label>
-              <input
-                type="text"
-                name="firstName"
-                value={formData.firstName}
-                onChange={handleChange}
-                required
-                className="form-control form-control-lg py-2 fs-body rounded-3"
-              />
-            </div>
-          </div>
-          <div className="col-md-6">
-            <div className="form-group mb-md">
-              <label className="text-dark fw-medium fs-small">Last Name</label>
-              <input
-                type="text"
-                name="lastName"
-                value={formData.lastName}
-                onChange={handleChange}
-                required
-                className="form-control form-control-lg py-2 fs-body rounded-3"
-              />
-            </div>
-          </div>
-          <div className="col-md-6">
-            <div className="form-group mb-md">
-              <label className="text-dark fw-medium fs-small">Email Address</label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="form-control form-control-lg py-2 fs-body rounded-3"
-              />
-            </div>
-          </div>
-          <div className="col-md-6">
-            <div className="form-group mb-md">
-              <label className="text-dark fw-medium fs-small">Phone Number</label>
-              <input
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                required
-                className="form-control form-control-lg py-2 fs-body rounded-3"
-              />
-            </div>
-          </div>
-          <div className="col-12">
-            <div className="form-group mb-md">
-              <label className="text-dark fw-medium fs-small">Your Message</label>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                rows="5"
-                className="form-control form-control-lg py-2 fs-body rounded-3"
-              ></textarea>
-            </div>
-          </div>
-          <div className="col-12">
-            <button
-              type="submit"
-              className="submit-button w-100 py-2 fs-body fw-bold bg-warning border-0 rounded-3 text-dark"
+      <form onSubmit={handleSubmit} className="contact-form">
+        <div className="form-row mb-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          <div className="form-group">
+            <label 
+              className="d-block fs-6 fw-semibold mb-2" 
+              style={{ color: '#333', fontSize: '0.95rem' }}
             >
-              Send Message
-            </button>
+              First Name
+            </label>
+            <input
+              type="text"
+              name="firstName"
+              value={formData.firstName}
+              onChange={handleChange}
+              required
+              className="form-control py-3 px-4 rounded-2"
+              style={{ 
+                background: '#f8f8f8', 
+                border: '2px solid transparent', 
+                fontSize: '1rem',
+                transition: 'all 0.3s ease'
+              }}
+            />
+          </div>
+          
+          <div className="form-group">
+            <label 
+              className="d-block fs-6 fw-semibold mb-2" 
+              style={{ color: '#333', fontSize: '0.95rem' }}
+            >
+              Last Name
+            </label>
+            <input
+              type="text"
+              name="lastName"
+              value={formData.lastName}
+              onChange={handleChange}
+              required
+              className="form-control py-3 px-4 rounded-2"
+              style={{ 
+                background: '#f8f8f8', 
+                border: '2px solid transparent', 
+                fontSize: '1rem',
+                transition: 'all 0.3s ease'
+              }}
+            />
           </div>
         </div>
+        
+        <div className="form-group mb-4">
+          <label 
+            className="d-block fs-6 fw-semibold mb-2" 
+            style={{ color: '#333', fontSize: '0.95rem' }}
+          >
+            Email Address
+          </label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            className="form-control py-3 px-4 rounded-2"
+            style={{ 
+              background: '#f8f8f8', 
+              border: '2px solid transparent', 
+              fontSize: '1rem',
+              transition: 'all 0.3s ease'
+            }}
+          />
+        </div>
+        
+        <div className="form-group mb-4">
+          <label 
+            className="d-block fs-6 fw-semibold mb-2" 
+            style={{ color: '#333', fontSize: '0.95rem' }}
+          >
+            Phone Number
+          </label>
+          <input
+            type="tel"
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
+            required
+            className="form-control py-3 px-4 rounded-2"
+            style={{ 
+              background: '#f8f8f8', 
+              border: '2px solid transparent', 
+              fontSize: '1rem',
+              transition: 'all 0.3s ease'
+            }}
+          />
+        </div>
+        
+        <div className="form-group mb-4">
+          <label 
+            className="d-block fs-6 fw-semibold mb-2" 
+            style={{ color: '#333', fontSize: '0.95rem' }}
+          >
+            Your Message
+          </label>
+          <textarea
+            name="message"
+            value={formData.message}
+            onChange={handleChange}
+            required
+            rows="4"
+            className="form-control py-3 px-4 rounded-2"
+            style={{ 
+              background: '#f8f8f8', 
+              border: '2px solid transparent', 
+              fontSize: '1rem',
+              transition: 'all 0.3s ease',
+              resize: 'vertical'
+            }}
+          ></textarea>
+        </div>
+        
+        <button
+          type="submit"
+          className="submit-button w-100 py-3 fs-5 fw-bold rounded-2 text-uppercase"
+          style={{ 
+            background: 'linear-gradient(135deg, #e6a600 0%, #ffbd1a 100%)',
+            color: '#000',
+            border: 'none',
+            cursor: 'pointer',
+            transition: 'all 0.3s ease'
+          }}
+        >
+          Send Message
+        </button>
       </form>
     </>
   );

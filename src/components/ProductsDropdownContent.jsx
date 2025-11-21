@@ -1,7 +1,6 @@
 // src/components/ProductsDropdownContent.jsx
 
 import { Link } from 'react-router-dom';
-import trust from '../assets/images/trust.jpeg';
 
 const ProductsDropdownContent = ({ onLinkClick }) => {
   const products = [
@@ -33,67 +32,40 @@ const ProductsDropdownContent = ({ onLinkClick }) => {
 
   return (
     <div className="products-dropdown-content">
-      <div className="row g-4">
-        {/* Left Column: Why People Trust Us */}
-        <div className="col-md-4">
-          <h3 className="products-dropdown__heading text-primary fw-bold fs-h2">Why People Trust Us:</h3>
-          <h4 className="products-dropdown__subheading mt-md fs-h3">
-            Tailored Protection, Transparent Policies, Unmatched Care.
-          </h4>
-
-          <div className="single-diamond-image mb-md">
-            <img
-              src={trust}
-              alt="Trusted by customers"
-              className="diamond-img img-fluid rounded shadow-sm"
-              style={{ maxHeight: '200px', objectFit: 'cover' }}
-            />
-          </div>
-
-          <p className="text-muted fs-small mb-md">
-            Choose Star Micro Insurance for personalized coverage, transparent policies, and exceptional service...
-          </p>
-
-          <Link
-            to="/products"
-            className="btn btn-primary rounded-pill px-4 py-2 fs-body"
-            onClick={onLinkClick}
-          >
-            View all Services
-          </Link>
-        </div>
-
-        {/* Right Columns: Products in Modern Cards */}
-        <div className="col-md-8">
-          <div className="row g-4">
-            {products.map((item, i) => (
-              <div key={i} className="col-md-6">
-                <div className="product-card h-100 p-md border-0 bg-light-subtle rounded-3 transition-all"
-                     style={{ 
-                       boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
-                       transition: 'all 0.3s ease',
-                       cursor: 'pointer'
-                     }}>
-                  <Link
-                    to={item.path}
-                    className="text-decoration-none d-block h-100"
-                    onClick={onLinkClick}
+      <div className="row g-3"> {/* Reduced gap for compactness */}
+        {products.map((item, i) => (
+          <div key={i} className="col-12 col-md-6 col-lg-3"> {/* 4 items per row on lg+, 2 on md, 1 on mobile */}
+            <div 
+              className="product-card h-100 p-3 border-0 bg-light-subtle rounded-3"
+              style={{ 
+                boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                cursor: 'pointer'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+              onMouseLeave={(e) => e.currentTarget.style.transform = 'none'}
+            >
+              <Link
+                to={item.path}
+                className="text-decoration-none d-block h-100 text-dark"
+                onClick={onLinkClick}
+              >
+                <div className="d-flex gap-2 align-items-start">
+                  <div 
+                    className="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                    style={{ width: '36px', height: '36px', backgroundColor: 'rgba(0,123,255,0.1)' }}
                   >
-                    <div className="d-flex gap-3 align-items-start">
-                      <div className="rounded-circle d-flex align-items-center justify-content-center" style={{ width: '40px', height: '40px' }}>
-                        <i className={`fa ${item.icon} text-primary`}></i>
-                      </div>
-                      <div>
-                        <h5 className="product-title mb-sm fw-semibold fs-h3">{item.title}</h5>
-                        <p className="text-muted fs-small mb-0">{item.description}</p>
-                      </div>
-                    </div>
-                  </Link>
+                    <i className={`fa ${item.icon} text-black`}></i>
+                  </div>
+                  <div>
+                    <h6 className="fw-semibold mb-1 fs-6">{item.title}</h6>
+                    <p className="text-muted small mb-0">{item.description}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              </Link>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </div>
   );

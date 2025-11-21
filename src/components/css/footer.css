@@ -258,7 +258,7 @@
     padding: 80px 40px 70px 40px;
     gap: 40px;
   }
-  
+
   .footer-bottom {
     padding: 30px 40px;
   }
@@ -270,11 +270,11 @@
     gap: 40px;
     padding: 80px 30px 70px 30px;
   }
-  
+
   .footer-heading::after {
     display: none;
   }
-  
+
   .footer-bottom {
     padding: 30px 30px;
   }
@@ -286,27 +286,27 @@
     gap: 40px;
     padding: 60px 20px 50px 20px;
   }
-  
+
   .footer-heading {
     margin-bottom: 20px;
   }
-  
+
   .minimal-map {
     max-width: 100%;
     height: 150px;
   }
-  
+
   .footer-bottom {
     flex-direction: column;
     text-align: center;
     padding: 25px 20px;
   }
-  
+
   .legal-links {
     justify-content: center;
     margin-top: 10px;
   }
-  
+
   .social-group {
     justify-content: center;
   }
@@ -317,11 +317,11 @@
     padding: 50px 15px 40px 15px;
     gap: 30px;
   }
-  
+
   .footer-heading {
     font-size: 0.8rem;
   }
-  
+
   .location-text,
   .contactValue,
   .officer-role,
@@ -330,26 +330,87 @@
   .footer-links a {
     font-size: 0.9rem;
   }
-  
+
   .footer-bottom {
     padding: 20px 15px;
   }
-  
+
   .copyright {
     font-size: 0.8rem;
   }
-  
+
   .legal-links {
     gap: 15px;
   }
-  
+
   .social-btn {
     width: 32px;
     height: 32px;
   }
-  
+
   .social-btn svg {
     width: 14px;
     height: 14px;
   }
 }
+
+/* src/components/css/footer.css */
+
+/* Update officer card layout */
+.officer-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.officer-image-container {
+  flex-shrink: 0;
+}
+
+.officer-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1a1a1a;
+  background-color: #222;
+}
+
+.officer-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.officer-role {
+  color: #e6a600;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.officer-name {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.officer-contact {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+/* Add hover effect */
+.officer-card:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: #222;
+}
+

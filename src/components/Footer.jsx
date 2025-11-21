@@ -22,12 +22,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="site-footer">
-      {/* Minimal custom CSS injection */}
-      <style jsx global>{`
-        @import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap');
-      `}</style>
-      
+    <footer className="site-footer">     
       <div className="footer-container">
         {/* Column 1: Location & Map */}
         <div className="footer-col">
@@ -60,10 +55,7 @@ const Footer = () => {
             <span className="contact-label">Email Support</span>
             <span className="contactValue">
               <a href="mailto:info@starmicroinsure.com">info@starmicroinsure.com</a>
-            </span>
-            <span className="contactValue">
-              <a href="mailto:claim@starmicroinsure.com">claim@starmicroinsure.com</a>
-            </span>
+            </span>            
           </div>
 
           <div className="contact-item">
@@ -72,21 +64,23 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Column 3: Key Officers */}
+        {/* Column 3: Key Officers - RESTRUCTURED */}
         <div className="footer-col">
           <div className="footer-heading">Key Officers</div>
           
-          {/* Information Officer */}
+          {/* Information Officer - Image on left, text on right */}
           <div className="officer-card">
-            <img 
-              src={dceo} 
-              alt="Deependra Raj Gautam" 
-              className="officer-img"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = 'https://via.placeholder.com/52/1a1a1a/e6a600?text=DR';
-              }}
-            />
+            <div className="officer-image-container">
+              <img 
+                src={dceo} 
+                alt="Deependra Raj Gautam" 
+                className="officer-img"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://via.placeholder.com/52/1a1a1a/e6a600?text=DR';
+                }}
+              />
+            </div>
             <div className="officer-info">
               <span className="officer-role">Information Officer</span>
               <span className="officer-name">Mr. Deependra Raj Gautam</span>
@@ -94,17 +88,19 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Nodal Officer */}
+          {/* Nodal Officer - Image on left, text on right */}
           <div className="officer-card">
-            <img 
-              src={brand} 
-              alt="Aman Bhatta" 
-              className="officer-img"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = 'https://via.placeholder.com/52/1a1a1a/e6a600?text=AB';
-              }}
-            />
+            <div className="officer-image-container">
+              <img 
+                src={brand} 
+                alt="Aman Bhatta" 
+                className="officer-img"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://via.placeholder.com/52/1a1a1a/e6a600?text=AB';
+                }}
+              />
+            </div>
             <div className="officer-info">
               <span className="officer-role">Nodal Officer</span>
               <span className="officer-name">Ms. Aman Bhatta</span>
