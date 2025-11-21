@@ -1,8 +1,7 @@
-// src/pages/Products.jsx
-
 import React from 'react';
 import SEO from '../components/SEO';
 import ProductCard from '../components/ProductCard';
+import '../styles/pages/products.css'
 
 const motorIconSvg = `
   <svg fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
@@ -33,7 +32,7 @@ const accidentIconSvg = `
   </svg>
 `;
 
-const Products = () => {
+const Products = ({removeMargin=false}) => {
   const products = [
     {
       title: "Motor Insurance",
@@ -66,38 +65,31 @@ const Products = () => {
   ];
   
   return (
-    <div className="page-products">
-      <SEO
-        title="Insurance Products"
-        description="Explore our range of non-life insurance products tailored for you."
-      />
-
-      <section className="py-md">
-        <div className="container" style={{ marginTop: '90px' }}>
-          <div className="text-center mb-5">
-            <h1 className="fs-h1 mb-3">
-              Our <span className="text-warning">Insured Products</span>
-            </h1>
-            <p className="text-muted fs-body mx-auto" style={{ maxWidth: "700px" }}>
-              Protect what matters most with our tailored insurance products designed for your peace of mind
-            </p>
-          </div>
-
-          <div className="row g-4">
-            {products.map((product, index) => (
-              <div key={index} className="col-md-6 col-lg-3">
-                <ProductCard
-                  title={product.title}
-                  iconSvg={product.iconSvg}
-                  description={product.description}
-                  linkTo={product.path}
-                />
-              </div>
-            ))}
-          </div>
+    <>
+      
+      
+      <div className="container py-5 py-md-6"style={removeMargin ? {} : { marginTop: '90px' }}>
+        <div className="text-center mb-5 mb-md-6">
+          <h1 className="display-3 fw-bold mb-3">Comprehensive <span className="text-warning">Protection</span></h1>
+          <p className="lead text-muted mx-auto" style={{ maxWidth: '700px' }}>
+           Tailored insurance products designed for your peace of minds
+          </p>
         </div>
-      </section>
-    </div>
+
+        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 g-md-5">
+          {products.map((product, index) => (
+            <div className="col" key={index}>
+              <ProductCard
+                title={product.title}
+                iconSvg={product.iconSvg}
+                description={product.description}
+                linkTo={product.path}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
   );
 };
 

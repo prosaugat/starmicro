@@ -130,7 +130,7 @@ const Navbar = () => {
           </div>
           <div className="d-flex align-items-center gap-4">
             <span className="navbar-contact-item d-flex align-items-center">
-              <i className="fa fa-envelope me-2"></i> info@starmicro.com
+              <i className="fa fa-envelope me-2"></i> info@starmicroinsure.com
             </span>
             <span className="navbar-contact-item d-flex align-items-center">
               <i className="fa fa-map-marker-alt me-2"></i> Bhanuchowk, Dhanusha, Janakpur

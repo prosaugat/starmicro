@@ -6,30 +6,13 @@ import './css/GlobalIntro.css';
 
 const coreValues = [
   {
-    id: "1",
-    title: "Sustainable",
-    icon: "🌱",
-    description: "Sustainable Protection for Every Generation",
-  },
-  {
-    id: "2",
-    title: "Trustworthy",
-    icon: "🤝",
-    description: "Trust That Stands the Test of Time",
-  },
-  {
-    id: "3",
-    title: "Affordable",
-    icon: "💰",
-    description: "Affordable Security, Uncompromised Care",
-  },
-  {
-    id: "4",
-    title: "Reliable",
-    icon: "⚙️",
-    description: "Reliable When It Matters Most",
+    description:
+      "S-Sustainable Protection for Every Generation <br/> T-Trust That Stands the Test of Time <br/> A-Affordable Security, Uncompromised Care <br/> R-Reliable When It Matters Most",
   },
 ];
+
+;
+
 
 const GlobalIntro = ({ onCompleted }) => {
   const [stage, setStage] = useState('typing');
@@ -44,7 +27,7 @@ const GlobalIntro = ({ onCompleted }) => {
   ];
 
   useEffect(() => {
-    const isRefresh = 
+    const isRefresh =
       (performance && performance.getEntriesByType('navigation')[0]?.type === 'reload') ||
       (window.performance && window.performance.navigation?.type === window.performance.navigation.TYPE_RELOAD);
 
@@ -85,7 +68,7 @@ const GlobalIntro = ({ onCompleted }) => {
             setCurrentTextIndex(prev => prev + 1);
           }, 100); // Reduced from 1500ms to 100ms
         }
-      }, 20); // Ultra-fast typing speed (reduced from 60ms)
+      }, 30); // Ultra-fast typing speed (reduced from 60ms)
     };
 
     typeNextText();
@@ -127,15 +110,17 @@ const GlobalIntro = ({ onCompleted }) => {
 
           {/* Ultra-fast typing animation */}
           <h1
-            className="fw-bold text-white mb-0"
+            className="fw-bold  mb-0"
             style={{
               fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
               letterSpacing: "-0.03em",
               lineHeight: 1.1,
-              textShadow: "0 1px 2px rgba(0,0,0,0.3)"
+              textShadow: "0 1px 2px rgba(0,0,0,0.3)",
+              color:'var(--accent)'
             }}
+            dangerouslySetInnerHTML={{ __html: displayText.replace(/\n/g, "<br/>") }}
           >
-            {displayText}
+
           </h1>
         </div>
       </motion.div>

@@ -46,7 +46,7 @@ const AppRouter = () => (
       <Route path="/branches" element={<Branches />} />
       {/*  Individual Product Detail Pages */}
       <Route path="/products/motor-insurance" element={<MotorInsurance />} />
-      <Route path="/products/property-micro-insurance" element={<PropertyMicroInsurance />} />
+      <Route path="/products/property-insurance" element={<PropertyMicroInsurance />} />
       <Route path="/products/burglary-insurance" element={<BurglaryInsurance />} />
       <Route path="/products/accident-insurance" element={<AccidentInsurance />} />
       <Route path="/products/marine-cargo-insurance" element={<MarineCargoInsurance />} />

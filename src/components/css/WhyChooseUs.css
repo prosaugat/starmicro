@@ -1,0 +1,30 @@
+/* src/components/WhyChooseUs.css */
+
+.choose-us-section {
+  background-color: #050505;
+  color: #fff;
+}
+
+.reason-card {
+  background: #111;
+  border: 1px solid #222;
+  transition: all 0.3s ease;
+}
+
+.reason-card:hover {
+  border-color: #e6a600;
+  background: #1a1a1a;
+}
+
+.milestone-item {
+  position: relative;
+}
+
+.milestone-number {
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.milestone-label {
+  font-weight: 500;
+}

@@ -26,25 +26,13 @@ body {
    THEME VARIABLES
    ========================= */
 :root {
-  /* Brand */
-  --brand-primary: #e6a600; 
-  --brand-accent: #D4AF37; 
-
-  /* Backgrounds */
-  --bg-primary: #b2afa58c;
-  --bg-secondary: #e3ded38a;
-  --bg-input: #fffbfb5e;
-  
-  /* Text */
-  --text-primary: #1F1F1F;
-  --text-secondary: #555555;
-
-  /* Borders */
-  --border-color: #E0E0E0;
-
-  /* Buttons */
-  --btn-primary-bg: var(--brand-primary);
-  --btn-primary-color: #fff;
+  --primary-black: #050505;
+  --secondary-black: #1a1a1a;
+  --brand-gold: #e6a600;
+  --brand-gold-light: #ffbd1a;
+  --text-grey: #888;
+  --bg-light: #f9f9f9;
+  --white: #ffffff;
 }
 
 
@@ -149,63 +137,6 @@ section {
   transform: scale(1.02);
 }
 
-/* =========================
-   FOOTER - DARK THEME
-   ========================= */
-.footer {
-  padding: 1.5rem 0;
-}
-
-.footer__slogan {
-  font-size: 0.85rem;
-  line-height: 1.4;
-  margin-bottom: 0.5rem;
-  color: #f0f0f0;
-}
-
-.footer__bottom {
-  font-size: 0.85rem;
-  color: #aaa;
-  text-align: center;
-  padding: 0.5rem 0;
-}
-
-.footer__link {
-  color: #e6a600;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
-}
-
-.footer__link:hover {
-  color: #ffcc00;
-  text-decoration: underline;
-  transform: translateX(2px);
-}
-
-.footer__social-btn {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1px solid #e6a600;
-  color: #e6a600;
-  transition: all 0.2s ease;
-  border-radius: 50%;
-  font-size: 1rem;
-  text-decoration: none;
-}
-
-.footer__social-btn:hover {
-  background-color: #e6a600;
-  color: #000000;
-  box-shadow: 0 0 0 4px rgba(230, 166, 0, 0.2);
-  transform: scale(1.1);
-}
-
-
 
 
 /* =========================
@@ -303,7 +234,7 @@ section {
 }
 
 .hero-title {
-  color:whitesmoke;
+  color: whitesmoke;
   font-size: 2.5rem;
   font-weight: bold;
   margin-top: 1rem;
@@ -429,7 +360,7 @@ section {
   position: relative;
   display: inline-block;
   width: 18rem;
-  
+
 }
 
 .image-card {
@@ -649,7 +580,7 @@ section {
 /* =========================
    Action Buttons attached to Hero Slider
    ========================= */
-   .action-btn-container {
+.action-btn-container {
   position: fixed;
   right: 0;
   top: 50%;
@@ -663,14 +594,18 @@ section {
 /* IMPORTANT: Fix button anchor point */
 .action-btn-tab {
   position: relative;
-  right: 0;          /* Keep fixed against the edge */
-  margin-left: auto; /* Prevent shifting on hover */
-  width: 48px;       /* Collapsed width */
+  right: 0;
+  /* Keep fixed against the edge */
+  margin-left: auto;
+  /* Prevent shifting on hover */
+  width: 48px;
+  /* Collapsed width */
   transition: width 0.3s ease;
 }
 
 .action-btn-tab.expanded {
-  width: 220px;      /* Expands leftward only */
+  width: 220px;
+  /* Expands leftward only */
 }
 
 /* Keep content positioned inside */
@@ -685,7 +620,8 @@ section {
 }
 
 .action-btn-icon-only {
-  left: 0; /* Stays fixed */
+  left: 0;
+  /* Stays fixed */
 }
 
 .action-btn-full {
@@ -735,6 +671,7 @@ section {
   opacity: 0 !important;
   transform: scale(0.95) !important;
 }
+
 .milestones-container {
   background-color: var(--black-bg);
 }
@@ -742,6 +679,7 @@ section {
 .milestone-divider {
   background-color: var(--brand-accent);
 }
+
 /* Prevent ActionBtn from appearing in dropdowns */
 .navbar-dropdown .action-btn-container,
 .company-dropdown-content .action-btn-container,
@@ -753,6 +691,7 @@ section {
 .hero-section .action-btn-container {
   display: block !important;
 }
+
 :root {
   --gold: #D4AF37;
 }
@@ -764,6 +703,7 @@ section {
 .bg-gold {
   background-color: var(--gold) !important;
 }
+
 /* === MODAL OVERLAY === */
 .roadblock {
   width: 100%;
@@ -821,7 +761,7 @@ section {
   font-size: 1.25rem;
   cursor: pointer;
   transition: background-color 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   z-index: 10;
   border: none;
   outline: none;
@@ -846,7 +786,7 @@ section {
   height: auto;
   display: block;
   margin: 0 auto;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border: 1px solid #eee;
   background: #fff;
 }
@@ -882,7 +822,7 @@ section {
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   font-size: 1rem;
 }
 
@@ -962,7 +902,7 @@ section {
   width: 100%;
   height: auto;
   border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
   object-fit: cover;
 }
 
@@ -983,6 +923,7 @@ section {
     padding-right: 0;
   }
 }
+
 .partner-logo {
   height: 45px;
   width: auto;

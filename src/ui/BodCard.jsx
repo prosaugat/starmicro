@@ -1,84 +1,68 @@
 // src/ui/BodCard.js
 
-import React, { useState } from 'react';
+
+import React, { useState } from "react";
 
 const BodCard = ({ image, name, position, bio }) => {
   const [isHovered, setIsHovered] = useState(false);
- 
+
   return (
-    <div
-      className="image-card-container"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      style={{
-        width: '18rem',
-        position: 'relative',
-        borderRadius: '0.375rem',
-        border: '1px solid grey',
-        overflow: 'hidden',
-        transition: 'all 0.3s ease',
-        height: isHovered ? 'auto' : '300px', 
-        boxShadow: isHovered ? '0 4px 12px rgba(0,0,0,0.2)' : 'none'
-      }}
-    >
-      {/* Image OR Expanded Bio Area */}
+    <div className="d-flex align-items-center justify-content-center p-1">
       <div
-        className="position-relative"
-        style={{
-          height: isHovered ? 'auto' : '200px',
-          minHeight: '200px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: isHovered ? 'linear-gradient(45deg, #1a1a2e, #16213e)' : 'transparent',
-          padding: isHovered ? '1.5rem' : '0',
-          transition: 'height 0.3s ease, padding 0.3s ease'
-        }}
+        style={{ maxWidth: "18rem" }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
-        {!isHovered ? (
-          // Show Image
+        {/* IMAGE + OVERLAY */}
+        <div className="position-relative">
           <img
             src={image}
-            alt={name}
-            className="img-fluid w-100 h-100"
+            alt="image"
+            className="card-img-top img-fluid"
             style={{
+              opacity: isHovered ? 0.3 : 1,
+              transition: "opacity 0.3s ease",
+              // Add these styles to force consistent sizing
               objectFit: 'cover',
-              transition: 'transform 0.3s ease'
+              objectPosition: 'center',
+              height: '400px', // Adjust this value based on your design
+              width: '100%',
+              padding:'2px'
             }}
           />
-        ) : (
-          // Show Bio
+
+          {/* OVERLAY CONTENT */}
           <div
-            className="text-white text-center"
+            className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-md bg-white"
             style={{
-              fontSize: '0.9rem',
-              lineHeight: '1.5',
-              maxWidth: '90%',
-              wordWrap: 'break-word',
-              textAlign: 'center'
+              opacity: isHovered ? 0.9 : 0,
+              transition: "opacity 0.3s ease",
+              pointerEvents: "none",
+              border: '1px solid #e6a600'
             }}
           >
-            <p className="fs-small mb-0">{bio}</p>
+            <div className="text-center">
+              <p className="fs-small mb-0">{bio}</p>
+            </div>
           </div>
-        )}
-      </div>
- 
-      {/* Always Visible: Name + Position */}
-      <div
-        className="card-body p-md text-center"
-        style={{
-          background: 'transparent',
-          border: 'none',
-          borderBottomLeftRadius: '0.375rem',
-          borderBottomRightRadius: '0.375rem',
-          transition: 'background 0.3s ease'
-        }}
-      >
-        <h5 className="card-title mb-sm fs-h3">{name}</h5>
-        <p className="card-text fs-small text-muted mb-0">{position}</p>
+        </div>
+
+        {/* CARD BODY */}
+        <div
+          className="card-body text-center p-md"
+          style={{
+            opacity: isHovered ? 0 : 1,
+            visibility: isHovered ? "hidden" : "visible",
+            transition: "opacity 0.3s ease",
+            height: "auto",
+          }}
+        >
+          <h5 className="fw-bold mb-sm fs-h3">{name}</h5>
+          <p className="text-dark mb-0 fs-small">{position}</p>
+        </div>
       </div>
     </div>
   );
 };
- 
+
 export default BodCard;

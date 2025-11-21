@@ -5,7 +5,7 @@ import prajuni from '../assets/images/75.jpg';
 import shreya from '../assets/images/76.jpg';
 import sita from '../assets/images/77.jpg';
 import anoj from '../assets/images/78.jpg';
-import asmit from '../assets/images/79.jpg';
+import asmit from '../assets/images/asmit.jpg';
 import BodCard from '../ui/BodCard';
 
 const BoardOfDirectors = () => {
@@ -40,7 +40,7 @@ const BoardOfDirectors = () => {
       name: 'Mr. Asmit Acharya',
       position: 'Director',
       appointmentDate: '2025-08-21',
-      bio:''
+      bio:'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloribus odit a, laboriosam ipsum molestias nostrum optio nisi praesentium tempora cum id expedita eaque rerum et accusamus obcaecati? Odit ullam incidunt voluptas quidem minus amet ut itaque libero a alias, optio culpa, illum aliquam nemo atque cum laborum architecto eligendi blanditiis?'
     },
     {
       id: 5,
@@ -75,7 +75,7 @@ const BoardOfDirectors = () => {
       {/* Other Directors: 3 in a row */}
       <div className="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
         {otherDirectors.map((member) => (
-          <div className="col d-flex justify-content-center" key={member.id}>
+          <div className="col d-flex justify-content-center square-img" key={member.id}>
             <BodCard
               image={member.image}
               name={member.name}

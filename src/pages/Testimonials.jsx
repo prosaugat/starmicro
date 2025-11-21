@@ -6,6 +6,11 @@ import '../styles/pages/testimonials.css'
 const Testimonials = () => {
   const trackRef = useRef(null);
 
+  // Calculate dynamic year based on company's founding year (e.g., 2024)
+  const currentYear = new Date().getFullYear();
+  const companyAge = currentYear - 2024; // Replace 2024 with the actual founding year
+  const membershipDuration = companyAge > 0 ? `${companyAge} year${companyAge > 1 ? 's' : ''}` : '1 year';
+
   useEffect(() => {
     if (trackRef.current) {
       const originalCards = Array.from(trackRef.current.children);
@@ -49,7 +54,7 @@ const Testimonials = () => {
     },
     {
       id: 5,
-      text: "I've been with Star Micro Insurance for 5 years. Their accidental insurance has given my family security. Excellent service and reasonable premiums.",
+      text: `I've been with Star Micro Insurance for ${membershipDuration}. Their accidental insurance has given my family security. Excellent service and reasonable premiums.`,
       name: "Bikash Tamang",
       location: "Chitwan, Nepal",
       initials: "BT"

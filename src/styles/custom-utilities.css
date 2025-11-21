@@ -69,3 +69,15 @@ body, html {
 .mb-lg { margin-bottom: var(--space-lg) !important; }
 .pt-sm { padding-top: var(--space-sm) !important; }
 .pb-xl { padding-bottom: var(--space-xl) !important; }
+
+
+/* Desktop (1024px and up) - 2x spacing */
+@media (min-width: 1024px) {
+  :root {
+    --space-xs: 0.5rem; /* 2x */
+    --space-sm: 1rem; /* 2x */
+    --space-md: 2rem; /* 2x */
+    --space-lg: 3rem; /* 2x */
+    --space-xl: 4rem; /* 2x */
+  }
+}

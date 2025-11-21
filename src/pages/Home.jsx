@@ -27,14 +27,17 @@ const Home = () => {
         </section>
         <IntroSection/>
 
-        <Products />
+        
+        
+<section className="products-section">
+<Products removeMargin={true} />
+</section>
+        <WhyChooseUs />
         <main className="main-content">
          <CEOMessage removeMargin={true}/>
         </main>
-
-        <WhyChooseUs />
-        <Testimonials/>
         <ContactSection/>
+        <Testimonials/>
         <NoticeModal />
       </div>
     </>
