@@ -27,12 +27,14 @@ import PropertyMicroInsurance from "../pages/products/PropertyMicroInsurance";
 import BurglaryInsurance from "../pages/products/BurglaryInsurance";
 import AccidentInsurance from "../pages/products/AccidentInsurance";
 import MarineCargoInsurance from "../pages/products/MarineCargoInsurance";
-import Branches from "../pages/branches";
+import Branches from "../pages/Branches";
 import CEOMessage from "../pagedetail/CEOMessage";
 import ChairpersonMessage from "../pagedetail/ChairpersonMessage";
 // Assuming you have a NotFoundPage component
 import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
 import ScrollToTop from "../components/ScrolltoTop";
+import BlogPost from "../pages/BlogPost";
+import VehicleInsuranceCalculator from "../pages/Calculator";
 
 
 const AppRouter = () => (
@@ -51,10 +53,12 @@ const AppRouter = () => (
       <Route path="/products/accident-insurance" element={<AccidentInsurance />} />
       <Route path="/products/marine-cargo-insurance" element={<MarineCargoInsurance />} />
       <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:id" element={<BlogPost />} />
       <Route path="/downloads" element={<Downloads />} />
       <Route path="/claim" element={<Claim />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/faq" element={<FAQ />} />
+      <Route path="/premium -calculator" element={<VehicleInsuranceCalculator />} />
       <Route path="/team" element={<Team />} />
       <Route path="/ceo-message" element={<CEOMessage/>} />
         <Route path="/chairperson-message" element={<ChairpersonMessage/>} />

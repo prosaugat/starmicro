@@ -128,11 +128,11 @@ const Branches = () => {
         </div>
 
         {/* Content Overlay */}
-        <div className="container position-relative" style={{ zIndex: 2 }}>
+        <div className="container position-relative" style={{ zIndex: 1 }}>
           <div className="row align-items-center">
             <div className="col-lg-6">
-              <h2 className="display-5 fw-bold mb-3">Our Branch Network Across Nepal</h2>
-              <p className="lead w-75">
+              <h2 className="display-5 fw-bold mb-3 text-black">Our Branch Network Across Nepal</h2>
+              <p className="lead w-75 text-black">
                 Serving communities throughout Nepal with accessible microinsurance solutions.
                 Find your nearest branch today.
               </p>

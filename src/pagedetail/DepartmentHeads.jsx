@@ -16,7 +16,7 @@ const DepartmentHeads = () => {
     {
       image: hr,
       name: 'Ms. Kavita Sharma',
-      position: 'Head of Human Resources (HR), AML/CFT',
+      position: 'Head of Human Resources (HR),Compliance, AML/CFT',
       appointmentDate: '13 Kartik, 2080',
     },
     {
@@ -73,7 +73,7 @@ const DepartmentHeads = () => {
             backgroundSize: 'cover',
             backgroundPosition: 'center 30%', // Default: Desktop view
             filter: 'brightness(0.7)',
-            zIndex: 0
+            zIndex: 1
           }}
         />
         

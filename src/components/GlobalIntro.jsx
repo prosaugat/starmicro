@@ -1,15 +1,17 @@
 // src/components/GlobalIntro.jsx
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from '../assets/images/whiteLogo.png';
+import logo from '../assets/images/goldLogo.jpg';
 import './css/GlobalIntro.css';
 
 const coreValues = [
   {
     description:
-      "S-Sustainable Protection for Every Generation <br/> T-Trust That Stands the Test of Time <br/> A-Affordable Security, Uncompromised Care <br/> R-Reliable When It Matters Most",
+      "S – Sustainable care <br/> T – Trusted service <br/> A – Affordable protection <br/> R – Reliable support",
   },
 ];
+;
+
 
 const GlobalIntro = ({ onCompleted }) => {
   const [stage, setStage] = useState('typing');
@@ -110,7 +112,8 @@ const GlobalIntro = ({ onCompleted }) => {
               letterSpacing: "-0.03em",
               lineHeight: 1.1,
               textShadow: "0 1px 2px rgba(0,0,0,0.3)",
-              color:'var(--accent)'
+              // color:'var(--accent)'
+              color:'white'
             }}
             dangerouslySetInnerHTML={{ __html: displayText.replace(/\n/g, "<br/>") }}
           />

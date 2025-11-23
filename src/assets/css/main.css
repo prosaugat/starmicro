@@ -35,8 +35,6 @@ body {
   --white: #ffffff;
 }
 
-
-
 /* General Improvements */
 body {
   background-color: var(--bg-primary);
@@ -937,4 +935,22 @@ section {
   filter: grayscale(0);
   opacity: 1;
   transform: scale(1.05);
+}
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .bg-white, .bg-white * {
+        visibility: visible;
+    }
+    .bg-white {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+    }
+    .btn, .bi-printer, .bi-download {
+        display: none !important;
+    }
 }

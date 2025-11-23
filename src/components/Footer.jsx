@@ -103,7 +103,7 @@ const Footer = () => {
             </div>
             <div className="officer-info">
               <span className="officer-role">Nodal Officer</span>
-              <span className="officer-name">Ms. Aman Bhatta</span>
+              <span className="officer-name">Mr. Aman Bhatta</span>
               <span className="officer-contact">9802356514</span>
             </div>
           </div>

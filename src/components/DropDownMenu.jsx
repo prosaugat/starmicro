@@ -5,7 +5,7 @@ const DropDownMenu = ({ isOpen, onClose, children, className = '' }) => {
 
   return (
     <div
-      className={`absolute bg-white shadow-lg rounded-md z-10 ${className}`}
+      className={`absolute bg-white shadow-lg rounded-md z-100 ${className}`}
       onMouseEnter={onClose ? () => {} : undefined} // optional: keep open on hover
       onMouseLeave={onClose}
     >

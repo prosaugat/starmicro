@@ -117,7 +117,7 @@ const Navbar = () => {
     { label: 'Company', isDropdown: true, type: 'company' },
     { label: 'Products', isDropdown: true, type: 'products' },
     { label: 'Media', isDropdown: true, type: 'media' },
-    { label: 'Contact Us', isDropdown: false, type: 'contact' },
+    { label: 'Contact Us', isDropdown: false, type: 'contact' ,to:'/contact' },
   ];
 
   const productLinks = [
@@ -208,7 +208,7 @@ const Navbar = () => {
                       </span>
                       {item.type === 'company' && isCompanyOpen && (
                         <div
-                          className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[1200px]"
+                          className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[1200px] "
                           onMouseEnter={handleCompanyMouseEnter}
                           onMouseLeave={handleCompanyMouseLeave}
                         >
