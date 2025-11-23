@@ -337,15 +337,6 @@ const Navbar = () => {
                       </Link>
                     </li>
                   ))}
-                  <li>
-                    <Link
-                      to="/products"
-                      className="navbar-mobile-sublink d-block py-1 text-muted small"
-                      onClick={closeAllMenus}
-                    >
-                      View All Products
-                    </Link>
-                  </li>
                 </ul>
               )}
             </div>

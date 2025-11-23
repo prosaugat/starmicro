@@ -58,7 +58,7 @@ const AppRouter = () => (
       <Route path="/claim" element={<Claim />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/faq" element={<FAQ />} />
-      <Route path="/premium -calculator" element={<VehicleInsuranceCalculator />} />
+      <Route path="/premium-calculator" element={<VehicleInsuranceCalculator />} />
       <Route path="/team" element={<Team />} />
       <Route path="/ceo-message" element={<CEOMessage/>} />
         <Route path="/chairperson-message" element={<ChairpersonMessage/>} />

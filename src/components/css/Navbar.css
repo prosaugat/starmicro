@@ -93,7 +93,18 @@
 .navbar-main .nav-link:hover {
   color: var(--accent) !important;
 }
+/* Ensure no underline on mobile menu links */
+.navbar-mobile-link,
+.navbar-mobile-sublink {
+  text-decoration: none !important;
+  color: var(--text-primary) !important;
+}
 
+.navbar-mobile-link:hover,
+.navbar-mobile-sublink:hover {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+}
 .navbar-link,
 .navbar-mobile-link {
   color: var(--text-primary) !important;
