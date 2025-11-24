@@ -32,7 +32,7 @@ import CEOMessage from "../pagedetail/CEOMessage";
 import ChairpersonMessage from "../pagedetail/ChairpersonMessage";
 // Assuming you have a NotFoundPage component
 import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
-import ScrollToTop from "../components/ScrolltoTop";
+import ScrollToTop from "../components/ScrollToTop";
 import BlogPost from "../pages/BlogPost";
 import VehicleInsuranceCalculator from "../pages/Calculator";
 
