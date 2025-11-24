@@ -44,12 +44,12 @@ const VehicleInsuranceCalculator = () => {
     };
 
     const handleRadioChange = (name, value) => {
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value === 'true',
-        }));
-        // Do NOT calculate here
-    };
+    setFormData((prev) => ({
+        ...prev,
+        [name]: value, // <-- Directly store boolean
+    }));
+};
+
 
     const handleCalculate = () => {
         if (!selectedVehicleType) return;

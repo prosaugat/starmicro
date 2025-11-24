@@ -12,9 +12,11 @@ const RadioGroup = ({ label, name, value, onChange, options }) => {
                         type="radio"
                         name={name}
                         id={`${name}-${opt.value}`}
+                        value={opt.value}            // <-- Important!
                         checked={value === opt.value}
                         onChange={() => onChange(name, opt.value)}
                     />
+
                     <label className="form-check-label" htmlFor={`${name}-${opt.value}`}>
                         {opt.label}
                     </label>
