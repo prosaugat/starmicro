@@ -121,7 +121,6 @@ const ClaimForm = () => {
             <option value="Property">Property Insurance</option>
             <option value="Burglary">Burglary Insurance</option>
             <option value="Accident">Accident Insurance</option>
-            <option value="Marine">Marine Cargo Insurance</option>
           </select>
         </div>
 
@@ -176,7 +175,7 @@ const ClaimForm = () => {
 
         {/* Submit Button */}
         <div className="col-12">
-          <button type="submit" className="claim-form__submit-btn btn btn-primary w-100 fs-body py-2">
+          <button type="submit" className="claim-form__submit-btn btn btn-warning w-100 fs-body py-2">
             Submit Claim Intimation
           </button>
           <small className="claim-form__note d-block mt-sm fs-small text-muted">

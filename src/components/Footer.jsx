@@ -1,8 +1,8 @@
 // src/components/Footer.jsx
 
 import React from 'react';
-import dceo from '../assets/images/management/DCEO.jpg';
-import brand from '../assets/images/hod/brand.jpg';
+import dceo from '../assets/images/FDCEO.jpg';
+import brand from '../assets/images/fbrand.jpg';
 import './css/footer.css';
 
 const Footer = () => {
@@ -13,13 +13,10 @@ const Footer = () => {
     { name: 'Claim Procedures', href: '/claim' },
     { name: 'Branch Network', href: '/branches' },
     { name: 'Citizen Charter', href: '/charter' },
-  ];
-
-  const legalLinks = [
-    { name: 'Privacy Policy', href: '/privacy' },
-    { name: 'Terms', href: '/terms' },
     { name: 'Sitemap', href: '/sitemap' },
   ];
+
+ 
 
   return (
     <footer className="site-footer">     
@@ -144,11 +141,7 @@ const Footer = () => {
         <div className="copyright">
           &copy; {new Date().getFullYear()} Star Micro Insurance.
         </div>
-        <div className="legal-links">
-          {legalLinks.map((link, index) => (
-            <a key={index} href={link.href}>{link.name}</a>
-          ))}
-        </div>
+        
       </div>
     </footer>
   );

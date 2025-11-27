@@ -11,7 +11,7 @@ const Claim = () => {
         <div className="col-12 col-lg-4 d-flex flex-column gap-md">
           {/* Main Notice Banner */}
           <div className="card border-0 shadow-sm">
-            <div className="card-header bg-gradient text-white py-3" 
+            <div className="card-header bg-gradient py-3" 
                  style={{ 
                    background: 'linear-gradient(135deg, #1a3a6c, #2c5282)',
                    borderRadius: '0.5rem 0.5rem 0 0'
@@ -115,7 +115,7 @@ const Claim = () => {
                   Keep all original documents ready and ensure all information provided is accurate to avoid claim rejection.
                 </small>
               </div>
-              <button className="btn btn-outline-primary w-100 mt-md fs-body py-2">
+              <button className="btn btn-outline-warning text-black w-100 mt-md fs-body py-2">
                 Download Claim Guidelines PDF
               </button>
             </div>

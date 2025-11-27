@@ -55,7 +55,7 @@ const IntroSection = () => (
                 Nepal Reinsurance Company
               </span>
             </div>
-
+            <div className="vr d-none d-md-block" style={{ height: "auto", color: "transparent" }}></div>
             {/* Himalayan Reinsurance Limited */}
             <div className="d-flex flex-column align-items-center gap-2">
               <img

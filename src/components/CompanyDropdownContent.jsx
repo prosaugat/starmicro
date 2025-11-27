@@ -25,7 +25,7 @@ const CompanyDropdownContent = ({ onLinkClick }) => {
                 Discover our company’s vision, goals, and the motivation behind our establishment.
                 <br />
                 <Link
-                  to="/pagedetail/mission-vision"
+                  to="/about"
                   className="link-hover-gold fs-small d-inline-block"
                   onClick={onLinkClick}
                 >

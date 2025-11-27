@@ -21,7 +21,6 @@ import AdminLayout from '../admin/AdminLayout';
 import BoardOfDirectors from '../pagedetail/BoardOfDirectors';
 import ManagementTeam from '../pagedetail/ManagementTeam';
 import DepartmentHead from '../pagedetail/DepartmentHeads';
-import MissionVision from '../pagedetail/MissionVision';
 import MotorInsurance from "../pages/products/MotorInsurance";
 import PropertyMicroInsurance from "../pages/products/PropertyMicroInsurance";
 import BurglaryInsurance from "../pages/products/BurglaryInsurance";
@@ -35,6 +34,7 @@ import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as n
 import ScrollToTop from "../components/ScrollToTop";
 import BlogPost from "../pages/BlogPost";
 import VehicleInsuranceCalculator from "../pages/Calculator";
+import SiteMap from "../pages/sitemap";
 
 
 const AppRouter = () => (
@@ -60,12 +60,12 @@ const AppRouter = () => (
       <Route path="/faq" element={<FAQ />} />
       <Route path="/premium-calculator" element={<VehicleInsuranceCalculator />} />
       <Route path="/team" element={<Team />} />
+      <Route path="/sitemap" element={<SiteMap />} />
       <Route path="/ceo-message" element={<CEOMessage/>} />
         <Route path="/chairperson-message" element={<ChairpersonMessage/>} />
       <Route path="/pagedetail/board-of-directors" element={<BoardOfDirectors />} />
       <Route path="/pagedetail/management-team" element={<ManagementTeam />} />
       <Route path="/pagedetail/department-head" element={<DepartmentHead />} />
-      <Route path="/pagedetail/mission-vision" element={<MissionVision />} />
       {/* Admin Routes (protected) */}
       <Route element={<AdminRoutes />}>
         <Route

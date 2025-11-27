@@ -129,14 +129,7 @@
   border-color: #222;
 }
 
-.officer-img {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #1a1a1a;
-  background-color: #222;
-}
+
 
 .officer-info {
   display: flex;
@@ -374,8 +367,8 @@
 }
 
 .officer-img {
-  width: 52px;
-  height: 52px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #1a1a1a;

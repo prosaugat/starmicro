@@ -3,7 +3,7 @@ import React from 'react';
 
 const HeroSection = ({title,describe}) => {
     return (
-        <div className="bg-primary text-white py-5 mb-4">
+        <div className="text-white py-5 mb-4" style={{background:'#e6a600'}}>
             <div className="container text-center" style={{ marginTop: '90px' }}>
                 <div className="row justify-content-center">
                     <div className="col-lg-8">

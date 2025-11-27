@@ -80,17 +80,16 @@ const Blog = () => {
 
   return (
     <div className="blog-page bg-light">
-      <SEO
-        title="Blog & News"
-        description="Stay updated with the latest news, insights, and resources on microinsurance and financial protection."
-      />
+      
       
       
       {/* Hero Section */}
       <section className="blog-hero position-relative overflow-hidden text-white py-5" 
         style={{ 
-          background: "linear-gradient(90deg, #0d6efd, #20c997)",
-          minHeight: '300px'
+          minHeight: '300px',
+          background:'#e6a600',
+          zIndex:1
+
         }}>
         <div className="container position-relative z-2" style={{marginTop:'90px'}}>
           <div className="row align-items-center">
@@ -101,7 +100,9 @@ const Blog = () => {
                 and product updates from Star Micro Insurance.
               </p>
               <div className="d-flex flex-wrap gap-3 mt-4">
-                <a href="/contact" className="btn btn-light btn-lg rounded-pill px-4 py-2 fw-medium">
+                <a href="/contact" className="btn btn-light btn-lg rounded-pill px-4 py-2 fw-medium" style={{
+                  zIndex:'1'
+                }}>
                   Contact Us
                 </a>
               </div>
@@ -333,144 +334,15 @@ const Blog = () => {
               )}
             </div>
 
-            {/* Sidebar */}
-            <div className="col-lg-4">
-              <div className="sticky-top" style={{ top: '100px' }}>
-                {/* Newsletter Signup */}
-                <div className="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-                  <div className="card-body p-4" style={{ background: 'linear-gradient(135deg, #0d6efd 0%, #20c997 100%)' }}>
-                    <h3 className="text-white fw-bold mb-3">Subscribe to Our Newsletter</h3>
-                    <p className="text-white-50 mb-4">Get the latest news, articles, and resources sent straight to your inbox every month.</p>
-                    <form onSubmit={(e) => e.preventDefault()}>
-                      <div className="input-group mb-3">
-                        <input
-                          type="email"
-                          className="form-control"
-                          placeholder="Your email address"
-                          aria-label="Email address"
-                        />
-                      </div>
-                      <button type="submit" className="btn btn-light w-100 fw-medium rounded-pill">
-                        Subscribe
-                      </button>
-                    </form>
-                  </div>
-                </div>
-
-                {/* Popular Categories */}
-                <div className="card border-0 shadow-sm rounded-4 mb-4">
-                  <div className="card-header bg-white border-0 py-3 px-4 fw-bold fs-5">
-                    Popular Categories
-                  </div>
-                  <div className="card-body p-0">
-                    <ul className="list-group list-group-flush">
-                      {categories.slice(1).map((category) => (
-                        <li 
-                          key={category}
-                          className="list-group-item d-flex justify-content-between align-items-center py-3 px-4 cursor-pointer"
-                          onClick={() => setSelectedCategory(category)}
-                          style={{ 
-                            cursor: 'pointer',
-                            transition: 'background-color 0.2s ease'
-                          }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8f9fa'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = ''}
-                        >
-                          <div className="d-flex align-items-center">
-                            <i className="fas fa-folder me-3 text-primary"></i>
-                            <span>{category}</span>
-                          </div>
-                          <span className="badge bg-primary rounded-pill">
-                            {blogs.filter(blog => blog.category === category).length}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Recent Posts */}
-                <div className="card border-0 shadow-sm rounded-4 mb-4">
-                  <div className="card-header bg-white border-0 py-3 px-4 fw-bold fs-5">
-                    Recent Articles
-                  </div>
-                  <div className="card-body p-0">
-                    <ul className="list-group list-group-flush">
-                      {blogs.slice(0, 4).map((post) => (
-                        <li 
-                          key={post.id}
-                          className="list-group-item py-3 px-4 cursor-pointer"
-                          onClick={() => window.location.href = `/blog/${post.id}`}
-                          style={{ 
-                            cursor: 'pointer',
-                            transition: 'background-color 0.2s ease'
-                          }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8f9fa'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = ''}
-                        >
-                          <div className="d-flex align-items-start gap-3">
-                            <div style={{ width: '70px', height: '70px', flexShrink: 0, overflow: 'hidden' }}>
-                              <img 
-                                src={post.image || "https://via.placeholder.com/70x70?text=Blog"} 
-                                alt={post.title} 
-                                className="w-100 h-100 object-fit-cover rounded"
-                              />
-                            </div>
-                            <div className="flex-grow-1">
-                              <h6 className="fw-semibold mb-1 fs-6">{post.title}</h6>
-                              <div className="d-flex align-items-center">
-                                <span className="badge bg-light text-dark border fs-tiny">{formatDate(post.date)}</span>
-                                <span className="ms-2 text-muted small">{post.readTime}</span>
-                              </div>
-                            </div>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Tags */}
-                <div className="card border-0 shadow-sm rounded-4">
-                  <div className="card-header bg-white border-0 py-3 px-4 fw-bold fs-5">
-                    Tags
-                  </div>
-                  <div className="card-body p-4">
-                    <div className="d-flex flex-wrap gap-2">
-                      {["Microinsurance", "Rural Development", "Climate Risk", "Digital Banking", "Community Support", "Healthcare", "Financial Literacy"].map((tag) => (
-                        <span 
-                          key={tag}
-                          className="badge bg-light text-dark border fs-small py-2 px-3 cursor-pointer"
-                          style={{ 
-                            cursor: 'pointer',
-                            transition: 'all 0.2s ease'
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.backgroundColor = '#0d6efd';
-                            e.currentTarget.style.color = 'white';
-                            e.currentTarget.style.borderColor = '#0d6efd';
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.backgroundColor = '#f8f9fa';
-                            e.currentTarget.style.color = 'inherit';
-                            e.currentTarget.style.borderColor = '#e9ecef';
-                          }}
-                          onClick={() => setSearchTerm(tag)}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            
           </div>
         </div>
       </section>
 
       {/* Call to Action Section */}
-      <section className="py-5 bg-primary text-white">
+      <section className="py-5  text-white"style={{
+         background:'#e6a600'
+      }}>
         <div className="container">
           <div className="row align-items-center justify-content-between">
             <div className="col-lg-7 mb-4 mb-lg-0">

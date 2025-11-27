@@ -1,6 +1,5 @@
 // src/pages/Home.jsx
 
-import HeroSection from '../components/HeroSection';
 import SEO from '../components/SEO';
 import WhyChooseUs from '../components/WhyChooseUs';
 import HeroSlider from '../components/HeroSlider';
@@ -8,8 +7,8 @@ import Products from './Products';
 import NoticeModal from '../components/popver/NoticeModal';
 import CEOMessage from '../pagedetail/CEOMessage'
 import Testimonials from './Testimonials';
-import ContactSection from './ContactSection';
 import IntroSection from '../components/IntroSection';
+import GetInTouch from './GetInTouch';
 
 const Home = () => {
   return (
@@ -36,7 +35,7 @@ const Home = () => {
         <main className="main-content">
          <CEOMessage removeMargin={true}/>
         </main>
-        <ContactSection/>
+        <GetInTouch/>
         <Testimonials/>
         <NoticeModal />
       </div>

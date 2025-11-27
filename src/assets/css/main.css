@@ -923,13 +923,11 @@ section {
 }
 
 .partner-logo {
-  height: 45px;
+  height: 60px;
   width: auto;
-  max-width: 160px;
-  opacity: 1;
-  transition: all 0.3s ease;
-  cursor: pointer;
+  object-fit: contain;
 }
+
 
 .partner-logo:hover {
   filter: grayscale(0);

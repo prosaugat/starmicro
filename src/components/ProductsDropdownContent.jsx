@@ -14,7 +14,7 @@ const ProductsDropdownContent = ({ onLinkClick }) => {
       "title": "Property Micro Insurance",
       "icon": "fa-home",
       "description": "Protects homes, shops & small businesses from fire, flood, earthquake, and burglary.",
-      "path": "/products/property-micro-insurance"
+      "path": "/products/property-insurance"
     },
     {
       "title": "Burglary Insurance",

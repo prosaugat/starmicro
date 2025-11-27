@@ -1,0 +1,206 @@
+
+.about-page {
+  font-family: 'Satoshi', sans-serif;
+  overflow-x: hidden;
+}
+
+.about-hero {
+  height: 85vh;
+  background-color: #050505;
+  z-index: 1;
+}
+
+.map-overlay {
+  background-image: radial-gradient(circle, #222 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.3;
+}
+
+.glow-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--primary-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--primary-gold);
+  animation: pulse 3s infinite;
+}
+.d1 { top: 40%; left: 30%; animation-delay: 0s; }
+.d2 { top: 50%; left: 50%; animation-delay: 1s; }
+.d3 { top: 35%; left: 60%; animation-delay: 2s; }
+.d4 { top: 60%; left: 40%; animation-delay: 0.5s; }
+
+.connect-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+  width: 200px;
+  opacity: 0.3;
+  animation: travel 4s infinite linear;
+}
+.l1 { top: 45%; left: 20%; transform: rotate(15deg); }
+.l2 { top: 55%; left: 50%; transform: rotate(-10deg); }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(2); opacity: 0.5; }
+}
+@keyframes travel {
+  0% { transform: translateX(-100%) rotate(15deg); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateX(100%) rotate(15deg); opacity: 0; }
+}
+
+.about-title {
+  font-size: 4.5rem;
+  background: linear-gradient(180deg, #fff, #aaa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+@media (max-width: 992px) { .about-title { font-size: 3rem; } }
+@media (max-width: 768px) { .about-title { font-size: 2.2rem; } }
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+@media (max-width: 768px) { .section-title { font-size: 2.2rem; } }
+
+.letter-spacing-2 { letter-spacing: 2px; }
+
+.overview-content {
+  background: linear-gradient(135deg, #faf8f3 0%, #ffffff 100%);
+}
+
+/* Timeline adjustments */
+.timeline-icon {
+  z-index: 2;
+}
+/* =========================================
+   CORE VALUES SECTION
+   ========================================= */
+
+.values-section {
+  background: var(--dark-bg, #050505);
+  color: #fff;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.values-section h2 {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.values-section > p {
+  color: #aaa;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 60px;
+}
+
+/* Grid Layout */
+.values-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.value-tile {
+  background: #0a0a0a;
+  border: 1px solid #222;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease, transform 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.value-tile:hover {
+  background: #111;
+  transform: translateY(-2px);
+}
+
+/* Background Letter (S, T, A, R) */
+.bg-letter {
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  font-size: 10rem;
+  font-weight: 900;
+  color: #fff;
+  opacity: 0.03;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Icon */
+.val-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 1rem;
+  z-index: 1;
+}
+
+/* Title */
+.val-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--primary-gold, #ffc107);
+  z-index: 1;
+}
+
+/* Description */
+.val-desc {
+  font-size: 1rem;
+  color: #888;
+  line-height: 1.7;
+  z-index: 1;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .values-grid {
+    gap: 1rem;
+  }
+
+  .value-tile {
+    padding: 1.5rem;
+  }
+
+  .bg-letter {
+    font-size: 6rem;
+    bottom: -10px;
+    right: -5px;
+  }
+
+  .val-icon {
+    font-size: 1.5rem;
+  }
+
+  .val-title {
+    font-size: 1.2rem;
+  }
+
+  .val-desc {
+    font-size: 0.95rem;
+  }
+}
+.value-tile:hover .bg-letter {
+  opacity: 0.08; /* or 0.1 for more visibility */
+  transition: opacity 0.3s ease;
+}

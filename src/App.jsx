@@ -17,9 +17,9 @@ const App = () => {
 
   return (
     <Router>
-      {/* <AppRouter /> */}
+      <AppRouter />
       {/* removed as user performance degraded */}
-      <AppContent/> 
+      {/* <AppContent/>  */}
     </Router>
   );
 };
