@@ -34,7 +34,7 @@ import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as n
 import ScrollToTop from "../components/ScrollToTop";
 import BlogPost from "../pages/BlogPost";
 import VehicleInsuranceCalculator from "../pages/Calculator";
-import SiteMap from "../pages/sitemap";
+import SiteMap from "../pages/Sitemap";
 
 
 const AppRouter = () => (
