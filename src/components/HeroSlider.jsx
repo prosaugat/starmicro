@@ -1,7 +1,7 @@
 // src/components/HeroSlider.jsx
 
 import React, { useEffect, useState } from "react";
-import ActionBtn from "./actionbtn";
+import ActionBtn from "./ActionBtn";
 import affordable from "../assets/images/slides/affordable.png";
 import reliable from "../assets/images/slides/reliable.png";
 import trust from "../assets/images/slides/trustworthy.png";

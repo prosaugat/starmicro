@@ -26,7 +26,7 @@ import PropertyMicroInsurance from "../pages/products/PropertyMicroInsurance";
 import BurglaryInsurance from "../pages/products/BurglaryInsurance";
 import AccidentInsurance from "../pages/products/AccidentInsurance";
 import MarineCargoInsurance from "../pages/products/MarineCargoInsurance";
-import Branches from "../pages/Branches";
+import Branches from "../pages/branches";
 import CEOMessage from "../pagedetail/CEOMessage";
 import ChairpersonMessage from "../pagedetail/ChairpersonMessage";
 // Assuming you have a NotFoundPage component
@@ -34,7 +34,7 @@ import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as n
 import ScrollToTop from "../components/ScrollToTop";
 import BlogPost from "../pages/BlogPost";
 import VehicleInsuranceCalculator from "../pages/Calculator";
-import SiteMap from "../pages/sitemap";
+import SiteMap from "../pages/Sitemap";
 
 
 const AppRouter = () => (
