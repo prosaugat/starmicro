@@ -33,7 +33,7 @@ import ChairpersonMessage from "../pagedetail/ChairpersonMessage";
 import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
 import ScrollToTop from "../components/ScrollToTop";
 import BlogPost from "../pages/BlogPost";
-import VehicleInsuranceCalculator from "../pages/Calculator";
+import VehicleInsuranceCalculator from "../pages/VehicleInsuranceCalculator";
 import SiteMap from "../pages/Sitemap";
 
 

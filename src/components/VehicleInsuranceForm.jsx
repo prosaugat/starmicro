@@ -1,22 +1,24 @@
 // VehicleInsuranceForm.jsx
-import React from 'react';import InputField from './common/InputField';
+import React from 'react';
+import InputField from './common/InputField';
 import SelectField from './common/SelectField';
 import RadioGroup from './common/RadioGroup';
-;
 
 const VehicleInsuranceForm = ({ formData, onInputChange, onRadioChange, selectedVehicleType }) => {
+    // Updated NCD options to match Excel (0%, 15%, 25%, 35%)
     const noClaimOptions = [
         { value: '0', label: '0 Year (0%)' },
-        { value: '20', label: '1 Year (20%)' },
+        { value: '15', label: '1 Year (15%)' },
         { value: '25', label: '2 Years (25%)' },
-        { value: '30', label: '3+ Years (30%)' },
+        { value: '35', label: '3+ Years (35%)' },
     ];
 
+    // Updated EOD options to be more descriptive
     const eodOptions = [
-        { value: '0', label: 'Rs. 0' },
-        { value: '500', label: 'Rs. 500' },
-        { value: '1000', label: 'Rs. 1,000' },
-        { value: '2000', label: 'Rs. 2,000' },
+        { value: '0', label: 'No Excess (0%)' },
+        { value: '500', label: 'Rs. 500 (10%)' },
+        { value: '1000', label: 'Rs. 1,000 (15%)' },
+        { value: '2000', label: 'Rs. 2,000 (20%)' },
     ];
 
     const yesNoOptions = [
@@ -47,6 +49,15 @@ const VehicleInsuranceForm = ({ formData, onInputChange, onRadioChange, selected
                     placeholder="0"
                     required
                 />
+                {selectedVehicleType === 'motorcycle' && (
+                    <RadioGroup
+                        label="Government Vehicle?"
+                        name="isGovernmentVehicle"
+                        value={formData.isGovernmentVehicle}
+                        onChange={onRadioChange}
+                        options={yesNoOptions}
+                    />
+                )}
                 <SelectField
                     label="No Claim Discount"
                     name="noClaimDiscount"
@@ -96,10 +107,11 @@ const VehicleInsuranceForm = ({ formData, onInputChange, onRadioChange, selected
                     options={eodOptions}
                 />
 
+                {/* Fixed terminology and naming */}
                 <RadioGroup
-                    label="Riot/Strike/Malicious/Terrorism Damage?"
-                    name="towing"
-                    value={formData.towing}
+                    label="Riot, Strike, Malicious Damage & Terrorism Coverage?"
+                    name="terrorismCoverage"
+                    value={formData.terrorismCoverage}
                     onChange={onRadioChange}
                     options={yesNoOptions}
                 />
