@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import SEO from '../components/SEO';
 import axios from "axios";
+import HeroSection from "../components/HeroSection";
 
 const Blog = () => {
   const [blogs, setBlogs] = useState([]);
@@ -10,7 +11,7 @@ const Blog = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const postsPerPage = 6;
-  
+
   // Fetch blog data from API
   useEffect(() => {
     axios
@@ -43,10 +44,10 @@ const Blog = () => {
   // Filter and search blogs
   const filteredBlogs = blogs.filter(blog => {
     const matchesCategory = selectedCategory === "All" || blog.category === selectedCategory;
-    const matchesSearch = searchTerm 
-      ? blog.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-        blog.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) || 
-        blog.category.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesSearch = searchTerm
+      ? blog.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      blog.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      blog.category.toLowerCase().includes(searchTerm.toLowerCase())
       : true;
     return matchesCategory && matchesSearch;
   });
@@ -80,41 +81,16 @@ const Blog = () => {
 
   return (
     <div className="blog-page bg-light">
-      
-      
-      
-      {/* Hero Section */}
-      <section className="blog-hero position-relative overflow-hidden text-white py-5" 
-        style={{ 
-          minHeight: '300px',
-          background:'#e6a600',
-          zIndex:1
 
-        }}>
-        <div className="container position-relative z-2" style={{marginTop:'90px'}}>
-          <div className="row align-items-center">
-            <div className="col-lg-7">
-              <h1 className="display-4 fw-bold mb-3">Blog & News</h1>
-              <p className="lead opacity-90">
-                Stay informed about the latest developments in microinsurance, community impact stories, 
-                and product updates from Star Micro Insurance.
-              </p>
-              <div className="d-flex flex-wrap gap-3 mt-4">
-                <a href="/contact" className="btn btn-light btn-lg rounded-pill px-4 py-2 fw-medium" style={{
-                  zIndex:'1'
-                }}>
-                  Contact Us
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="position-absolute bottom-0 start-0 w-100 overflow-hidden z-1" style={{ height: '120px' }}>
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120H1440V0C1260 60 1080 60 900 30C720 0 540 60 360 30C180 0 90 30 0 120Z" fill="white" fillOpacity="0.15"/>
-          </svg>
-        </div>
-      </section>
+
+
+      {/* Hero Section */}
+     
+      <HeroSection
+        title="Blog & News"
+        subtitle="Stay informed about the latest developments in microinsurance, community impact stories, 
+                and product updates from Star Micro Insurance."
+      />
 
       {/* Featured Posts Section */}
       {featuredPosts.length > 0 && (
@@ -129,9 +105,9 @@ const Blog = () => {
             <div className="row g-4">
               {featuredPosts.map((post) => (
                 <div key={post.id} className="col-lg-6">
-                  <div 
+                  <div
                     className="card border-0 rounded-4 overflow-hidden h-100 shadow-sm"
-                    style={{ 
+                    style={{
                       background: 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)',
                       transition: 'transform 0.3s ease, box-shadow 0.3s ease'
                     }}
@@ -147,10 +123,10 @@ const Blog = () => {
                     <div className="row g-0">
                       <div className="col-md-5">
                         <div className="position-relative" style={{ height: '200px' }}>
-                          <img 
-                            src={post.image || "https://via.placeholder.com/400x250?text=Blog+Image"} 
-                            alt={post.title} 
-                            className="w-100 h-100 object-fit-cover" 
+                          <img
+                            src={post.image || "https://via.placeholder.com/400x250?text=Blog+Image"}
+                            alt={post.title}
+                            className="w-100 h-100 object-fit-cover"
                           />
                           <div className="position-absolute top-0 start-0 bg-warning text-dark px-2 py-1 fs-small fw-medium">
                             {post.category}
@@ -169,7 +145,7 @@ const Blog = () => {
                           <p className="card-text text-muted mb-3">{post.excerpt}</p>
                           <div className="mt-auto d-flex align-items-center">
                             <div className="me-3">
-                              <div className="bg-light rounded-circle d-flex align-items-center justify-content-center" 
+                              <div className="bg-light rounded-circle d-flex align-items-center justify-content-center"
                                 style={{ width: '40px', height: '40px' }}>
                                 <span className="fw-bold text-primary">{post.author.charAt(0)}</span>
                               </div>
@@ -225,10 +201,10 @@ const Blog = () => {
               <div className="vstack gap-4">
                 {currentPosts.length > 0 ? (
                   currentPosts.map((post) => (
-                    <div 
-                      key={post.id} 
+                    <div
+                      key={post.id}
                       className="card border-0 shadow-sm rounded-4 overflow-hidden position-relative"
-                      style={{ 
+                      style={{
                         transition: 'all 0.3s ease',
                         cursor: 'pointer'
                       }}
@@ -245,9 +221,9 @@ const Blog = () => {
                       <div className="row g-0">
                         <div className="col-md-4">
                           <div className="position-relative overflow-hidden" style={{ height: '200px' }}>
-                            <img 
-                              src={post.image || "https://via.placeholder.com/400x250?text=Blog+Image"} 
-                              alt={post.title} 
+                            <img
+                              src={post.image || "https://via.placeholder.com/400x250?text=Blog+Image"}
+                              alt={post.title}
                               className="w-100 h-100 object-fit-cover"
                             />
                             <div className="position-absolute top-0 start-0 bg-warning text-dark px-2 py-1 fs-small fw-medium">
@@ -265,7 +241,7 @@ const Blog = () => {
                             <p className="card-text text-muted mb-3">{post.excerpt}</p>
                             <div className="d-flex align-items-center">
                               <div className="me-3">
-                                <div className="bg-light rounded-circle d-flex align-items-center justify-content-center" 
+                                <div className="bg-light rounded-circle d-flex align-items-center justify-content-center"
                                   style={{ width: '36px', height: '36px' }}>
                                   <span className="fw-bold text-primary">{post.author.charAt(0)}</span>
                                 </div>
@@ -298,8 +274,8 @@ const Blog = () => {
                   <nav aria-label="Blog posts pagination">
                     <ul className="pagination pagination-lg">
                       <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-                        <button 
-                          className="page-link" 
+                        <button
+                          className="page-link"
                           onClick={() => paginate(currentPage - 1)}
                           aria-disabled={currentPage === 1}
                         >
@@ -307,12 +283,12 @@ const Blog = () => {
                         </button>
                       </li>
                       {Array.from({ length: totalPages }, (_, i) => (
-                        <li 
-                          key={i + 1} 
+                        <li
+                          key={i + 1}
                           className={`page-item ${currentPage === i + 1 ? 'active' : ''}`}
                         >
-                          <button 
-                            className="page-link" 
+                          <button
+                            className="page-link"
                             onClick={() => paginate(i + 1)}
                           >
                             {i + 1}
@@ -320,8 +296,8 @@ const Blog = () => {
                         </li>
                       ))}
                       <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
-                        <button 
-                          className="page-link" 
+                        <button
+                          className="page-link"
                           onClick={() => paginate(currentPage + 1)}
                           aria-disabled={currentPage === totalPages}
                         >
@@ -334,14 +310,14 @@ const Blog = () => {
               )}
             </div>
 
-            
+
           </div>
         </div>
       </section>
 
       {/* Call to Action Section */}
-      <section className="py-5  text-white"style={{
-         background:'#e6a600'
+      <section className="py-5  text-white" style={{
+        background: '#e6a600'
       }}>
         <div className="container">
           <div className="row align-items-center justify-content-between">
@@ -350,8 +326,8 @@ const Blog = () => {
               <p className="lead opacity-90 mb-0">Our team of experts is ready to help you find the right insurance solutions for your needs.</p>
             </div>
             <div className="col-lg-4 text-lg-end">
-              <a 
-                href="/contact" 
+              <a
+                href="/contact"
                 className="btn btn-light btn-lg rounded-pill px-4 py-3 fw-bold fs-5"
                 style={{ boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }}
               >

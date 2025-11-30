@@ -17,50 +17,58 @@ const CompanyDropdownContent = ({ onLinkClick }) => {
     <div className="company-dropdown-content  w-100" >
       <div className="row g-4">
         {/* COLUMN 1: Organization, Branches & Management */}
-        <div className="col-md-4 d-flex flex-column gap-4">
+          <div className="col-md-4 d-flex flex-column gap-4">
           <div className="card border-0 shadow-sm">
             <div className="card-body p-4">
-              <h5 className="card-title fs-h4 mb-2">Organization</h5>
-              <p className="card-text fs-body mb-2">
-                Discover our company’s vision, goals, and the motivation behind our establishment.
-                <br />
-                <Link
-                  to="/about"
-                  className="link-hover-gold fs-small d-inline-block"
-                  onClick={onLinkClick}
-                >
-                  About us →
-                </Link>
+              <h5 className="card-title fs-5 fw-bold mb-3">Organization</h5>
+              <p className="card-text mb-3">
+                Discover our company's vision, goals, and the motivation behind our establishment.
               </p>
-              <hr class="hr-small" />
-              <h5 className="card-title fs-h4 mt-3 mb-2">Branches</h5>
-              <p className="card-text fs-body mb-2">
-                20+ branches and growing across Nepal for your convenience.
-                <br />
-                <Link
-                  to="/branches"
-                  className="link-hover-gold fs-small d-inline-block"
-                  onClick={onLinkClick}
-                >
-                  View Branches →
-                </Link>
-              </p>
+              <Link
+                to="/about"
+                className="text-warning fw-bold d-inline-flex align-items-center"
+                onClick={onLinkClick}
+              >
+                About us
+                <svg width="16" height="16" className="ms-2" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
+              </Link>
 
+              <hr className="my-4" />
+
+              <h5 className="card-title fs-5 fw-bold mt-3 mb-3">Branches</h5>
+              <p className="card-text mb-3">
+                20+ branches and growing across Nepal for your convenience.
+              </p>
+              <Link
+                to="/branches"
+                className="text-warning fw-bold d-inline-flex align-items-center"
+                onClick={onLinkClick}
+              >
+                View Branches
+                <svg width="16" height="16" className="ms-2" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
+              </Link>
             </div>
           </div>
 
-          <div className="card border-0 shadow-sm">
+         <div className="card border-0 shadow-sm">
             <div className="card-body p-4">
-              <h5 className="card-title fs-h2 mb-3">Management</h5>
-              <ul className="list-unstyled fs-small">
+              <h5 className="card-title fs-5 fw-bold mb-3">Management</h5>
+              <ul className="list-unstyled mb-0">
                 {managementLinks.map((item, i) => (
-                  <li key={i} className="mb-1">
+                  <li key={i} className="mb-2">
                     <Link
                       to={item.to}
-                      className="text-muted link-hover-gold d-inline-block"
+                      className="text-dark d-inline-flex link-hover-gold align-items-center"
                       onClick={onLinkClick}
                     >
                       {item.label}
+                      <svg width="14" height="14" className="ms-2" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                      </svg>
                     </Link>
                   </li>
                 ))}
@@ -73,11 +81,11 @@ const CompanyDropdownContent = ({ onLinkClick }) => {
         <div className="col-md-4">
           <div className="card h-100 border-0 shadow-sm">
             <div className="card-body p-4">
-              <div className="me-3" style={{ width: 'auto', height: '200px', overflow: 'hidden' }}>
+               <div className="position-relative mb-3" style={{ paddingTop: '50%' }}>
                 <img
                   src={prajuni}
                   alt="Chairperson"
-                  className="w-100 h-100 object-fit-cover"
+                  className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover rounded-2"
                 />
               </div>
               <div className="d-flex align-items-center mb-3">
@@ -106,11 +114,11 @@ const CompanyDropdownContent = ({ onLinkClick }) => {
         <div className="col-md-4">
           <div className="card h-100 border-0 shadow-sm">
             <div className="card-body p-4">
-              <div className="me-3" style={{ width: 'auto', height: '200px', overflow: 'hidden' }}>
+               <div className="position-relative mb-3" style={{ paddingTop: '50%' }}>
                 <img
                   src={ceomessage}
                   alt="CEO"
-                  className="w-100 h-100 "
+                  className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover rounded-2"
                 />
               </div>
               <div className="d-flex align-items-center mb-3">

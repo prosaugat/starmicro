@@ -12,7 +12,7 @@ const Footer = () => {
     { name: 'Our Products', href: '/products' },
     { name: 'Claim Procedures', href: '/claim' },
     { name: 'Branch Network', href: '/branches' },
-    { name: 'Citizen Charter', href: '/charter' },
+    { name: 'Team', href: '/team' },
     { name: 'Sitemap', href: '/sitemap' },
   ];
 
@@ -43,19 +43,21 @@ const Footer = () => {
         <div className="footer-col">
           <div className="footer-heading">Contact Us</div>
           
-          <div className="contact-item">
+          <div className="footer-item">
             <span className="contact-label">Head Office</span>
             <span className="contactValue">+977-041-591453 / 01-5350859/60</span>
           </div>
 
-          <div className="contact-item">
+          <div className="footer-item">
             <span className="contact-label">Email Support</span>
             <span className="contactValue">
               <a href="mailto:info@starmicroinsure.com">info@starmicroinsure.com</a>
+              <br />
+              <a href="mailto:claim@starmicroinsure.com">claim@starmicroinsure.com</a>
             </span>            
           </div>
 
-          <div className="contact-item">
+          <div className="footer-item">
             <span className="contact-label">Working Hours</span>
             <span className="contactValue">Sun - Fri: 09:30 AM - 04:30 PM</span>
           </div>

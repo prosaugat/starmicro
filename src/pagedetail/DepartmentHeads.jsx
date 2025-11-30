@@ -8,6 +8,7 @@ import reinsurance from '../assets/images/hod/reinsurance.jpg';
 import underwriting from '../assets/images/hod/underwriting.jpg';
 import it from '../assets/images/hod/it.jpg';
 import claim from '../assets/images/hod/claim.jpg';
+import marketing from '../assets/images/hod/marketing.jpg';
 import ImageCard from '../ui/ImageCard';
 import hod from '../assets/images/hod/hod.jpg';
 
@@ -47,13 +48,19 @@ const DepartmentHeads = () => {
       image: it,
       name: 'Mr. Suman Rai',
       position: 'Head of Information Technology (IT)',
-      appointmentDate: '1 Kartik, 2080',
+      appointmentDate: '1 Kartik, 2081',
     },
     {
       image: claim,
       name: 'Mr. Sandesh Ghimire',
       position: 'Head of Claim Department',
-      appointmentDate: '17 Bhadra, 2080',
+      appointmentDate: '17 Bhadra, 2081',
+    },
+    {
+      image: marketing,
+      name: 'Mr. Jitendra Singh Thapa',
+      position: 'Head of Marketing Department',
+      appointmentDate: '4 Mangsir, 2080',
     },
   ];
 

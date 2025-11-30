@@ -15,7 +15,128 @@
   background-size: 30px 30px;
   opacity: 0.3;
 }
+/* COMPANY OVERVIEW SECTION - MATCHING REFERENCE DESIGN */
+.overview-section {
+  padding: 100px 0;
+}
 
+.section-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 40px;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.overview-content {
+  background: linear-gradient(135deg, #faf8f3 0%, #ffffff 100%);
+  border-radius: 24px;
+  padding: 60px 50px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0f0f0;
+}
+
+.overview-text {
+  font-size: 1.2rem;
+  color: #555;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+/* STAT BOXES WITH HOVER EFFECT AND LEFT BORDER ONLY */
+.highlight-stats {
+  margin-top: 50px;
+}
+
+.stat-box {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 16px;
+  text-align: center;
+  border-left: 4px solid var(--primary-gold);
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+  height: 100%;
+}
+
+.stat-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(230, 166, 0, 0.15);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--primary-gold);
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: #666;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* CORE VALUES SECTION - MINOR ADJUSTMENTS */
+.values-section {
+  background: var(--dark-bg);
+  color: #fff;
+  padding: 100px 0;
+}
+
+.values-section .display-5 {
+  color: #fff;
+}
+
+.value-tile {
+  background: #0a0a0a;
+  padding: 60px 30px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  border: 1px solid #222;
+}
+
+.value-tile:hover {
+  background: #111;
+}
+
+/* ADD PRIMARY GOLD VARIABLE */
+:root {
+  --primary-gold: #e6a600;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 991px) {
+  .overview-content {
+    padding: 40px 30px;
+  }
+  
+  .stat-box {
+    padding: 25px 20px;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2.2rem;
+  }
+  
+  .highlight-stats {
+    margin-top: 30px;
+  }
+  
+  .value-tile {
+    padding: 40px 20px;
+  }
+}
 .glow-dot {
   position: absolute;
   width: 6px;

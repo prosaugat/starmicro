@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import '../styles/pages/branches.css';
-import nepalMap from '../assets/images/nepalMap.png';
+import HeroSection from '../components/HeroSection';
 
 // Helper: Infer province from district (basic mapping)
 const getProvinceFromDistrict = (district) => {
   const mapping = {
     'Sunsari': 'Koshi',
-    'Parasi': 'Lumbini', // Note: Parasi is in Lumbini (Nawalparasi East)
+    'Parasi': 'Lumbini',
     'Palpa': 'Lumbini',
     'Banke': 'Lumbini',
     'Bhaktapur': 'Bagmati',
@@ -31,7 +31,7 @@ const Branches = () => {
   const [selectedProvince, setSelectedProvince] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
-  // === Existing Data ===
+  // === DATA ===
   const mainOffices = [
     {
       province: 'Bagmati',
@@ -52,7 +52,6 @@ const Branches = () => {
   ];
 
   const subBranches = [
-    // ... (your existing subBranches array — keep as is)
     { province: 'Bagmati', district: 'Bharatpur', subBranch: 'Chitwan', address: 'Geetanagar-06, Bharatpur, Chitwan', contact: 'Prakash Baral', phone: '9802356708', type: 'sub' },
     { province: 'Bagmati', district: 'Sindhuli', subBranch: 'Sindhuli', address: 'Kamalamai-06, 2 no bazar, Sindhuli', contact: 'Asmita Ghising', phone: '9802356726', type: 'sub' },
     { province: 'Bagmati', district: 'Nuwakot', subBranch: 'Trishuli', address: 'Bidur-4, Nuwakot', contact: 'Samjhana Dawadi', phone: '9802356527', type: 'sub' },
@@ -78,7 +77,6 @@ const Branches = () => {
   ];
 
   const tpCountersRaw = [
-    // ... (your existing tpCounters array)
     { sno: 1, province: "Madesh", district: "Sarlahi", subBranch: "Malangwa", address: "Kabilasi-09, Sarlahi", contactPerson: "Bal Govinda Yadav", ncell: "" },
     { sno: 2, province: "Koshi", district: "Jhapa", subBranch: "Birtamode", address: "Birtamod na pa ward no 3, Jhapa", contactPerson: "Bikram Raut", ncell: "" },
     { sno: 3, province: "", district: "Sunsari", subBranch: "Itahari", address: "Itahari 10, Sambhidan Chowk", contactPerson: "Sudip Regmi", ncell: "9802356651" },
@@ -102,7 +100,6 @@ const Branches = () => {
     { sno: 20, province: "Madesh", district: "Dhanusha", subBranch: "Janakpur", address: "Janakpurdham - 14, Mujheliya, Dhanusha", contactPerson: "Ravi Kumar Thakur", ncell: "" }
   ];
 
-  // === Normalize TP Counters ===
   const normalizedTpCounters = tpCountersRaw.map(tp => {
     let province = tp.province || '';
     if (!province && tp.district) {
@@ -115,53 +112,93 @@ const Branches = () => {
       address: tp.address,
       contact: tp.contactPerson || 'N/A',
       phone: tp.ncell || 'N/A',
-      type: 'tp' // special type
+      type: 'tp'
     };
   });
 
-  // === Combine All Branches ===
-  const allBranches = [
-    ...mainOffices,
-    ...subBranches,
-    ...normalizedTpCounters
-  ];
-
+  const allBranches = [...mainOffices, ...subBranches, ...normalizedTpCounters];
   const provinces = [...new Set(allBranches.map(b => b.province).filter(p => p && p !== 'Unknown'))].sort();
 
-  // === Filtering Logic ===
+  // === FILTERING ===
   const filteredBranches = allBranches.filter(branch => {
     const matchesProvince = selectedProvince === 'all' || branch.province === selectedProvince;
     const matchesSearch =
-      branch.district?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      branch.address?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (branch.district && branch.district.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (branch.address && branch.address.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (branch.subBranch && branch.subBranch.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (branch.contact && branch.contact.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (branch.location && branch.location.toLowerCase().includes(searchTerm.toLowerCase()));
     return matchesProvince && matchesSearch;
   });
 
-  // === Generate Email ===
+  const mainAndSubBranches = filteredBranches.filter(b => b.type !== 'tp');
+  const tpCounters = filteredBranches.filter(b => b.type === 'tp');
+
+  // === UTILITIES ===
   const generateEmail = (branch) => {
-    let branchName = '';
-    if (branch.type === 'main') {
-      branchName = branch.location;
-    } else if (branch.type === 'tp') {
-      branchName = `tp-${branch.subBranch}`;
-    } else {
-      branchName = branch.subBranch;
-    }
-    return `${branchName.toLowerCase().replace(/\s+/g, '')}@starmicro.com.np`;
+    let name = '';
+    if (branch.type === 'main') name = branch.location;
+    else if (branch.type === 'tp') name = `tp-${branch.subBranch}`;
+    else name = branch.subBranch;
+    return `${name.toLowerCase().replace(/\s+/g, '')}@starmicro.com.np`;
   };
 
-  // === Phone Formatter ===
-  const getPhoneDetails = (phoneString) => {
-    if (!phoneString || phoneString === 'N/A') {
-      return { display: 'N/A', tel: '' };
-    }
-    const clean = phoneString.replace(/\D/g, '');
-    const telNumber = clean.length >= 10 ? `+977${clean}` : '';
-    const display = phoneString;
-    return { display, tel: telNumber };
+  const getPhoneDetails = (phoneStr) => {
+    if (!phoneStr || phoneStr === 'N/A') return { display: 'N/A', tel: '' };
+    const clean = phoneStr.replace(/\D/g, '');
+    const tel = clean.length >= 10 ? `+977${clean}` : '';
+    return { display: phoneStr, tel };
+  };
+
+  // === RENDER BRANCH CARD (Reusable) ===
+  const renderBranchCard = (branch, index, isTp = false) => {
+    const branchName = isTp
+      ? `${branch.subBranch} (TP Counter)`
+      : branch.type === 'main'
+      ? `${branch.location} Office`
+      : `${branch.subBranch} Branch`;
+
+    const contactPerson = isTp
+      ? branch.contact || 'N/A'
+      : branch.type === 'main'
+      ? 'Branch Manager'
+      : branch.contact || 'N/A';
+
+    const email = generateEmail(branch);
+    const { display: phoneDisplay, tel: phoneTel } = getPhoneDetails(branch.phone);
+    const badgeBg = isTp ? 'bg-secondary' : 'bg-info';
+
+    return (
+      <div key={index} className="branch-card">
+        <div className="branch-content">
+          <span className={`branch-province badge ${badgeBg} text-dark`}>
+            {branch.province || 'Unknown'}
+          </span>
+          <h2 className="branch-district">{branch.district}</h2>
+          <h3 className="branch-name">{branchName}</h3>
+          <p className="branch-address">{branch.address}</p>
+        </div>
+        <div className="contact-info">
+          <div className="contact-title">Contact Details</div>
+          <div className="contact-item">
+            <div className="contact-label">Contact Person</div>
+            <div className="contact-value">{contactPerson}</div>
+          </div>
+          <div className="contact-item">
+            <div className="contact-label">Phone</div>
+            <div className="contact-value">
+              {phoneTel ? <a href={`tel:${phoneTel}`}>{phoneDisplay}</a> : phoneDisplay}
+            </div>
+          </div>
+          <div className="contact-item">
+            <div className="contact-label">Email</div>
+            <div className="contact-value">
+              <a href={`mailto:${email}`}>{email}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -170,13 +207,14 @@ const Branches = () => {
       <header className="bg-white shadow-sm py-3">
         <div className="container d-flex align-items-center justify-content-between">
           <div className="d-flex align-items-center gap-2">
-            <div className="rounded-circle d-flex justify-content-center align-items-center"
-              style={{ width: 40, height: 40, background: "linear-gradient(90deg,#0d6efd,#20c997)" }}>
+            <div
+              className="rounded-circle d-flex justify-content-center align-items-center"
+              style={{ width: 40, height: 40, background: 'linear-gradient(90deg,#0d6efd,#20c997)' }}
+            >
               <span className="text-white fw-bold">SMI</span>
             </div>
             <h1 className="h4 fw-bold m-0">Star Micro Insurance</h1>
           </div>
-
           <nav className="d-none d-md-flex gap-4 fw-semibold">
             <a href="/" className="text-dark text-decoration-none">Home</a>
             <a href="/branches" className="text-primary text-decoration-none">Branches</a>
@@ -186,33 +224,15 @@ const Branches = () => {
         </div>
       </header>
 
-      {/* HERO SECTION WITH MAP */}
-      <section className="text-white py-5 position-relative overflow-hidden"
-        style={{
-          background: "linear-gradient(90deg,#0d6efd,#20c997)",
-          minHeight: '300px',
-        }}>
-        <div className="position-absolute top-0 start-0 w-100 h-100 overflow-hidden">
-          <img
-            src={nepalMap}
-            alt="Nepal Map"
-            className="w-100 h-100 object-fit-cover opacity-20"
-          />
-        </div>
-        <div className="container position-relative" style={{ zIndex: 1 }}>
-          <div className="row align-items-center">
-            <div className="col-lg-6">
-              <h2 className="display-5 fw-bold mb-3 text-black">Our Branch & TP Counter Network Across Nepal</h2>
-              <p className="lead w-75 text-black">
-                Serving communities throughout Nepal with accessible microinsurance solutions.
-                Find your nearest branch or TP counter today.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* HERO */}
+      <HeroSection
+        title="Our Branch & TP Counter Network Across Nepal"
+        subtitle="Serving communities throughout Nepal with accessible microinsurance solutions. Find your nearest branch or TP counter today."
+        backgroundColor="#e6a600"
+        minHeight="300px"
+      />
 
-      {/* SEARCH + FILTER */}
+      {/* SEARCH & FILTER */}
       <section className="bg-white py-4 shadow-sm">
         <div className="container">
           <div className="row gy-3 align-items-center">
@@ -223,8 +243,8 @@ const Branches = () => {
                 onChange={(e) => setSelectedProvince(e.target.value)}
               >
                 <option value="all">All Provinces</option>
-                {provinces.map((province, index) => (
-                  <option key={index} value={province}>{province}</option>
+                {provinces.map((province, idx) => (
+                  <option key={idx} value={province}>{province}</option>
                 ))}
               </select>
               <input
@@ -242,71 +262,45 @@ const Branches = () => {
         </div>
       </section>
 
-      {/* BRANCH/TP CARDS */}
+      {/* BRANCHES & TP COUNTERS */}
       <section className="py-5">
         <div className="container branches-container">
-          <div className="branches-header mb-4">
-            <p className="branches-count">
-              Showing {filteredBranches.length} {filteredBranches.length === 1 ? 'location' : 'locations'}
-            </p>
-          </div>
-
-          <div className="branches-grid">
-            {filteredBranches.length > 0 ? (
-              filteredBranches.map((branch, i) => {
-                const branchName = branch.type === 'main'
-                  ? `${branch.location} Office`
-                  : branch.type === 'tp'
-                  ? `${branch.subBranch} (TP Counter)`
-                  : `${branch.subBranch} Branch`;
-
-                const contactPerson = branch.type === 'main'
-                  ? "Branch Manager"
-                  : branch.contact || "N/A";
-
-                const email = generateEmail(branch);
-                const { display: phoneDisplay, tel: phoneTel } = getPhoneDetails(branch.phone);
-
-                return (
-                  <div key={i} className="branch-card">
-                    <div className="branch-content">
-                      <span className="branch-province badge bg-info text-dark">{branch.province || 'Unknown'}</span>
-                      <h2 className="branch-district">{branch.district}</h2>
-                      <h3 className="branch-name">{branchName}</h3>
-                      <p className="branch-address">{branch.address}</p>
-                    </div>
-                    <div className="contact-info">
-                      <div className="contact-title">Contact Details</div>
-                      <div className="contact-item">
-                        <div className="contact-label">Contact Person</div>
-                        <div className="contact-value">{contactPerson}</div>
-                      </div>
-                      <div className="contact-item">
-                        <div className="contact-label">Phone</div>
-                        <div className="contact-value">
-                          {phoneTel ? (
-                            <a href={`tel:${phoneTel}`}>{phoneDisplay}</a>
-                          ) : (
-                            phoneDisplay
-                          )}
-                        </div>
-                      </div>
-                      <div className="contact-item">
-                        <div className="contact-label">Email</div>
-                        <div className="contact-value">
-                          <a href={`mailto:${email}`}>{email}</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })
-            ) : (
-              <div className="col-12 text-center py-5">
-                <p className="text-muted">No branches or TP counters found matching your search.</p>
+          {/* BRANCHES (Main + Sub) */}
+          {mainAndSubBranches.length > 0 && (
+            <>
+              <div className="branches-header mb-4">
+                <h2 className="h4">Branches</h2>
+                <p className="branches-count">
+                 Showing {mainAndSubBranches.length} {mainAndSubBranches.length === 1 ? 'branch' : 'branches'}
+                </p>
               </div>
-            )}
-          </div>
+              <div className="branches-grid">
+                {mainAndSubBranches.map((branch, i) => renderBranchCard(branch, i, false))}
+              </div>
+            </>
+          )}
+
+          {/* TP COUNTERS — NEW SECTION, NEW ROW */}
+          {tpCounters.length > 0 && (
+            <>
+              <div className="branches-header mb-4 mt-5 pt-4 border-top">
+                <h2 className="h4">Extension Counters</h2>
+                <p className="branches-count">
+                  Showing {tpCounters.length} Extension Counters{tpCounters.length !== 1 ? 's' : ''}
+                </p>
+              </div>
+              <div className="branches-grid">
+                {tpCounters.map((branch, i) => renderBranchCard(branch, i, true))}
+              </div>
+            </>
+          )}
+
+          {/* NO RESULTS */}
+          {filteredBranches.length === 0 && (
+            <div className="text-center py-5">
+              <p className="text-muted">No branches or TP counters found matching your search.</p>
+            </div>
+          )}
         </div>
       </section>
     </div>

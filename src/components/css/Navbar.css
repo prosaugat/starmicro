@@ -86,7 +86,92 @@
 .product-card:hover {
   background: #f8f9fa;
 }
+/* COMPANY DROPDOWN STYLES */
+.company-dropdown-content {
+  padding: 1.5rem 1rem;
+  background: #fff;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+  border-radius: 0.5rem;
+}
 
+/* IMAGE CONTAINERS - FIXED ASPECT RATIO */
+.card-img-container {
+  position: relative;
+  padding-top: 100%; /* 1:1 aspect ratio */
+}
+
+.card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.25rem;
+}
+
+/* TEXT STYLES */
+.card-title {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.card-text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #666;
+}
+
+blockquote {
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+/* LINK STYLES */
+.link-hover-gold,
+.text-warning {
+  color: #e6a600 !important;
+  transition: all 0.2s ease;
+}
+
+.link-hover-gold:hover,
+.text-warning:hover {
+  color: #c89000 !important;
+  text-decoration: none;
+}
+
+/* BADGE STYLES */
+.badge {
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  padding: 0.25rem 0.5rem;
+}
+
+/* HR STYLES */
+.hr-small {
+  border-top: 1px solid #eee;
+  margin: 1rem 0;
+}
+
+/* Make sure the dropdown doesn't get cut off */
+.navbar-dropdown {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+  z-index: 1000;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .company-dropdown-content {
+    padding: 1rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+}
 /* =========================================
    LINK BEHAVIOR & HOVER EFFECTS
    ========================================= */

@@ -1,14 +1,16 @@
-import React from 'react';
-import '../styles/pages/About.css'
+import React, { useRef, useEffect } from 'react';
+import '../styles/pages/About.css';
 
 const About = () => {
+  const canvasRef = useRef(null);
+
   const values = [
     {
       letter: 'S',
       icon: '🌱',
       title: 'Sustainable',
       description:
-        'We design long-term solutions that support Nepal’s financial resilience and inclusive growth.',
+        'We design long-term solutions that support Nepal\'s financial resilience and inclusive growth.',
     },
     {
       letter: 'T',
@@ -32,22 +34,103 @@ const About = () => {
         'Fast, fair, and dependable claim settlements build lasting trust in every community we serve.',
     },
   ];
+
+  // Star animation effect (unchanged from previous implementation)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let animationFrameId;
+    let stars = [];
+    const numStars = 100;
+    const maxDistance = 150;
+    const connectChance = 0.15;
+
+    const resizeCanvas = () => {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      generateStars();
+    };
+
+    const generateStars = () => {
+      stars = [];
+      for (let i = 0; i < numStars; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.2 + 0.3,
+          brightness: Math.random() * 0.7 + 0.3,
+          speed: Math.random() * 0.05 + 0.01,
+          angle: Math.random() * Math.PI * 2,
+          opacity: Math.random(),
+          pulse: Math.random() * 100
+        });
+      }
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 0.5;
+      
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+          const dx = stars[i].x - stars[j].x;
+          const dy = stars[i].y - stars[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < maxDistance && Math.random() < connectChance) {
+            const opacity = (1 - distance / maxDistance) * 0.15;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+            ctx.beginPath();
+            ctx.moveTo(stars[i].x, stars[i].y);
+            ctx.lineTo(stars[j].x, stars[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      
+      stars.forEach(star => {
+        star.pulse += star.speed;
+        const pulseScale = 0.5 + Math.sin(star.pulse) * 0.5;
+        const twinkle = 0.7 + Math.sin(Date.now() * 0.001 * star.speed + star.angle) * 0.3;
+        
+        ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness * twinkle * pulseScale})`;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius * pulseScale, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      
+      animationFrameId = requestAnimationFrame(draw);
+    };
+
+    const init = () => {
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      draw();
+    };
+
+    init();
+
+    return () => {
+      window.removeEventListener('resize', resizeCanvas);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+
   return (
     <div className="about-page">
-      {/* Hero Section */}
+      {/* Hero Section with Star Animation */}
       <section className="about-hero position-relative text-white d-flex align-items-center justify-content-center overflow-hidden">
-        {/* Background overlay */}
         <div className="map-overlay position-absolute top-0 start-0 w-100 h-100"></div>
-
-        {/* Glow Dots */}
-        <div className="glow-dot d1"></div>
-        <div className="glow-dot d2"></div>
-        <div className="glow-dot d3"></div>
-        <div className="glow-dot d4"></div>
-
-        {/* Connecting Lines */}
-        <div className="connect-line l1"></div>
-        <div className="connect-line l2"></div>
+        
+        <canvas 
+          ref={canvasRef} 
+          className="constellation-canvas position-absolute top-0 start-0 w-100 h-100"
+          aria-hidden="true"
+        ></canvas>
 
         <div className="about-content text-center position-relative z-2 px-3">
           <h1 className="about-title display-2 fw-black mb-4">
@@ -59,11 +142,11 @@ const About = () => {
         </div>
       </section>
 
-      {/* Company Overview */}
-      <section className="py-5 py-lg-6 bg-white">
+      {/* Company Overview - Updated to match reference design */}
+      <section className="overview-section py-5 py-lg-6 bg-white">
         <div className="container">
           <h2 className="section-title text-center mb-5">Company Overview</h2>
-          <div className="overview-content rounded-4 p-5 p-md-6 shadow-sm border">
+          <div className="overview-content rounded-4 p-5 p-md-6 shadow-sm">
             <p className="overview-text mb-4">
               Established with the vision of expanding insurance accessibility across every corner of Nepal, <strong>Star Micro Insurance Company Limited</strong> is a licensed non-life micro insurance company approved by the Nepal Insurance Authority in Ashoj 2080 B.S.
             </p>
@@ -74,21 +157,21 @@ const About = () => {
               Backed by over two decades of combined experience in the insurance sector, our dedicated team is expanding branch networks and delivering trusted services throughout Nepal.
             </p>
 
-            <div className="row g-4">
+            <div className="row g-4 highlight-stats mt-5">
               <div className="col-md-4">
-                <div className="stat-box p-4 rounded-3 bg-white shadow-sm border border-2 border-warning-subtle">
+                <div className="stat-box h-100">
                   <div className="stat-number fs-1 fw-bold text-warning">NPR 750M</div>
                   <div className="stat-label text-muted fw-semibold">Authorized Capital</div>
                 </div>
               </div>
               <div className="col-md-4">
-                <div className="stat-box p-4 rounded-3 bg-white shadow-sm border border-2 border-warning-subtle">
+                <div className="stat-box h-100">
                   <div className="stat-number fs-1 fw-bold text-warning">2080 B.S.</div>
                   <div className="stat-label text-muted fw-semibold">Established (Ashoj)</div>
                 </div>
               </div>
               <div className="col-md-4">
-                <div className="stat-box p-4 rounded-3 bg-white shadow-sm border border-2 border-warning-subtle">
+                <div className="stat-box h-100">
                   <div className="stat-number fs-1 fw-bold text-warning">20+ Years</div>
                   <div className="stat-label text-muted fw-semibold">Combined Experience</div>
                 </div>
@@ -98,34 +181,32 @@ const About = () => {
         </div>
       </section>
 
-       {/* Core Values */}
+      {/* Core Values */}
       <section className="values-section py-5 py-md-6">
-      <div className="container">
-        {/* Header */}
-        <div className="text-center mb-5 mb-md-6">
-          <h2 className="display-5 fw-bold text-white">Our Core Values</h2>
-          <p className="text-muted mx-auto" style={{ maxWidth: '600px' }}>
-            The principles that drive every decision we make.
-          </p>
-        </div>
+        <div className="container">
+          <div className="text-center mb-5 mb-md-6">
+            <h2 className="display-5 fw-bold text-white">Our Core Values</h2>
+            <p className="text-white mx-auto" style={{ maxWidth: '600px' }}>
+              The principles that drive every decision we make.
+            </p>
+          </div>
 
-        {/* Grid - 4 cards in single row */}
-        <div className="row g-4">
-          {values.map((value, idx) => (
-            <div className="col-12 col-md-6 col-lg-3" key={idx}>
-              <div className="value-tile h-100 d-flex flex-column align-items-center text-center">
-                <div className="bg-letter">{value.letter}</div>
-                <span className="val-icon d-block mb-3">{value.icon}</span>
-                <h3 className="val-title fw-bold mb-3">{value.title}</h3>
-                <p className="val-desc flex-grow-1">{value.description}</p>
+          <div className="row g-4">
+            {values.map((value, idx) => (
+              <div className="col-12 col-md-6 col-lg-3" key={idx}>
+                <div className="value-tile h-100 d-flex flex-column align-items-center text-center">
+                  <div className="bg-letter">{value.letter}</div>
+                  <span className="val-icon d-block mb-3">{value.icon}</span>
+                  <h3 className="val-title fw-bold mb-3">{value.title}</h3>
+                  <p className="val-desc flex-grow-1">{value.description}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-      {/* Timeline */}
+      {/* Timeline (unchanged) */}
       <section className="py-5 py-lg-6 bg-light">
         <div className="container">
           <div className="text-center mb-5">
@@ -134,7 +215,6 @@ const About = () => {
           </div>
 
           <div className="position-relative mx-auto" style={{ maxWidth: '1000px' }}>
-            {/* Timeline Line */}
             <div className="timeline-line position-absolute top-0 bottom-0 start-50 translate-middle-x bg-warning" style={{ width: '2px' }}></div>
 
             {[
@@ -167,8 +247,6 @@ const About = () => {
           </div>
         </div>
       </section>
-
-     
     </div>
   );
 };
