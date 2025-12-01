@@ -34,7 +34,28 @@ const About = () => {
         'Fast, fair, and dependable claim settlements build lasting trust in every community we serve.',
     },
   ];
-
+  const timelineItems = [
+    {
+      date: '2080 B.S.',
+      title: 'Official Licensing',
+      description: 'Received license from the Nepal Insurance Authority, marking the beginning of our official journey to serve the nation.'
+    },
+    {
+      date: 'Foundation',
+      title: 'A Mission for Inclusion',
+      description: 'Established with a capital structure of NPR 750 Million specifically to serve underserved communities and grassroots levels.'
+    },
+    {
+      date: 'Partnerships',
+      title: 'Strategic Alliances',
+      description: 'Secured reinsurance partnerships with Nepal Re and Himalayan Re to ensure absolute reliability and financial strength.'
+    },
+    {
+      date: 'Today',
+      title: 'Expanding Horizons',
+      description: 'Rapidly growing our branch network and digital footprint to reach every province and protect every household.'
+    }
+  ];
   // Star animation effect (unchanged from previous implementation)
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -71,16 +92,16 @@ const About = () => {
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
       ctx.lineWidth = 0.5;
-      
+
       for (let i = 0; i < stars.length; i++) {
         for (let j = i + 1; j < stars.length; j++) {
           const dx = stars[i].x - stars[j].x;
           const dy = stars[i].y - stars[j].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
-          
+
           if (distance < maxDistance && Math.random() < connectChance) {
             const opacity = (1 - distance / maxDistance) * 0.15;
             ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
@@ -91,18 +112,18 @@ const About = () => {
           }
         }
       }
-      
+
       stars.forEach(star => {
         star.pulse += star.speed;
         const pulseScale = 0.5 + Math.sin(star.pulse) * 0.5;
         const twinkle = 0.7 + Math.sin(Date.now() * 0.001 * star.speed + star.angle) * 0.3;
-        
+
         ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness * twinkle * pulseScale})`;
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius * pulseScale, 0, Math.PI * 2);
         ctx.fill();
       });
-      
+
       animationFrameId = requestAnimationFrame(draw);
     };
 
@@ -125,9 +146,9 @@ const About = () => {
       {/* Hero Section with Star Animation */}
       <section className="about-hero position-relative text-white d-flex align-items-center justify-content-center overflow-hidden">
         <div className="map-overlay position-absolute top-0 start-0 w-100 h-100"></div>
-        
-        <canvas 
-          ref={canvasRef} 
+
+        <canvas
+          ref={canvasRef}
           className="constellation-canvas position-absolute top-0 start-0 w-100 h-100"
           aria-hidden="true"
         ></canvas>
@@ -207,46 +228,78 @@ const About = () => {
       </section>
 
       {/* Timeline (unchanged) */}
-      <section className="py-5 py-lg-6 bg-light">
-        <div className="container">
-          <div className="text-center mb-5">
-            <span className="text-warning fw-semibold letter-spacing-2 text-uppercase small">Milestones</span>
-            <h2 className="mt-2">Our Journey</h2>
-          </div>
-
-          <div className="position-relative mx-auto" style={{ maxWidth: '1000px' }}>
-            <div className="timeline-line position-absolute top-0 bottom-0 start-50 translate-middle-x bg-warning" style={{ width: '2px' }}></div>
-
-            {[
-              { year: '2080 B.S.', title: 'Official Licensing', desc: 'Received license from the Nepal Insurance Authority, marking the beginning of our official journey to serve the nation.' },
-              { year: 'Foundation', title: 'A Mission for Inclusion', desc: 'Established with a capital structure of NPR 750 Million specifically to serve underserved communities and grassroots levels.' },
-              { year: 'Partnerships', title: 'Strategic Alliances', desc: 'Secured reinsurance partnerships with Nepal Re and Himalayan Re to ensure absolute reliability and financial strength.' },
-              { year: 'Today', title: 'Expanding Horizons', desc: 'Rapidly growing our branch network and digital footprint to reach every province and protect every household.' }
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className={`d-flex flex-column flex-md-row mb-5 ${idx % 2 === 1 ? 'flex-md-row-reverse' : ''}`}
-                style={{ paddingLeft: '50px', position: 'relative' }}
-              >
-                <div
-                  className="timeline-icon rounded-circle bg-warning position-absolute start-0 translate-middle shadow"
-                  style={{
-                    top: '30px',
-                    width: '40px',
-                    height: '40px',
-                    border: '4px solid white',
-                  }}
-                ></div>
-                <div className="ms-md-5 mt-4 mt-md-0 bg-white p-4 rounded-3 shadow-sm border-start border-4 border-warning w-100">
-                  <span className="text-warning fw-bold text-uppercase small">{item.year}</span>
-                  <h3 className="mt-2">{item.title}</h3>
-                  <p className="text-muted">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+       <section className="py-5" style={{ backgroundColor: '#f9f9f9' }}>
+      <div className="container">
+        <div className="text-center mb-5">
+          <span 
+            className="text-warning fw-bold text-uppercase" 
+            style={{ letterSpacing: '2px' }}
+          >
+            Milestones
+          </span>
+          <h2 className="mt-2" style={{ fontSize: '2.5rem' }}>
+            Our Journey
+          </h2>
         </div>
-      </section>
+
+        <div className="position-relative mx-auto" style={{ maxWidth: '1000px' }}>
+          {/* Vertical Line */}
+          <div 
+            className="position-absolute top-0 bottom-0"
+            style={{
+              width: '2px',
+              background: 'linear-gradient(to bottom, transparent, #e6a600 20%, #e6a600 80%, transparent)',
+              left: '50%',
+              transform: 'translateX(-50%)'
+            }}
+          ></div>
+
+          {timelineItems.map((item, index) => (
+            <div 
+              className="position-relative mb-5" 
+              key={index}
+            >
+              {/* Icon */}
+              <div 
+                className="position-absolute rounded-circle"
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  backgroundColor: '#e6a600',
+                  border: '4px solid white',
+                  boxShadow: '0 0 0 4px rgba(230, 166, 0, 0.2)',
+                  zIndex: 1
+                }}
+              ></div>
+
+              {/* Content Card */}
+              <div 
+                className="bg-white p-4 rounded-3 position-relative"
+                style={{
+                  boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
+                  borderLeft: '4px solid #e6a600'
+                }}
+              >
+                <span 
+                  className="d-block mb-2"
+                  style={{
+                    fontSize: '0.85rem',
+                    fontWeight: '700',
+                    color: '#e6a600',
+                    textTransform: 'uppercase'
+                  }}
+                >
+                  {item.date}
+                </span>
+                <h3 className="h5 fw-bold mb-3">{item.title}</h3>
+                <p className="mb-0">{item.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+  
+    </section>
     </div>
   );
 };
