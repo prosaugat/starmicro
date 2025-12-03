@@ -637,6 +637,19 @@ section {
   background-color: var(--brand-accent);
 }
 
+
+/* Ensure navbar is always on top of everything */
+.navbar-main, 
+.navbar-top-bar, 
+.navbar-mobile-menu {
+  z-index: 1100 !important; /* Higher than HeroSection's z-2 */
+}
+
+/* Fix mobile menu positioning */
+.navbar-mobile-menu {
+  top: 60px !important;
+  max-height: calc(100vh - 60px);
+}
 /* Prevent ActionBtn from appearing in dropdowns */
 .navbar-dropdown .action-btn-container,
 .company-dropdown-content .action-btn-container,

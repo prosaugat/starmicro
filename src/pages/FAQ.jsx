@@ -149,7 +149,7 @@ const FAQ = () => {
 
   return (
     <div className="bg-light py-md min-vh-100"style={{
-      marginTop:'90px'
+      marginTop:'50px'
     }}>
       <HeroSection
         title="How can we help?"

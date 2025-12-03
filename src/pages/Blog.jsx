@@ -80,7 +80,11 @@ const Blog = () => {
   }
 
   return (
-    <div className="blog-page bg-light">
+    <div className="blog-page bg-light"
+    style={{
+      marginTop:'50px'
+    }}
+    >
 
 
 
