@@ -406,4 +406,60 @@
   background: rgba(255, 255, 255, 0.03);
   border-color: #222;
 }
+/* Fix footer heading formatting - remove the decorative line and use proper dash */
+/* Update footer heading structure */
+.footer-heading {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 25px;
+  display: inline-flex; /* Changed from flex to inline-flex */
+  align-items: center;
+  gap: 8px;
+  opacity: 0.9;
+  white-space: nowrap; /* Prevents wrapping */
+}
+
+.footer-heading span.title-text {
+  white-space: nowrap;
+}
+
+.footer-heading span.dash {
+  color: #e6a600;
+  opacity: 0.8;
+  font-weight: 500;
+  white-space: nowrap; /* Ensures dash stays with title */
+}
+
+/* Mobile-specific fix - prevent wrapping */
+@media (max-width: 768px) {
+  .footer-heading {
+    display: inline-flex;
+    white-space: nowrap;
+    flex-wrap: nowrap; /* Explicitly prevent wrapping */
+    overflow: hidden;
+  }
+  
+  .footer-heading span {
+    white-space: nowrap;
+  }
+  
+  /* Ensure the entire heading stays on one line */
+  .footer-heading::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-heading {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  
+  .footer-heading span.dash {
+    font-size: 0.8rem;
+  }
+}
 

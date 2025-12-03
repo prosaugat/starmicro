@@ -6,7 +6,6 @@ import brand from '../assets/images/fbrand.jpg';
 import './css/footer.css';
 
 const Footer = () => {
-  // Updated links to match the new design
   const exploreLinks = [
     { name: 'About Star Micro', href: '/about' },
     { name: 'Our Products', href: '/products' },
@@ -16,14 +15,15 @@ const Footer = () => {
     { name: 'Sitemap', href: '/sitemap' },
   ];
 
- 
-
   return (
-    <footer className="site-footer">     
+    <footer className="site-footer">
       <div className="footer-container">
         {/* Column 1: Location & Map */}
         <div className="footer-col">
-          <div className="footer-heading">Location</div>
+          <div className="footer-heading">
+            <span className="title-text">LOCATION</span>
+            <span className="dash">–</span>
+          </div>
           <div className="location-text">
             Bhanuchowk-1, Dhanusha,<br />
             Janakpurdham, Nepal
@@ -41,8 +41,11 @@ const Footer = () => {
 
         {/* Column 2: Contact Information */}
         <div className="footer-col">
-          <div className="footer-heading">Contact Us</div>
-          
+          <div className="footer-heading">
+            <span className="title-text">CONTACT US</span>
+            <span className="dash">–</span>
+          </div>
+
           <div className="footer-item">
             <span className="contact-label">Head Office</span>
             <span className="contactValue">+977-041-591453 / 01-5350859/60</span>
@@ -54,7 +57,7 @@ const Footer = () => {
               <a href="mailto:info@starmicroinsure.com">info@starmicroinsure.com</a>
               <br />
               <a href="mailto:claim@starmicroinsure.com">claim@starmicroinsure.com</a>
-            </span>            
+            </span>
           </div>
 
           <div className="footer-item">
@@ -65,14 +68,17 @@ const Footer = () => {
 
         {/* Column 3: Key Officers - RESTRUCTURED */}
         <div className="footer-col">
-          <div className="footer-heading">Key Officers</div>
-          
+          <div className="footer-heading">
+            <span className="title-text">KEY OFFICERS</span>
+            <span className="dash">–</span>
+          </div>
+
           {/* Information Officer - Image on left, text on right */}
           <div className="officer-card">
             <div className="officer-image-container">
-              <img 
-                src={dceo} 
-                alt="Deependra Raj Gautam" 
+              <img
+                src={dceo}
+                alt="Deependra Raj Gautam"
                 className="officer-img"
                 onError={(e) => {
                   e.target.onerror = null;
@@ -90,9 +96,9 @@ const Footer = () => {
           {/* Nodal Officer - Image on left, text on right */}
           <div className="officer-card">
             <div className="officer-image-container">
-              <img 
-                src={brand} 
-                alt="Aman Bhatta" 
+              <img
+                src={brand}
+                alt="Aman Bhatta"
                 className="officer-img"
                 onError={(e) => {
                   e.target.onerror = null;
@@ -110,7 +116,10 @@ const Footer = () => {
 
         {/* Column 4: Quick Links & Social */}
         <div className="footer-col">
-          <div className="footer-heading">Explore</div>
+          <div className="footer-heading">
+            <span className="title-text">EXPLORE</span>
+            <span className="dash">–</span>
+          </div>
           <ul className="footer-links">
             {exploreLinks.map((link, index) => (
               <li key={index}>
@@ -137,14 +146,13 @@ const Footer = () => {
             </a>
           </div>
         </div>
-      </div>
+</div>
+        <div className="footer-bottom">
+          <div className="copyright">
+            &copy; {new Date().getFullYear()} Star Micro Insurance.
+          </div>
 
-      <div className="footer-bottom">
-        <div className="copyright">
-          &copy; {new Date().getFullYear()} Star Micro Insurance.
         </div>
-        
-      </div>
     </footer>
   );
 };

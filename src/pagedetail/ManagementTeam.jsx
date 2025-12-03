@@ -11,13 +11,13 @@ const ManagementTeam = () => {
     {
       image: ceo,
       name: 'Mr. Bishwo Ram Timila',
-      position: 'Chief Executive Officer (CEO)',
+      position: 'Chief Executive Officer ',
       appointmentDate: '21 Shrawan, 2080',
     },
     {
       image: dceo,
       name: 'Mr. Deependra Raj Gautam',
-      position: 'Deputy Chief Executive Officer (DCEO)',
+      position: 'Deputy Chief Executive Officer ',
       appointmentDate: '1 Shrawan, 2080',
     },
     {

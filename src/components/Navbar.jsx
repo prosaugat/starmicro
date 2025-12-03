@@ -5,19 +5,27 @@ import { Link } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
 import CompanyDropdownContent from './CompanyDropdownContent';
 import ProductsDropdownContent from './ProductsDropdownContent';
-import './css/Navbar.css';
 import MediaDropdownContent from './MediaDropdownContent';
+import './css/Navbar.css';
 
 const Navbar = () => {
-  const [isCompanyOpen, setIsCompanyOpen] = useState(false);
-  const [isProductsOpen, setIsProductsOpen] = useState(false);
-  const [isMediaOpen, setIsMediaOpen] = useState(false);
+  // ✅ SINGLE STATE FOR ACTIVE MENU
+  const [activeMenu, setActiveMenu] = useState(null); // 'company', 'products', 'media', or null
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const companyTimeoutRef = useRef(null);
-  const productsTimeoutRef = useRef(null);
-  const mediaTimeoutRef = useRef(null);
 
+
+const hoverTimeoutRef = useRef(null);
+
+const handleMouseEnter = (menuType) => {
+  if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+  setActiveMenu(menuType);
+};
+
+const handleMouseLeave = () => {
+  hoverTimeoutRef.current = setTimeout(() => {
+    setActiveMenu(null);
+  }, 100); // 100ms grace period
+};
   // Prevent scrolling when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -31,93 +39,32 @@ const Navbar = () => {
     }
 
     return () => {
-      if (isMobileMenuOpen) {
-        document.body.style.overflow = '';
-        document.body.style.position = '';
-        document.body.style.width = '';
-      }
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
     };
   }, [isMobileMenuOpen]);
 
-  // Update body class when dropdown state changes
-  useEffect(() => {
-    if (isDropdownOpen) {
-      document.body.classList.add('dropdown-open');
-    } else {
-      document.body.classList.remove('dropdown-open');
-    }
-  }, [isDropdownOpen]);
-
-  // Cleanup timeouts on unmount
-  useEffect(() => {
-    return () => {
-      if (companyTimeoutRef.current) clearTimeout(companyTimeoutRef.current);
-      if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
-      if (mediaTimeoutRef.current) clearTimeout(mediaTimeoutRef.current);
-    };
-  }, []);
+  // No need for isDropdownOpen effect anymore
 
   const closeAllMenus = () => {
     setIsMobileMenuOpen(false);
-    setIsCompanyOpen(false);
-    setIsProductsOpen(false);
-    setIsMediaOpen(false);
-    setIsDropdownOpen(false);
+    setActiveMenu(null); // ✅ Close all dropdowns
   };
 
   const handleDropdownLinkClick = () => {
-    setIsCompanyOpen(false);
-    setIsProductsOpen(false);
-    setIsMediaOpen(false);
-    setIsMobileMenuOpen(false);
-    setIsDropdownOpen(false);
+    closeAllMenus();
   };
 
-  const handleCompanyMouseEnter = () => {
-    if (companyTimeoutRef.current) clearTimeout(companyTimeoutRef.current);
-    setIsCompanyOpen(true);
-    setIsDropdownOpen(true);
-  };
-
-  const handleCompanyMouseLeave = () => {
-    companyTimeoutRef.current = setTimeout(() => {
-      setIsCompanyOpen(false);
-      setIsDropdownOpen(false);
-    }, 300);
-  };
-
-  const handleProductsMouseEnter = () => {
-    if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
-    setIsProductsOpen(true);
-    setIsDropdownOpen(true);
-  };
-
-  const handleProductsMouseLeave = () => {
-    productsTimeoutRef.current = setTimeout(() => {
-      setIsProductsOpen(false);
-      setIsDropdownOpen(false);
-    }, 300);
-  };
-
-  const handleMediaMouseEnter = () => {
-    if (mediaTimeoutRef.current) clearTimeout(mediaTimeoutRef.current);
-    setIsMediaOpen(true);
-    setIsDropdownOpen(true);
-  };
-
-  const handleMediaMouseLeave = () => {
-    mediaTimeoutRef.current = setTimeout(() => {
-      setIsMediaOpen(false);
-      setIsDropdownOpen(false);
-    }, 300);
-  };
+  // ✅ Unified hover handlers
+ 
 
   const desktopNavItems = [
     { label: 'Home', to: '/', isDropdown: false },
     { label: 'Company', isDropdown: true, type: 'company' },
     { label: 'Products', isDropdown: true, type: 'products' },
     { label: 'Media', isDropdown: true, type: 'media' },
-    { label: 'Contact Us', isDropdown: false, type: 'contact' ,to:'/contact' },
+    { label: 'Contact Us', isDropdown: false, type: 'contact', to: '/contact' },
   ];
 
   const productLinks = [
@@ -125,17 +72,17 @@ const Navbar = () => {
     { to: '/products/property-micro-insurance', label: 'Property Micro Insurance' },
     { to: '/products/burglary-insurance', label: 'Burglary Insurance' },
     { to: '/products/accident-insurance', label: 'Accident Insurance' },
-    { to: '/products/marine-cargo-insurance', label: 'Marine Cargo Insurance' },
   ];
+
   const medialinks = [
-    { label: 'Blogs', to: '/blog', isDropdown: true },
-    { label: 'Downloads', to: '/downloads', isDropdown: true },
-    { label: 'FAQ', to: '/faq', isDropdown: true },
+    { label: 'Blogs', to: '/blog' },
+    { label: '/downloads', label: 'Downloads' },
+    { label: '/faq', label: 'FAQ' },
   ];
 
   return (
     <header className="navbar-header">
-      {/* Top Bar - Visible until 992px */}
+      {/* Top Bar */}
       <div className="navbar-top-bar d-none d-lg-block bg-dark text-white position-relative top-0 start-0 end-0 z-3">
         <div className="container d-flex justify-content-between align-items-center">
           <div className="d-flex align-items-center gap-4">
@@ -156,18 +103,20 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-       
-      {/* Main Navigation - Fixed, accounts for top bar visibility */}
-      <nav className="navbar navbar-main navbar-expand-lg navbar-light bg-white border-bottom w-100 position-fixed start-0 end-0 z-2" 
-           style={{ top: '40px' }}>
+
+      {/* Main Navigation */}
+      <nav
+        className="navbar navbar-main navbar-expand-lg navbar-light bg-white border-bottom w-100 position-fixed start-0 end-0 z-2"
+        style={{ top: '0px' }} // ✅ Because top bar is hidden via CSS
+      >
         <div className="container-fluid px-0">
-          <Link className="navbar-brand ms-3 px-2 d-flex align-items-center" to="/" onClick={closeAllMenus}>
+          <Link
+            className="navbar-brand ms-3 px-2 d-flex align-items-center"
+            to="/"
+            onClick={closeAllMenus}
+          >
             <div className="logo-container d-flex align-items-center justify-content-center">
-              <img
-                src={logo}
-                alt="Star Micro Insurance"
-                className="navbar-logo"
-              />
+              <img src={logo} alt="Star Micro Insurance" className="navbar-logo" />
             </div>
           </Link>
 
@@ -182,60 +131,41 @@ const Navbar = () => {
 
           <div className="navbar-collapse d-none d-lg-block">
             <ul className="navbar-nav ms-auto me-3 align-items-lg-center gap-3">
-              {desktopNavItems.map((item, index) => {
+              {desktopNavItems.map((item) => {
                 if (item.isDropdown) {
                   return (
                     <li className="nav-item" key={item.label}>
                       <span
                         className="nav-link text-nowrap"
-                        onMouseEnter={
-                          item.type === 'company'
-                            ? handleCompanyMouseEnter
-                            : item.type === 'products'
-                            ? handleProductsMouseEnter
-                            : handleMediaMouseEnter
-                        }
-                        onMouseLeave={
-                          item.type === 'company'
-                            ? handleCompanyMouseLeave
-                            : item.type === 'products'
-                            ? handleProductsMouseLeave
-                            : handleMediaMouseLeave
-                        }
+                        onMouseEnter={() => handleMouseEnter(item.type)}
+                        onMouseLeave={handleMouseLeave}
                         style={{ cursor: 'pointer' }}
                       >
                         {item.label}
                       </span>
-                      {item.type === 'company' && isCompanyOpen && (
-                        <div
-                          className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[1200px] "
-                          onMouseEnter={handleCompanyMouseEnter}
-                          onMouseLeave={handleCompanyMouseLeave}
-                        >
-                          <CompanyDropdownContent onLinkClick={handleDropdownLinkClick} />
-                        </div>
-                      )}
-                      {item.type === 'products' && isProductsOpen && (
+
+                      {/* ✅ Render only the active dropdown */}
+                      {activeMenu === item.type && (
                         <div
                           className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[1200px]"
-                          onMouseEnter={handleProductsMouseEnter}
-                          onMouseLeave={handleProductsMouseLeave}
+                          onMouseEnter={() => handleMouseEnter(item.type)}
+                          onMouseLeave={handleMouseLeave}
                         >
-                          <ProductsDropdownContent onLinkClick={handleDropdownLinkClick} />
-                        </div>
-                      )}
-                      {item.type === 'media' && isMediaOpen && (
-                        <div
-                          className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[1200px]"
-                          onMouseEnter={handleMediaMouseEnter}
-                          onMouseLeave={handleMediaMouseLeave}
-                        >
-                          <MediaDropdownContent onLinkClick={handleDropdownLinkClick} />
+                          {item.type === 'company' && (
+                            <CompanyDropdownContent onLinkClick={handleDropdownLinkClick} />
+                          )}
+                          {item.type === 'products' && (
+                            <ProductsDropdownContent onLinkClick={handleDropdownLinkClick} />
+                          )}
+                          {item.type === 'media' && (
+                            <MediaDropdownContent onLinkClick={handleDropdownLinkClick} />
+                          )}
                         </div>
                       )}
                     </li>
                   );
                 }
+
                 return (
                   <li className="nav-item" key={item.to}>
                     {item.type === 'contact' ? (
@@ -247,10 +177,10 @@ const Navbar = () => {
                           backgroundColor: '#000',
                           fontWeight: '700',
                           fontSize: '0.9rem',
-                          transition: 'all 0.3s ease'
+                          transition: 'all 0.3s ease',
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#333'}
-                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#000'}
+                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#333')}
+                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#000')}
                       >
                         {item.label}
                       </Link>
@@ -267,15 +197,15 @@ const Navbar = () => {
         </div>
       </nav>
 
+      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div
           className="navbar-mobile-menu d-lg-none border-top position-fixed start-0 end-0 z-1 bg-white"
           style={{
-            // Adjusted to account for top bar visibility on larger screens
-            top: '65px',
-            maxHeight: 'calc(100vh - 65px)',
+            top: '60px',
+            maxHeight: 'calc(100vh - 60px)',
             overflowY: 'auto',
-            paddingBottom: '20px'
+            paddingBottom: '20px',
           }}
         >
           <div className="vstack gap-3 px-3 pt-3">
@@ -287,12 +217,12 @@ const Navbar = () => {
             <div>
               <button
                 className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
-                onClick={() => setIsCompanyOpen(!isCompanyOpen)}
+                onClick={() => setActiveMenu(activeMenu === 'company' ? null : 'company')}
               >
                 Company
-                <i className={`fa ${isCompanyOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
+                <i className={`fa ${activeMenu === 'company' ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
               </button>
-              {isCompanyOpen && (
+              {activeMenu === 'company' && (
                 <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
                   {[
                     { to: '/about', label: 'About Us' },
@@ -319,12 +249,12 @@ const Navbar = () => {
             <div>
               <button
                 className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
-                onClick={() => setIsProductsOpen(!isProductsOpen)}
+                onClick={() => setActiveMenu(activeMenu === 'products' ? null : 'products')}
               >
                 Products
-                <i className={`fa ${isProductsOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
+                <i className={`fa ${activeMenu === 'products' ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
               </button>
-              {isProductsOpen && (
+              {activeMenu === 'products' && (
                 <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
                   {productLinks.map((item) => (
                     <li key={item.to}>
@@ -345,12 +275,12 @@ const Navbar = () => {
             <div>
               <button
                 className="btn text-start p-0 w-100 d-flex justify-content-between align-items-center navbar-mobile-link"
-                onClick={() => setIsMediaOpen(!isMediaOpen)}
+                onClick={() => setActiveMenu(activeMenu === 'media' ? null : 'media')}
               >
                 Media
-                <i className={`fa ${isMediaOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
+                <i className={`fa ${activeMenu === 'media' ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
               </button>
-              {isMediaOpen && (
+              {activeMenu === 'media' && (
                 <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
                   {medialinks.map((item) => (
                     <li key={item.to}>
@@ -370,16 +300,16 @@ const Navbar = () => {
             {/* Contact Us Button for Mobile */}
             <Link
               to="/contact"
-              className="navbar-mobile-link btn btn-black text-white rounded-pill w-100 d-flex justify-content-center align-items-center py-2"
+              className="nav-link btn btn-black w-100 d-flex justify-content-center align-items-center py-2 text-white rounded-pill px-4 py-2"
               onClick={closeAllMenus}
               style={{
                 backgroundColor: '#000',
                 fontWeight: '700',
                 fontSize: '0.9rem',
-                transition: 'all 0.3s ease'
+                transition: 'all 0.3s ease',
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#333'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#000'}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#333')}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#000')}
             >
               Contact Us
             </Link>

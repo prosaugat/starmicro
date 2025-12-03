@@ -19,7 +19,7 @@ const ChairpersonMessage = ({ removeMargin = false }) => {
             <h3 className="chairperson-name">Mrs. Prajuni Shrestha</h3>
             <span className="chairperson-role">
               Chairperson<br />
-              Star Micro Insurance Company Limited
+             STAR MICRO INSURANCE CO. LTD
             </span>
           </div>
         </div>

@@ -57,16 +57,16 @@ const About = () => {
     }
   ];
   // Star animation effect (unchanged from previous implementation)
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+useEffect(() => {
+  const canvas = canvasRef.current;
+  if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
-    let animationFrameId;
-    let stars = [];
-    const numStars = 100;
-    const maxDistance = 150;
-    const connectChance = 0.15;
+  const ctx = canvas.getContext('2d');
+  let animationFrameId;
+  let stars = [];
+  const numStars = 150; // Increased number of stars
+  const maxDistance = 180; // Increased connection distance
+  const connectChance = 0.25; // Higher chance of connections
 
     const resizeCanvas = () => {
       canvas.width = canvas.offsetWidth;
@@ -91,41 +91,61 @@ const About = () => {
     };
 
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.lineWidth = 0.5;
+    // Draw connections with higher visibility
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+    ctx.lineWidth = 1; // Thicker lines
 
-      for (let i = 0; i < stars.length; i++) {
-        for (let j = i + 1; j < stars.length; j++) {
-          const dx = stars[i].x - stars[j].x;
-          const dy = stars[i].y - stars[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+    for (let i = 0; i < stars.length; i++) {
+      for (let j = i + 1; j < stars.length; j++) {
+        const dx = stars[i].x - stars[j].x;
+        const dy = stars[i].y - stars[j].y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < maxDistance && Math.random() < connectChance) {
-            const opacity = (1 - distance / maxDistance) * 0.15;
-            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-            ctx.beginPath();
-            ctx.moveTo(stars[i].x, stars[i].y);
-            ctx.lineTo(stars[j].x, stars[j].y);
-            ctx.stroke();
-          }
+        if (distance < maxDistance && Math.random() < connectChance) {
+          const opacity = (1 - distance / maxDistance) * 0.35; // Higher opacity
+          ctx.strokeStyle = `rgba(230, 166, 0, ${opacity * 0.8})`; // Golden connections
+          ctx.beginPath();
+          ctx.moveTo(stars[i].x, stars[i].y);
+          ctx.lineTo(stars[j].x, stars[j].y);
+          ctx.stroke();
         }
       }
+    }
 
-      stars.forEach(star => {
-        star.pulse += star.speed;
-        const pulseScale = 0.5 + Math.sin(star.pulse) * 0.5;
-        const twinkle = 0.7 + Math.sin(Date.now() * 0.001 * star.speed + star.angle) * 0.3;
+    // Draw stars with higher brightness
+    stars.forEach(star => {
+      star.pulse += star.speed * 1.5;
+      const pulseScale = 0.7 + Math.sin(star.pulse) * 0.3;
+      const twinkle = 0.8 + Math.sin(Date.now() * 0.002 * star.speed + star.angle) * 0.2;
 
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness * twinkle * pulseScale})`;
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius * pulseScale, 0, Math.PI * 2);
-        ctx.fill();
-      });
+      // Golden stars with white glow
+      const starColor = Math.random() > 0.7 ? '255, 255, 255' : '230, 166, 0';
+      const glowSize = star.radius * pulseScale * 2;
+      
+      // Glow effect
+      const glow = ctx.createRadialGradient(
+        star.x, star.y, 0,
+        star.x, star.y, glowSize
+      );
+      glow.addColorStop(0, `rgba(${starColor}, ${star.brightness * twinkle * 0.5})`);
+      glow.addColorStop(1, 'rgba(230, 166, 0, 0)');
+      
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, glowSize, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Star core
+      ctx.fillStyle = `rgba(${starColor}, ${star.brightness * twinkle * pulseScale})`;
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.radius * pulseScale, 0, Math.PI * 2);
+      ctx.fill();
+    });
 
-      animationFrameId = requestAnimationFrame(draw);
-    };
+    animationFrameId = requestAnimationFrame(draw);
+  };
 
     const init = () => {
       resizeCanvas();

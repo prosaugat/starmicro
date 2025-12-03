@@ -204,25 +204,7 @@ const Branches = () => {
   return (
     <div className="bg-light">
       {/* HEADER */}
-      <header className="bg-white shadow-sm py-3">
-        <div className="container d-flex align-items-center justify-content-between">
-          <div className="d-flex align-items-center gap-2">
-            <div
-              className="rounded-circle d-flex justify-content-center align-items-center"
-              style={{ width: 40, height: 40, background: 'linear-gradient(90deg,#0d6efd,#20c997)' }}
-            >
-              <span className="text-white fw-bold">SMI</span>
-            </div>
-            <h1 className="h4 fw-bold m-0">Star Micro Insurance</h1>
-          </div>
-          <nav className="d-none d-md-flex gap-4 fw-semibold">
-            <a href="/" className="text-dark text-decoration-none">Home</a>
-            <a href="/branches" className="text-primary text-decoration-none">Branches</a>
-            <a href="/products" className="text-dark text-decoration-none">Products</a>
-            <a href="/contact" className="text-dark text-decoration-none">Contact</a>
-          </nav>
-        </div>
-      </header>
+    
 
       {/* HERO */}
       <HeroSection

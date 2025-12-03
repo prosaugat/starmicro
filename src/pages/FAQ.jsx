@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import '../styles/pages/FAQ.css'
+import HeroSection from '../components/HeroSection';
 
 const faqs = [
   {
@@ -147,16 +148,16 @@ const FAQ = () => {
   };
 
   return (
-    <div className="bg-light py-md min-vh-100">
-      <div className="container">
-        <div className="text-center mb-md">
-          <h1 className="fs-h1 fw-bold mb-md">How can we help?</h1>
-          <p className="lead text-muted w-md-75 mx-auto fs-body">
-            Answers to common questions about <span className="text-warning fw-bold">Star Micro Insurance</span> services, claims, and payments.
-          </p>
-        </div>
-
-        <div className="search-wrapper mx-auto mb-md" style={{ maxWidth: '600px' }}>
+    <div className="bg-light py-md min-vh-100"style={{
+      marginTop:'90px'
+    }}>
+      <HeroSection
+        title="How can we help?"
+        subtitle='Answers to common questions about Star Micro Insurance services, claims, and payments.'
+        backgroundColor="#e6a600"
+        minHeight="300px"
+      >
+        <div className="search-wrapper mx-auto mb-md" style={{ maxWidth: '600px', position: "relative" }}>
           <input
             type="text"
             className="search-input form-control form-control-lg rounded-pill py-2 px-5 fs-body"
@@ -164,6 +165,7 @@ const FAQ = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
+
           <svg
             className="search-icon position-absolute top-50 start-0 translate-middle-y ms-3"
             width="24"
@@ -173,6 +175,17 @@ const FAQ = () => {
             <path d="M21.71 20.29l-5.01-5.01C17.54 13.68 18 11.91 18 10c0-4.41-3.59-8-8-8S2 5.59 2 10s3.59 8 8 8c1.91 0 3.68-.46 5.28-1.3l5.01 5.01c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" />
           </svg>
         </div>
+      </HeroSection>
+
+      <div className="container">
+        <div className="text-center mb-md">
+          <h1 className="fs-h1 fw-bold mb-md"></h1>
+          <p className="lead text-muted w-md-75 mx-auto fs-body">
+
+          </p>
+        </div>
+
+
 
         <div className="faq-container">
           {filteredFaqs.map((faq, index) => (

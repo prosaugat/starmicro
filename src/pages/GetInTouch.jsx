@@ -1,76 +1,68 @@
-// src/components/ContactSection.jsx
-
+// src/components/GetInTouch.jsx
 import React from 'react';
-import '../styles/pages/ContactSection.css';
 import ContactForm from '../components/ContactForm';
 
 const GetInTouch = () => {
   return (
-    <section className="contact-section py-5 min-vh-100" style={{ backgroundColor: '#000', color: '#fff' }}>
+    <section className="contact-section bg-black text-white py-5">
       <div className="container">
-        {/* Main Row: Header + Contact Info + Form */}
-        <div className="row gx-5 align-items-start" style={{ maxWidth: '1300px', margin: '0 auto' }}>
-
-          {/* Left Column: Heading + Contact Info */}
-          <div className="col-lg-5 d-flex flex-column">
-            {/* Section Header */}
-            <div className="section-header mb-4 text-start">
-              <h2 className="display-3 fw-bold text-white mb-2" style={{ fontSize: '4.5rem', lineHeight: 1.1, letterSpacing: '-2px' }}>
+        <div className="row align-items-center">
+          {/* Contact Info - Left Side */}
+          <div className="col-lg-4 mb-5 mb-lg-0">
+            <div className="section-header mb-4">
+              <h2 className="fw-bold display-3 mb-3">
                 Get in <span className="text-warning">Touch</span>
               </h2>
-              <p className="fs-4 text-white mb-0" style={{ color: '#aaa', fontWeight: 300, lineHeight: 1.6, maxWidth: '350px' }}>
+              <p className="lead opacity-75" style={{ maxWidth: '300px' }}>
                 We're here to help and answer any questions you might have
               </p>
             </div>
 
-            {/* Contact Info Below Header */}
-            <div className="contact-info-side d-flex flex-column gap-4 mt-5">
+            <div className="contact-info-side">
               {[
-                {
-                  label: 'PHONE',
-                  value: '+977 1-5234567',
-                  link: 'tel:+97715234567',
+                { 
+                  label: "Phone", 
+                  value: "+977 1-5234567", 
+                  link: "tel:+97715234567"
                 },
-                {
-                  label: 'LOCATION',
-                  value: 'Kathmandu, Nepal\nBagmati Province',
+                { 
+                  label: "Location", 
+                  value: "Kathmandu, Nepal\nBagmati Province"
                 },
-                {
-                  label: 'EMAIL',
-                  value: 'info@starmicroinsure.com',
-                  link: 'mailto:info@starmicro.com.np',
+                { 
+                  label: "Email", 
+                  value: "info@starmicro.com.np", 
+                  link: "mailto:info@starmicro.com.np"
                 }
               ].map((item, index) => (
                 <div 
-                  key={index} 
-                  className="contact-item position-relative ps-4"
+                  className="contact-item d-flex align-items-start mb-4 position-relative pb-3" 
+                  key={index}
                 >
                   <div 
-                    className="position-absolute start-0 top-0 bottom-0"
-                    style={{
-                      width: '3px',
-                      background: 'linear-gradient(180deg, #e6a600 0%, #ffbd1a 100%)',
+                    className="position-absolute start-0 top-0 h-100"
+                    style={{ 
+                      width: '3px', 
+                      background: 'linear-gradient(180deg, #e6a600 0%, #ffbd1a 100%)' 
                     }}
                   ></div>
-                  <div className="contact-details">
-                    <div className="contact-label text-uppercase text-secondary fw-bold mb-1" style={{ fontSize: '0.85rem', color: '#777', letterSpacing: '2px' }}>
+                  
+                  <div className="contact-details ps-4">
+                    <div className="contact-label text-uppercase fw-bold small opacity-75 mb-1">
                       {item.label}
                     </div>
-                    <div className="contact-value fs-5 fw-bold text-white" style={{ fontSize: '1.5rem', lineHeight: 1.5 }}>
+                    <div className="contact-value fs-5 fw-medium">
                       {item.link ? (
-                        <a 
-                          href={item.link} 
-                          className="text-white text-decoration-none contact-link"
-                          style={{ transition: 'color 0.3s ease' }}
-                        >
-                          {item.value.split('\n').map((line, i) => (
-                            <span key={i} className="d-block">{line}</span>
-                          ))}
+                        <a href={item.link} className="text-white text-decoration-none">
+                          {item.value}
                         </a>
                       ) : (
-                        item.value.split('\n').map((line, i) => (
-                          <span key={i} className="d-block">{line}</span>
-                        ))
+                        <span className="d-block">{item.value.split('\n').map((line, i) => (
+                          <span key={i}>
+                            {line}
+                            {i < item.value.split('\n').length - 1 && <br />}
+                          </span>
+                        ))}</span>
                       )}
                     </div>
                   </div>
@@ -79,22 +71,54 @@ const GetInTouch = () => {
             </div>
           </div>
 
-          {/* Right Column: Contact Form (starts at same height as heading) */}
-          <div className="col-lg-6">
-            <div 
-              className="contact-form-side rounded-4 p-5 p-lg-6"
-              style={{
-                backgroundColor: '#fff',
-                boxShadow: '0 10px 60px rgba(230, 166, 0, 0.15)',
-              }}
-            >
-              <h4 className="mb-0 fw-bold">Send us a message</h4>
-              <ContactForm />
-            </div>
+          {/* Contact Form - Right Side */}
+          <div className="col-lg-8">
+            {/* <ContactForm compact={true} /> */}
+            <ContactForm compact={true}/>
           </div>
-
         </div>
       </div>
+
+      <style jsx>{`
+        .contact-section {
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          padding: 60px 20px;
+        }
+        
+        .contact-item {
+          padding-left: 20px;
+        }
+        
+        @media (max-width: 992px) {
+          .contact-section {
+            padding: 40px 20px;
+          }
+          
+          .section-header h2 {
+            font-size: 2.5rem;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          .contact-section {
+            padding: 30px 15px;
+          }
+          
+          .section-header {
+            text-align: center;
+          }
+          
+          .contact-item {
+            padding-left: 0 !important;
+          }
+          
+          .contact-item::before {
+            display: none;
+          }
+        }
+      `}</style>
     </section>
   );
 };

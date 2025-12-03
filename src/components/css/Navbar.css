@@ -1,9 +1,6 @@
 /* =========================================
    TOP BAR — HIDDEN ON ALL SCREEN SIZES
    ========================================= */
-.navbar-top-bar {
-  display: none !important;
-}
 
 /* Main navbar always at the very top */
 .navbar-main {

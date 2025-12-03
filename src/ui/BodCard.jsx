@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 
-const BodCard = ({ image, name, position, bio }) => {
+const BodCard = ({ image, name, position, bio,appointmentDate }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -42,7 +42,18 @@ const BodCard = ({ image, name, position, bio }) => {
             }}
           >
             <div className="text-center">
-              <p className="fs-small mb-0">{bio}</p>
+              {bio ?(
+                <p className="fs-small mb-0">{bio}</p>
+              ):(
+                // Fallback content when bio is missing
+                <div>
+                  <h5 className="fw-bold mb-1 fs-5 text-truncate" style={{ maxHeight: '2.4em' }}>{name}</h5>
+                  <p className="text-secondary mb-1 fs-6 text-truncate" style={{ maxHeight: '1.5em' }}>{position}</p>
+                  {appointmentDate && (
+                    <p className="small mb-0 text-muted" style={{ fontSize: '0.85rem' }}>{appointmentDate}</p>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -57,7 +68,7 @@ const BodCard = ({ image, name, position, bio }) => {
             height: "auto",
           }}
         >
-          <h5 className="fw-bold mb-sm fs-h3">{name}</h5>
+          <h6 className="fw-bold mb-sm fs-h3">{name}</h6>
           <p className="text-dark mb-0 fs-small">{position}</p>
         </div>
       </div>

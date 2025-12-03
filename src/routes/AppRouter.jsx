@@ -8,7 +8,7 @@ import Downloads from "../pages/Downloads";
 import Claim from "../pages/Claim";
 import Contact from "../pages/Contact";
 import FAQ from "../pages/FAQ";
-import Team from "../pages/team";
+import Team from "../pages/Team";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Dashboard from '../admin/pages/Dashboard';
@@ -26,7 +26,6 @@ import PropertyMicroInsurance from "../pages/products/PropertyMicroInsurance";
 import BurglaryInsurance from "../pages/products/BurglaryInsurance";
 import AccidentInsurance from "../pages/products/AccidentInsurance";
 import MarineCargoInsurance from "../pages/products/MarineCargoInsurance";
-import Branches from "../pages/branches";
 import CEOMessage from "../pagedetail/CEOMessage";
 import ChairpersonMessage from "../pagedetail/ChairpersonMessage";
 // Assuming you have a NotFoundPage component
@@ -35,6 +34,7 @@ import ScrollToTop from "../components/ScrollToTop";
 import BlogPost from "../pages/BlogPost";
 import VehicleInsuranceCalculator from "../pages/VehicleInsuranceCalculator";
 import SiteMap from "../pages/Sitemap";
+import Branches from "../pages/Branches";
 
 
 const AppRouter = () => (

@@ -53,7 +53,7 @@ const ImageCard = ({ image, name, position, appointmentDate, bio }) => {
             height: "auto",
           }}
         >
-          <h5 className="fw-bold mb-sm fs-h3">{name}</h5>
+          <h6 className="fw-bold mb-sm fs-h3">{name}</h6>
           <p className="text-dark mb-0 fs-small">{position}</p>
         </div>
       </div>

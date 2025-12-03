@@ -4,29 +4,20 @@ import React from 'react';
 import ContactForm from '../components/ContactForm';
 import HeroSection from '../components/HeroSection';
 
-const Contact = () => {
+
+const ContactPage = () => {
   return (
-    <div className="">
-        <HeroSection
+    <div className="bg-white py-5">
+            <HeroSection
         title='Secure Your Future with Confidence'
         subtitle=' We are here to help protect your future with comprehensive insurance solutions. Our commitment is to safeguard your long-term well-being by offering tailored coverage options.'
         />
-      <div className="container py-md" >
-        {/* <div className="mb-md">
-          <h1 className="fs-h2 fw-bold text-primary">Secure Your Future with Confidence</h1>
-          <p className="text-muted fs-body">
-            We are here to help protect your future with comprehensive insurance solutions. Our commitment is to safeguard your long-term well-being by offering tailored coverage options.
-          </p>
-        </div> */}
-      
-
-        {/* Contact Section: Cards + Form */}
-        <div className="row g-4">
-          {/* Right Column: Contact Form */}
+      <div className="container py-5">
+        <div className="row justify-content-center">
           <div className="col-lg-8">
-            <div className="bg-white p-md rounded shadow-sm">
-              <ContactForm />
-            </div>
+           
+            
+            <ContactForm />
           </div>
         </div>
       </div>
@@ -34,4 +25,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default ContactPage;

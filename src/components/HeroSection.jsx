@@ -18,7 +18,7 @@ const HeroSection = ({
 
   return (
     <section
-      className="blog-hero position-relative overflow-hidden text-white py-5"
+      className=" position-relative overflow-hidden text-white py-5"
       style={{
         minHeight: minHeight,
         background: backgroundColor,
@@ -27,7 +27,6 @@ const HeroSection = ({
     >
       <div
         className="container position-relative z-2"
-        style={{ marginTop: "90px" }}
       >
         {/* ⭐ BREADCRUMB */}
         <nav

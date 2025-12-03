@@ -1,0 +1,50 @@
+/* src/components/ProductOptionsSection.css */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.option-card-container {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .product-options-section {
+    padding: 40px 15px;
+  }
+  
+  .options-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  h2 {
+    font-size: 1.8rem !important;
+  }
+  
+  .option-card {
+    padding: 25px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-options-section {
+    padding: 30px 10px;
+  }
+  
+  h2 {
+    font-size: 1.6rem !important;
+  }
+  
+  .option-card {
+    padding: 20px !important;
+  }
+  
+  .option-card h3 {
+    font-size: 1.3rem !important;
+  }
+}

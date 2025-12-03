@@ -1,0 +1,106 @@
+/* src/pages/css/Team.css */
+.team-gallery-section {
+  background-color: #f8f9fa;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin: 40px auto;
+  max-width: 1920px; /* Prevent excessive width on huge screens */
+}
+
+.gallery-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* CRITICAL: Preserve full image width without cropping */
+.image-container {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  /* Maintain original aspect ratio (5625:2557 ≈ 2.2:1) */
+  padding-top: 45.45%; /* (2557/5625)*100 = 45.45% */
+}
+
+.team-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* SHOW FULL IMAGE WITHOUT CROPPING */
+  background: #f8f9fa;
+}
+
+.department-info {
+  padding: 20px 15px 15px;
+  text-align: center;
+}
+
+.department-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.star-divider {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.brand-quote {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: #333;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  padding: 0 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    gap: 25px;
+  }
+  
+  .department-title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .brand-quote {
+    font-size: 1.1rem;
+  }
+  
+  .image-container {
+    padding-top: 50%; /* Slightly taller on mobile */
+  }
+}

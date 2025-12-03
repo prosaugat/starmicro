@@ -86,7 +86,6 @@ const Downloads = () => {
               >
                 <div className="d-flex align-items-center">
                   <div className="me-md">
-                    <i className="fas fa-calendar-alt text-orange fs-lg"></i>
                   </div>
                   <div>
                     <h5 className="mb-sm fw-semibold fs-h4">{file.name}</h5>
