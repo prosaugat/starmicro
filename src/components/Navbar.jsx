@@ -224,7 +224,6 @@ const handleMouseLeave = () => {
                 <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
                   {[
                     { to: '/about', label: 'About Us' },
-                    { to: '/pagedetail/mission-vision', label: 'Mission & Vision' },
                     { to: '/pagedetail/board-of-directors', label: 'Board of Directors' },
                     { to: '/pagedetail/management-team', label: 'Management Team' },
                     { to: '/pagedetail/department-head', label: 'Department Head' },

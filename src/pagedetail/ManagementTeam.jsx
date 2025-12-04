@@ -48,7 +48,7 @@ const ManagementTeam = () => {
           }}
         />
         
-        <div className="position-absolute top-50 start-50 w-100 text-center text-white" style={{ transform: 'translate(-50%, -50%)', zIndex: 1 }}>
+        <div className="position-absolute top-50 start-50 w-100 text-center text-white" style={{ transform: 'translate(-50%, -50%)', zIndex: 0 }}>
           <h1 className="hero-title fw-bold fs-h1" style={{ 
             fontSize: 'clamp(2rem, 5vw, 3.5rem)',
             textShadow: '0 2px 4px rgba(0,0,0,0.5)'

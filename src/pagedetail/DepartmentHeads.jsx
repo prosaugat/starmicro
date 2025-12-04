@@ -80,11 +80,11 @@ const DepartmentHeads = () => {
             backgroundSize: 'cover',
             backgroundPosition: 'center 30%', // Default: Desktop view
             filter: 'brightness(0.7)',
-            zIndex: 1
+            zIndex: 0
           }}
         />
         
-        <div className="position-absolute top-50 start-0 w-100 text-center text-white" style={{ transform: 'translateY(-50%)', zIndex: 1 }}>
+        <div className="position-absolute top-50 start-0 w-100 text-center text-white" style={{ transform: 'translateY(-50%)', zIndex: 0 }}>
           <h1 className="hero-title fw-bold fs-h1" style={{
             fontSize: 'clamp(2rem, 5vw, 3.5rem)',
             textShadow: '0 2px 4px rgba(0,0,0,0.5)'
