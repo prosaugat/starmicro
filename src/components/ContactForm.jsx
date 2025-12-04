@@ -1,7 +1,7 @@
 // src/components/ContactForm.jsx
 import React, { useState } from 'react';
 
-const ContactForm = ({ compact = false }) => {
+const ContactForm = ({ compact = false, tall = false }) => {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -20,16 +20,14 @@ const ContactForm = ({ compact = false }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    // Optional: Reconstruct full name if needed for backend
     const fullName = `${formData.firstName} ${formData.lastName}`.trim();
     const submissionData = {
       ...formData,
-      fullName // only if your backend needs it
+      fullName
     };
 
     console.log('Form submitted:', submissionData);
     
-    // Reset form
     setFormData({
       firstName: '',
       lastName: '',
@@ -43,7 +41,7 @@ const ContactForm = ({ compact = false }) => {
 
   // Dynamic styling based on compact mode
   const formClasses = compact
-    ? "contact-card p-4 shadow-sm"
+    ? `contact-card p-${tall ? '5' : '4'} shadow-sm`
     : "bg-white rounded-3 p-5 mb-5";
 
   const titleClasses = compact
@@ -168,7 +166,7 @@ const ContactForm = ({ compact = false }) => {
             value={formData.message}
             onChange={handleChange}
             required
-            rows={compact ? 3 : 4}
+            rows={compact ? 4 : 5} // 👈 Increased for taller textarea
             className={inputClasses}
             style={{
               background: '#fff',
@@ -213,10 +211,18 @@ const ContactForm = ({ compact = false }) => {
           background: #fff;
           border-radius: 12px;
           box-shadow: 0 8px 30px rgba(230, 166, 0, 0.12);
+          max-width: 450px; /* 👈 MAKE FORM NARROWER */
+          margin: 0 auto; /* Center if needed */
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
         }
+
         @media (max-width: 768px) {
           .contact-card {
             padding: 25px !important;
+            max-width: 100%; /* Full width on mobile */
           }
           .form-control {
             font-size: 0.9rem;
