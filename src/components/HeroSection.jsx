@@ -1,6 +1,7 @@
 // src/components/HeroSection.jsx
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import Breadcrumb from './common/shared/Breadcrumb';
 
 const HeroSection = ({
   title = "Default Title",
@@ -51,14 +52,16 @@ const HeroSection = ({
   const paddingTop = `${navbarHeight + 15}px`; // 15px extra space
 
   return (
-    <section
-      className="position-relative overflow-hidden text-white w-100 z-1"
+  
+      <section className="position-relative overflow-hidden text-white w-100" 
+
       style={{
         minHeight: minHeight,
         background: backgroundColor,
         paddingTop: paddingTop,
         paddingBottom: window.innerWidth < 768 ? '40px' : '60px',
-        transition: 'padding-top 0.3s ease'
+        transition: 'padding-top 0.3s ease',
+        zIndex:0
       }}
     >
       <div className="container position-relative z-2 h-100">
@@ -66,37 +69,7 @@ const HeroSection = ({
           {/* Breadcrumb - Always visible but responsive */}
           {showBreadcrumb && (
             <div className="col-12 mb-3 mb-md-4">
-              <nav aria-label="breadcrumb">
-                <ol className="breadcrumb fs-6 mb-0 ps-0" style={{ 
-                  fontSize: window.innerWidth < 576 ? '0.85rem' : '0.9rem',
-                  '--bs-breadcrumb-divider': "'>'",
-                  display: 'flex',
-                  flexWrap: 'wrap'
-                }}>
-                  {breadcrumbItems.map((item, index) => (
-                    <li 
-                      key={item.path} 
-                      className={`breadcrumb-item ${item.active ? 'text-white fw-medium' : ''}`}
-                      style={{ 
-                        color: item.active ? 'white' : 'rgba(255,255,255,0.85)',
-                        opacity: item.active ? 1 : 0.85
-                      }}
-                    >
-                      {item.active ? (
-                        item.label
-                      ) : (
-                        <Link 
-                          to={item.path} 
-                          className="text-white text-decoration-none opacity-85 hover-opacity-100 transition-all"
-                          style={{ color: 'rgba(255,255,255,0.85)' }}
-                        >
-                          {item.label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </nav>
+              <Breadcrumb variant='hero' className='text-white'/>
             </div>
           )}
 

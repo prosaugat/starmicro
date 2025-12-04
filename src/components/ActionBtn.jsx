@@ -4,7 +4,7 @@ import React from 'react';
 
 const ActionBtn = () => {
   const actions = [
-    { icon: "bi-credit-card", label: "Buy Policies", href: "#" },
+    { icon: "bi-credit-card", label: "Buy Policies", href: "/products" },
     { icon: "bi-calculator", label: "Premium Calculator", href: "/premium-calculator" },
     { icon: "bi-heart", label: "Make a Claim", href: "/claim" },
   ];

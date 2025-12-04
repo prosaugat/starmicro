@@ -1,6 +1,7 @@
 // src/components/ProductsHeroSection.jsx
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import Breadcrumb from './common/shared/Breadcrumb';
 
 const ProductsHeroSection = ({ title, subtitle, heroGraphic: HeroGraphic, reverse = false }) => {
   const primaryGold = '#e6a600';
@@ -21,26 +22,8 @@ const ProductsHeroSection = ({ title, subtitle, heroGraphic: HeroGraphic, revers
     <header className="products-hero-section py-4 py-md-5" style={{ background: 'linear-gradient(to bottom, #ffffff, #faf9f6)' }}>
       <div className="container">
         {/* Breadcrumb */}
-        <nav aria-label="breadcrumb" className="mb-4">
-          <ol className="breadcrumb mb-0">
-            <li className="breadcrumb-item">
-              <Link to="/" className="text-dark text-decoration-none">Home</Link>
-            </li>
-            {breadcrumbItems.map((item, idx) => (
-              <li
-                key={item.path}
-                className={`breadcrumb-item${item.active ? ' active text-gold fw-bold' : ''}`}
-                aria-current={item.active ? 'page' : undefined}
-              >
-                {item.active ? (
-                  item.label
-                ) : (
-                  <Link to={item.path} className="text-gold text-decoration-none">{item.label}</Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <Breadcrumb variant="products" divider="/" className="mb-4" />
+
 
         <div className="row align-items-center g-4">
           <div className={`col-md-6 ${reverse ? 'order-md-2' : 'order-md-1'}`}>
