@@ -122,7 +122,9 @@
     font-size: 1.2rem !important;
   }
 }
-
+.touch-value{
+  color:white
+}
 @media (max-width: 576px) {
   .contact-section {
     padding: 40px 20px;

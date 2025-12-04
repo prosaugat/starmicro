@@ -55,8 +55,6 @@ const handleMouseLeave = () => {
   const handleDropdownLinkClick = () => {
     closeAllMenus();
   };
-
-  // ✅ Unified hover handlers
  
 
   const desktopNavItems = [
@@ -76,14 +74,14 @@ const handleMouseLeave = () => {
 
   const medialinks = [
     { label: 'Blogs', to: '/blog' },
-    { label: '/downloads', label: 'Downloads' },
-    { label: '/faq', label: 'FAQ' },
+    { to: '/downloads', label: 'Downloads' },
+    { to: '/faq', label: 'FAQ' },
   ];
 
   return (
     <header className="navbar-header">
       {/* Top Bar */}
-      <div className="navbar-top-bar d-none d-lg-block bg-dark text-white position-relative top-0 start-0 end-0 z-3">
+      <div className="navbar-top-bar bg-dark text-white position-relative top-0 start-0 end-0 z-3">
         <div className="container d-flex justify-content-between align-items-center">
           <div className="d-flex align-items-center gap-4">
             <span className="navbar-contact-item d-flex align-items-center">

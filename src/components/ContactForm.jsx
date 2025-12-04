@@ -1,10 +1,10 @@
 // src/components/ContactForm.jsx
 import React, { useState } from 'react';
-import 'bootstrap/dist/css/bootstrap.min.css';
 
 const ContactForm = ({ compact = false }) => {
   const [formData, setFormData] = useState({
-    fullName: '',
+    firstName: '',
+    lastName: '',
     email: '',
     phone: '',
     message: ''
@@ -19,30 +19,41 @@ const ContactForm = ({ compact = false }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // In a real app, you'd send this to your backend
-    console.log('Form submitted:', formData);
+    
+    // Optional: Reconstruct full name if needed for backend
+    const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+    const submissionData = {
+      ...formData,
+      fullName // only if your backend needs it
+    };
+
+    console.log('Form submitted:', submissionData);
+    
+    // Reset form
     setFormData({
-      fullName: '',
+      firstName: '',
+      lastName: '',
       email: '',
       phone: '',
       message: ''
     });
+    
     alert('Message sent successfully!');
   };
 
   // Dynamic styling based on compact mode
-  const formClasses = compact 
-    ? "contact-card p-4 shadow-sm" 
+  const formClasses = compact
+    ? "contact-card p-4 shadow-sm"
     : "bg-white rounded-3 p-5 mb-5";
-  
-  const titleClasses = compact 
-    ? "form-title text-dark mb-4 fs-4 fw-bold" 
+
+  const titleClasses = compact
+    ? "form-title text-dark mb-4 fs-4 fw-bold text-center"
     : "text-center mb-5 fw-bold display-5";
-  
-  const inputClasses = compact 
-    ? "form-control py-2 px-3" 
-    : "form-control py-3 px-4";
-  
+
+  const inputClasses = compact
+    ? "form-control py-1 px-3"
+    : "form-control py-2 px-4";
+
   const buttonClasses = compact
     ? "submit-button w-100 py-2 mt-3 fw-bold rounded-2"
     : "submit-button w-100 py-3 mt-4 fs-5 fw-bold rounded-3 text-uppercase";
@@ -52,31 +63,57 @@ const ContactForm = ({ compact = false }) => {
       <h3 className={titleClasses}>
         {compact ? "Send us a message" : "Contact Us"}
       </h3>
-      
+
       <form onSubmit={handleSubmit}>
-        <div className="mb-3">
-          <label htmlFor="fullName" className="form-label fw-semibold text-secondary small mb-1">
-            Full Name
-          </label>
-          <input
-            type="text"
-            id="fullName"
-            name="fullName"
-            value={formData.fullName}
-            onChange={handleChange}
-            required
-            className={inputClasses}
-            style={{ 
-              background: '#f8f8f8',
-              border: '2px solid transparent',
-              borderRadius: '8px',
-              transition: 'all 0.3s ease'
-            }}
-          />
+        <div className="row mb-3">
+          <div className="col-md-6 mb-3 mb-md-0">
+            <label htmlFor="firstName" className="form-label fw-normal text-secondary small mb-1">
+              First Name
+            </label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              value={formData.firstName}
+              onChange={handleChange}
+              required
+              className={inputClasses}
+              style={{
+                background: '#fff',
+                border: '1px solid #ddd',
+                borderRadius: '8px',
+                transition: 'all 0.3s ease'
+              }}
+              onFocus={(e) => e.target.style.border = '1px solid #e6a600'}
+              onBlur={(e) => e.target.style.border = '1px solid #ddd'}
+            />
+          </div>
+          <div className="col-md-6">
+            <label htmlFor="lastName" className="form-label fw-normal text-secondary small mb-1">
+              Last Name
+            </label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              value={formData.lastName}
+              onChange={handleChange}
+              required
+              className={inputClasses}
+              style={{
+                background: '#fff',
+                border: '1px solid #ddd',
+                borderRadius: '8px',
+                transition: 'all 0.3s ease'
+              }}
+              onFocus={(e) => e.target.style.border = '1px solid #e6a600'}
+              onBlur={(e) => e.target.style.border = '1px solid #ddd'}
+            />
+          </div>
         </div>
 
         <div className="mb-3">
-          <label htmlFor="email" className="form-label fw-semibold text-secondary small mb-1">
+          <label htmlFor="email" className="form-label fw-normal text-secondary small mb-1">
             Email Address
           </label>
           <input
@@ -87,17 +124,19 @@ const ContactForm = ({ compact = false }) => {
             onChange={handleChange}
             required
             className={inputClasses}
-            style={{ 
-              background: '#f8f8f8',
-              border: '2px solid transparent',
+            style={{
+              background: '#fff',
+              border: '1px solid #ddd',
               borderRadius: '8px',
               transition: 'all 0.3s ease'
             }}
+            onFocus={(e) => e.target.style.border = '1px solid #e6a600'}
+            onBlur={(e) => e.target.style.border = '1px solid #ddd'}
           />
         </div>
 
         <div className="mb-3">
-          <label htmlFor="phone" className="form-label fw-semibold text-secondary small mb-1">
+          <label htmlFor="phone" className="form-label fw-normal text-secondary small mb-1">
             Phone Number
           </label>
           <input
@@ -108,17 +147,19 @@ const ContactForm = ({ compact = false }) => {
             onChange={handleChange}
             required
             className={inputClasses}
-            style={{ 
-              background: '#f8f8f8',
-              border: '2px solid transparent',
+            style={{
+              background: '#fff',
+              border: '1px solid #ddd',
               borderRadius: '8px',
               transition: 'all 0.3s ease'
             }}
+            onFocus={(e) => e.target.style.border = '1px solid #e6a600'}
+            onBlur={(e) => e.target.style.border = '1px solid #ddd'}
           />
         </div>
 
         <div className="mb-4">
-          <label htmlFor="message" className="form-label fw-semibold text-secondary small mb-1">
+          <label htmlFor="message" className="form-label fw-normal text-secondary small mb-1">
             Your Message
           </label>
           <textarea
@@ -129,20 +170,22 @@ const ContactForm = ({ compact = false }) => {
             required
             rows={compact ? 3 : 4}
             className={inputClasses}
-            style={{ 
-              background: '#f8f8f8',
-              border: '2px solid transparent',
+            style={{
+              background: '#fff',
+              border: '1px solid #ddd',
               borderRadius: '8px',
               transition: 'all 0.3s ease',
               resize: 'vertical'
             }}
+            onFocus={(e) => e.target.style.border = '1px solid #e6a600'}
+            onBlur={(e) => e.target.style.border = '1px solid #ddd'}
           ></textarea>
         </div>
 
         <button
           type="submit"
           className={buttonClasses}
-          style={{ 
+          style={{
             background: 'linear-gradient(135deg, #e6a600 0%, #ffbd1a 100%)',
             color: '#000',
             border: 'none',
@@ -174,6 +217,10 @@ const ContactForm = ({ compact = false }) => {
         @media (max-width: 768px) {
           .contact-card {
             padding: 25px !important;
+          }
+          .form-control {
+            font-size: 0.9rem;
+            padding: 0.5rem 0.75rem;
           }
         }
       `}</style>

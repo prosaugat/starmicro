@@ -4,6 +4,7 @@ import ProductsHeroSection from '../../components/ProductsHeroSection';
 import ProductOptionsSection from '../../components/ProductOptionsSection';
 import MotorGraphic from '../../components/graphics/MotorGraphic';
 import ProductOverviewSection from '../../components/ProductOverviewSection';
+import QuoteButton from '../../components/common/buttons/QuoteButton';
 
 const ShieldIcon = () => (
   <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
@@ -41,13 +42,7 @@ const BikeIcon = () => (
   </svg>
 );
 const MotorInsurance = () => {
-  const primaryGold = '#e6a600';
-  const primaryGoldDim = 'rgba(230, 166, 0, 0.1)';
   const textDark = '#1f1f1f';
-  const textBody = '#54595F';
-  const textGray = '#999999';
-  const bgDark = '#050505';
-  const cardDark = '#111111';
   const white = '#ffffff';
   const options = [
     {
@@ -105,39 +100,7 @@ const MotorInsurance = () => {
         options={options}
       />
 
-      <section className="assurance-section" style={{
-        padding: '60px 0',
-        backgroundColor: 'white',
-        textAlign: 'center'
-      }}>
-        <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <p style={{
-            fontSize: '1.4rem',
-            fontWeight: 500,
-            color: 'textDark',
-            maxWidth: '700px',
-            margin: '0 auto 30px',
-            lineHeight: 1.5
-          }}>
-            Keep your valuables safe—because peace of mind is priceless.
-          </p>
-          <a
-            href="#"
-            style={{
-              display: 'inline-block',
-              backgroundColor: primaryGold,
-              color: '#000',
-              fontWeight: 700,
-              padding: '14px 36px',
-              borderRadius: '50px',
-              textDecoration: 'none',
-              fontSize: '1.1rem'
-            }}
-          >
-            Get a Quote ➔
-          </a>
-        </div>
-      </section>
+     <QuoteButton/>
     </div>
   );
 };

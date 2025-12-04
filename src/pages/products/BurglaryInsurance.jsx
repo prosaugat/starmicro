@@ -4,84 +4,10 @@ import ProductsHeroSection from '../../components/ProductsHeroSection';
 import ProductOptionsSection from '../../components/ProductOptionsSection';
 import BurglaryGraphic from '../../components/graphics/BurglaryGraphic';
 import ProductOverviewSection from '../../components/ProductOverviewSection';
-
-const BurglarySvg = ({ primaryGold = '#e6a600', textDark = '#1f1f1f' }) => {
-  return (
-    <svg
-      viewBox="0 0 500 300"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{ width: '100%', maxHeight: '300px' }}
-    >
-      {/* Soft background blob */}
-      <path
-        d="M40 160 Q60 60 200 80 Q350 120 450 100 Q480 200 420 240 Q250 290 120 250 Q30 220 40 160Z"
-        fill="#fdf9ef"
-      />
-
-      {/* Thief head */}
-      <circle cx="240" cy="120" r="35" fill={textDark} />
-
-      {/* Eye mask */}
-      <rect
-        x="215"
-        y="115"
-        width="50"
-        height="12"
-        rx="6"
-        fill={primaryGold}
-        opacity="0.9"
-      />
-      <circle cx="230" cy="121" r="4" fill="white" />
-      <circle cx="250" cy="121" r="4" fill="white" />
-
-      {/* Body */}
-      <rect
-        x="215"
-        y="155"
-        width="50"
-        height="55"
-        rx="8"
-        fill={textDark}
-        opacity="0.9"
-      />
-
-      {/* Bag (symbol of theft) */}
-      <path
-        d="M310 165
-           Q340 165 350 185
-           Q360 205 340 215
-           Q320 225 300 210
-           Q290 200 300 180
-           Q305 170 310 165Z"
-        fill={primaryGold}
-      />
-
-      {/* Strap */}
-      <path
-        d="M260 145 L310 170"
-        stroke={textDark}
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-
-      {/* Small motion lines to show sneaking */}
-      <g stroke={primaryGold} strokeWidth="6" strokeLinecap="round">
-        <line x1="170" y1="165" x2="195" y2="165" />
-        <line x1="170" y1="185" x2="190" y2="185" />
-      </g>
-    </svg>
-  );
-};
-
+import QuoteButton from '../../components/common/buttons/QuoteButton';
 
 const BurglaryInsurance = () => {
-  const primaryGold = '#e6a600';
-  const primaryGoldDim = 'rgba(230, 166, 0, 0.1)';
   const textDark = '#1f1f1f';
-  const textBody = '#54595F';
-  const textGray = '#999999';
-  const bgDark = '#050505';
-  const cardDark = '#111111';
   const white = '#ffffff';
   const options = [
     {
@@ -122,9 +48,7 @@ const BurglaryInsurance = () => {
     }
   ]
   return (
-    <div style={{ fontFamily: "'Satoshi', sans-serif", color: textDark, backgroundColor: white,marginTop:'50px' }}>
-
-
+    <div style={{ fontFamily: "'Satoshi', sans-serif", color: textDark, backgroundColor: white, marginTop: '50px' }}>
       <ProductsHeroSection
         title="Burglary Insurance"
         subtitle="Protect your assets against theft and unauthorized entry"
@@ -132,14 +56,14 @@ const BurglaryInsurance = () => {
       />
 
       <ProductOverviewSection
-icon={(<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12,1L3,5V11C3,16.55 6.5,21.74 11,23C11.76,22.82 12.5,22.5 13,22.11V14.04C13,12.5 12.4,11 11,11H9V10A2,2 0 0,1 11,8H13A2,2 0 0,1 15,10V11H16C17.11,11 18,11.9 18,13V16H20V13C20,10.79 18.21,9 16,9H15V8C15,5.79 13.21,4 11,4C10.36,4 9.75,4.15 9.2,4.4L12,3M11,6.15C11.7,6.15 12.3,6.5 12.5,7.1C12.3,7.7 11.7,8.15 11,8.15C10.3,8.15 9.7,7.7 9.5,7.1C9.7,6.5 10.3,6.15 11,6.15Z" /></svg>)}
-titleLine1="Secure Your"
-titleLine2="Assets"
-paragraphs={[
-"Unexpected theft or burglary can cause not only financial loss but also emotional distress.",
-"Our Burglary Insurance provides compensation for the loss or damage of property and goods due to burglary or housebreaking.",
-]}
-/>
+        icon={(<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12,1L3,5V11C3,16.55 6.5,21.74 11,23C11.76,22.82 12.5,22.5 13,22.11V14.04C13,12.5 12.4,11 11,11H9V10A2,2 0 0,1 11,8H13A2,2 0 0,1 15,10V11H16C17.11,11 18,11.9 18,13V16H20V13C20,10.79 18.21,9 16,9H15V8C15,5.79 13.21,4 11,4C10.36,4 9.75,4.15 9.2,4.4L12,3M11,6.15C11.7,6.15 12.3,6.5 12.5,7.1C12.3,7.7 11.7,8.15 11,8.15C10.3,8.15 9.7,7.7 9.5,7.1C9.7,6.5 10.3,6.15 11,6.15Z" /></svg>)}
+        titleLine1="Secure Your"
+        titleLine2="Assets"
+        paragraphs={[
+          "Unexpected theft or burglary can cause not only financial loss but also emotional distress.",
+          "Our Burglary Insurance provides compensation for the loss or damage of property and goods due to burglary or housebreaking.",
+        ]}
+      />
 
       {/* Ideal For */}
       <ProductOptionsSection
@@ -149,41 +73,7 @@ paragraphs={[
         options={options}
       />
 
-      <section className="assurance-section" style={{
-        padding: '60px 0',
-        backgroundColor: white,
-        textAlign: 'center'
-      }}>
-        <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <p style={{
-            fontSize: '1.4rem',
-            fontWeight: 500,
-            color: textDark,
-            maxWidth: '700px',
-            margin: '0 auto 30px',
-            lineHeight: 1.5
-          }}>
-            Keep your valuables safe—because peace of mind is priceless.
-          </p>
-          <a
-            href="#"
-            style={{
-              display: 'inline-block',
-              backgroundColor: primaryGold,
-              color: '#000',
-              fontWeight: 700,
-              padding: '14px 36px',
-              borderRadius: '50px',
-              textDecoration: 'none',
-              fontSize: '1.1rem'
-            }}
-          >
-            Get a Quote ➔
-          </a>
-        </div>
-      </section>
-
-
+      <QuoteButton/>
     </div>
   );
 };

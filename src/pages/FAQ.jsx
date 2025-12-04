@@ -148,9 +148,7 @@ const FAQ = () => {
   };
 
   return (
-    <div className="bg-light py-md min-vh-100"style={{
-      marginTop:'50px'
-    }}>
+    <div className="bg-light min-vh-100">
       <HeroSection
         title="How can we help?"
         subtitle='Answers to common questions about Star Micro Insurance services, claims, and payments.'

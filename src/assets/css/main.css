@@ -21,7 +21,9 @@ body {
   max-width: 100vw;
   overflow-x: hidden;
 }
-
+html, body {
+  overscroll-behavior: none;
+}
 /* =========================
    THEME VARIABLES
    ========================= */
@@ -923,4 +925,38 @@ section {
     .btn, .bi-printer, .bi-download {
         display: none !important;
     }
+}
+/* HeroSection specific styles */
+.hover-opacity-100:hover {
+  opacity: 1 !important;
+}
+.hover-opacity-85:hover {
+  opacity: 0.85 !important;
+}
+
+@media (max-width: 768px) {
+  .breadcrumb {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+  .breadcrumb-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .breadcrumb-item:not(:first-child)::before {
+    content: ">";
+    padding: 0 4px;
+  }
+}
+
+/* Fix for fixed navbar on all pages */
+.page-content {
+  padding-top: 15px;
+}
+
+@media (min-width: 992px) {
+  .page-content {
+    padding-top: 20px;
+  }
 }

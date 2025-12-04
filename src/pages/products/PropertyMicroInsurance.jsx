@@ -1,21 +1,15 @@
 // src/pages/products/PropertyMicroInsurance.jsx
 import React from 'react';
-import SEO from '../../components/SEO';
 import ProductsHeroSection from '../../components/ProductsHeroSection';
 import PropertyGraphic from '../../components/graphics/PropertyGraphic';
 import ProductOptionsSection from '../../components/ProductOptionsSection';
 import ProductOverviewSection from '../../components/ProductOverviewSection';
+import QuoteButton from '../../components/common/buttons/QuoteButton';
 
 
 
 const PropertyMicroInsurance = () => {
-  const primaryGold = '#e6a600';
-  const primaryGoldDim = 'rgba(230, 166, 0, 0.1)';
   const textDark = '#1f1f1f';
-  const textBody = '#54595F';
-  const textGray = '#999999';
-  const bgDark = '#050505';
-  const cardDark = '#111111';
   const white = '#ffffff';
   const options = [
     {
@@ -64,17 +58,16 @@ const PropertyMicroInsurance = () => {
       />
 
       <ProductOverviewSection
-icon={(<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17H12V13.18M19,13.18V17H12V13.18M1,21H23V19H1M3,19H21V17H3" /></svg>)}
-titleLine1="Protect Your"
-titleLine2="Property"
-paragraphs={[
-"Your property represents years of hard work and investment. Our Property Micro Insurance safeguards homes, shops, and small enterprises from unforeseen events.",
-"We offer flexible coverage tailored to your property type and location, helping you recover quickly when disaster strikes.",
-]}
-/>
+        icon={(<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17H12V13.18M19,13.18V17H12V13.18M1,21H23V19H1M3,19H21V17H3" /></svg>)}
+        titleLine1="Protect Your"
+        titleLine2="Property"
+        paragraphs={[
+          "Your property represents years of hard work and investment. Our Property Micro Insurance safeguards homes, shops, and small enterprises from unforeseen events.",
+          "We offer flexible coverage tailored to your property type and location, helping you recover quickly when disaster strikes.",
+        ]}
+      />
 
       {/* Coverage Section */}
-
       <ProductOptionsSection
         title="Coverage"
         highlight="Includes"
@@ -82,42 +75,7 @@ paragraphs={[
         options={options}
       />
 
-      {/* CTA */}
-      <section className="assurance-section" style={{
-        padding: '60px 0',
-        backgroundColor: white,
-        textAlign: 'center'
-      }}>
-        <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <p style={{
-            fontSize: '1.4rem',
-            fontWeight: 500,
-            color: textDark,
-            maxWidth: '700px',
-            margin: '0 auto 30px',
-            lineHeight: 1.5
-          }}>
-            Protect what you've built, because every home and business deserves security.
-          </p>
-          <a
-            href="#"
-            style={{
-              display: 'inline-block',
-              backgroundColor: primaryGold,
-              color: '#000',
-              fontWeight: 700,
-              padding: '14px 36px',
-              borderRadius: '50px',
-              textDecoration: 'none',
-              fontSize: '1.1rem'
-            }}
-          >
-            Get a Quote ➔
-          </a>
-        </div>
-      </section>
-
-
+      <QuoteButton/> 
     </div>
   );
 };

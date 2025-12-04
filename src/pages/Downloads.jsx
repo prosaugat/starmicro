@@ -1,7 +1,6 @@
 // src/pages/Downloads.jsx
 
 import React, { useState } from "react";
-import SEO from '../components/SEO';
 import '../styles/pages/download.css'
 
 const downloads = [
@@ -52,10 +51,7 @@ const Downloads = () => {
 
   return (
     <div className="page-downloads">
-      <SEO
-        title="Downloads"
-        description="Access important forms, policies, and documents."
-      />
+      
       <div className="container py-md" style={{marginTop:'90px'}}>
         <h2 className="text-center mb-md fs-h2">Downloads</h2>
         

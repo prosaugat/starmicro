@@ -1,21 +1,13 @@
 // src/pages/products/AccidentInsurance.jsx
 import React from 'react';
-import SEO from '../../components/SEO';
 import ProductsHeroSection from '../../components/ProductsHeroSection';
 import AccidentGraphic from '../../components/graphics/AccidentGraphic';
 import ProductOptionsSection from '../../components/ProductOptionsSection';
 import ProductOverviewSection from '../../components/ProductOverviewSection';
-
-
+import QuoteButton from '../../components/common/buttons/QuoteButton';
 
 const AccidentInsurance = () => {
-  const primaryGold = '#e6a600';
-  const primaryGoldDim = 'rgba(230, 166, 0, 0.1)';
   const textDark = '#1f1f1f';
-  const textBody = '#54595F';
-  const textGray = '#999999';
-  const bgDark = '#050505';
-  const cardDark = '#111111';
   const white = '#ffffff';
   const options = [
     {
@@ -69,51 +61,18 @@ const AccidentInsurance = () => {
         titleLine1="Care for You"
         titleLine2="& Your Family"
         paragraphs={[
-      "Accidents can happen at any time, and the financial impact can be severe.",
-      "Our Personal and Group Accident Insurance provides coverage against accidental death, permanent disability, or temporary loss of income due to an accident.",
-      ]}
-/>
+          "Accidents can happen at any time, and the financial impact can be severe.",
+          "Our Personal and Group Accident Insurance provides coverage against accidental death, permanent disability, or temporary loss of income due to an accident.",
+        ]}
+      />
       <ProductOptionsSection
         title="Key "
         highlight='Benefits'
         sectionType="benefits-section"
         options={options}
       />
-      <section className="assurance-section" style={{
-        padding: '60px 0',
-        backgroundColor: white,
-        textAlign: 'center'
-      }}>
-        <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <p style={{
-            fontSize: '1.4rem',
-            fontWeight: 500,
-            color: textDark,
-            maxWidth: '700px',
-            margin: '0 auto 30px',
-            lineHeight: 1.5
-          }}>
-            We stand by you and your family when you need it the most.
-          </p>
-          <a
-            href="#"
-            style={{
-              display: 'inline-block',
-              backgroundColor: primaryGold,
-              color: '#000',
-              fontWeight: 700,
-              padding: '14px 36px',
-              borderRadius: '50px',
-              textDecoration: 'none',
-              fontSize: '1.1rem'
-            }}
-          >
-            Get a Quote ➔
-          </a>
-        </div>
-      </section>
 
-
+     <QuoteButton/>
     </div>
   );
 };

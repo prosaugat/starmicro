@@ -4,17 +4,17 @@ import ContactForm from '../components/ContactForm';
 
 const GetInTouch = () => {
   return (
-    <section className="contact-section bg-black text-white py-5">
-      <div className="container">
-        <div className="row align-items-center">
+    <section className="contact-section bg-black text-white">
+      <div className="container h-100">
+        <div className="row h-100 align-items-center gx-lg-5 gx-0">
           {/* Contact Info - Left Side */}
-          <div className="col-lg-4 mb-5 mb-lg-0">
+          <div className="col-lg-5 mb-5 mb-lg-0">
             <div className="section-header mb-4">
               <h2 className="fw-bold display-3 mb-3">
                 Get in <span className="text-warning">Touch</span>
               </h2>
               <p className="lead opacity-75" style={{ maxWidth: '300px' }}>
-                We're here to help and answer any questions you might have
+                We're here to help and answer any questions you might have.
               </p>
             </div>
 
@@ -51,7 +51,7 @@ const GetInTouch = () => {
                     <div className="contact-label text-uppercase fw-bold small opacity-75 mb-1">
                       {item.label}
                     </div>
-                    <div className="contact-value fs-5 fw-medium">
+                    <div className="touch-value fs-5 fw-medium">
                       {item.link ? (
                         <a href={item.link} className="text-white text-decoration-none">
                           {item.value}
@@ -72,38 +72,39 @@ const GetInTouch = () => {
           </div>
 
           {/* Contact Form - Right Side */}
-          <div className="col-lg-8">
-            {/* <ContactForm compact={true} /> */}
-            <ContactForm compact={true}/>
+          <div className="col-lg-6">
+            <ContactForm compact={true} />
           </div>
         </div>
       </div>
 
       <style jsx>{`
         .contact-section {
-          min-height: 100vh;
+          height: 100vh;
           display: flex;
           align-items: center;
-          padding: 60px 20px;
+          padding: 20px 0; /* Allow container padding, but flex handles internal spacing */
         }
-        
+
         .contact-item {
           padding-left: 20px;
         }
-        
+
         @media (max-width: 992px) {
           .contact-section {
-            padding: 40px 20px;
+            height: auto;
+            min-height: 100vh;
+            padding: 50px 0;
           }
           
           .section-header h2 {
             font-size: 2.5rem;
           }
         }
-        
+
         @media (max-width: 768px) {
           .contact-section {
-            padding: 30px 15px;
+            padding: 30px 0;
           }
           
           .section-header {
@@ -113,8 +114,8 @@ const GetInTouch = () => {
           .contact-item {
             padding-left: 0 !important;
           }
-          
-          .contact-item::before {
+
+          .contact-item .position-absolute {
             display: none;
           }
         }

@@ -23,7 +23,7 @@ const DepartmentHeads = () => {
     {
       image: finance,
       name: 'Mr. Prabin Pandey',
-      position: 'Head of Finance',
+      position: 'Head of Finance and Investment Unit',
       appointmentDate: '11 Bhadra, 2080',
     },
     {

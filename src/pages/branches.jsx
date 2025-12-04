@@ -202,10 +202,7 @@ const Branches = () => {
   };
 
   return (
-    <div className="bg-light">
-      {/* HEADER */}
-    
-
+    <div className="bg-light min-vh-100">
       {/* HERO */}
       <HeroSection
         title="Our Branch & TP Counter Network Across Nepal"

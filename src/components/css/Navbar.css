@@ -1,7 +1,11 @@
 /* =========================================
-   TOP BAR — HIDDEN ON ALL SCREEN SIZES
+   TOP BAR — VISIBLE ONLY ON DESKTOP (≥1200px)
    ========================================= */
-
+@media (max-width: 991px) {
+    .navbar-top-bar {
+        display: none !important;
+    }
+}
 /* Main navbar always at the very top */
 .navbar-main {
   top: 0 !important;

@@ -415,11 +415,11 @@
   text-transform: uppercase;
   letter-spacing: 1.2px;
   margin-bottom: 25px;
-  display: inline-flex; /* Changed from flex to inline-flex */
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   opacity: 0.9;
-  white-space: nowrap; /* Prevents wrapping */
+  white-space: nowrap;
 }
 
 .footer-heading span.title-text {
@@ -430,7 +430,15 @@
   color: #e6a600;
   opacity: 0.8;
   font-weight: 500;
-  white-space: nowrap; /* Ensures dash stays with title */
+  white-space: nowrap;
+  /* Make the dash longer by using an em dash and adjusting its size */
+  font-size: 1.2em;
+  /* Alternative: you could also use a longer dash character like "—" (em dash) */
+}
+
+/* Remove the pseudo-element that was creating the decorative line */
+.footer-heading::after {
+  display: none;
 }
 
 /* Mobile-specific fix - prevent wrapping */
