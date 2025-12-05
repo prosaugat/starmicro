@@ -67,8 +67,7 @@ const Branches = () => {
     { province: 'Sudarpaschim', district: 'Kailali', subBranch: 'Tikapur', address: 'Tikapur-01, Kailali', contact: 'Mohit Bhattarai', phone: '9802356728', type: 'sub' },
     { province: 'Sudarpaschim', district: 'Kailali', subBranch: 'Dhangadhi', address: 'Dhangadhi-03, Chauraha', contact: 'Muna Ghimire', phone: '9802356602', type: 'sub' },
     { province: 'Madesh', district: 'Mahottari', subBranch: 'Bardibas', address: 'Bardibas yatayat-1, Mahottari', contact: 'Bimal Kumar Sah', phone: '9802356524', type: 'sub' },
-    { province: 'Madesh', district: 'Parsa', subBranch: 'Birgunj', address: 'Yatayat Road-13, Birgunj', contact: 'Deepak Amtya', phone: '9802356709', type: 'sub' },
-    { province: 'Madesh', district: 'Siraha', subBranch: 'Golbazar', address: 'Golbazar-04, Siraha', contact: '', phone: '', type: 'sub' },
+    { province: 'Madesh', district: 'Parsa', subBranch: 'Birgunj', address: 'Yatayat Road-13, Birgunj', contact: 'Deepak Amtya', phone: '9802356709', type: 'sub' },    
     { province: 'Madesh', district: 'Saptari', subBranch: 'Rajbiraj', address: 'Rajbiraj Nagarpalika Ward 9', contact: 'Uday Chandra Thakur', phone: '9802356608', type: 'sub' },
     { province: 'Madesh', district: 'Rautahat', subBranch: 'Rautahat', address: 'Chandrapur-4, Rautahat', contact: 'Rupesh Kumar Jha', phone: '9802356525', type: 'sub' },
     { province: 'Madesh', district: 'Sarlahi', subBranch: 'Lalbhandi', address: 'Lalbandi-7, Sarlahi', contact: 'Susan Prasad Lamichhane', phone: '9802356518', type: 'sub' },
@@ -111,7 +110,7 @@ const Branches = () => {
       subBranch: tp.subBranch,
       address: tp.address,
       contact: tp.contactPerson || 'N/A',
-      phone: tp.ncell || 'N/A',
+      phone: tp.ncell || '',
       type: 'tp'
     };
   });
@@ -138,9 +137,9 @@ const Branches = () => {
   const generateEmail = (branch) => {
     let name = '';
     if (branch.type === 'main') name = branch.location;
-    else if (branch.type === 'tp') name = `tp-${branch.subBranch}`;
+    // else if (branch.type === 'tp') name = `tp-${branch.subBranch}`;
     else name = branch.subBranch;
-    return `${name.toLowerCase().replace(/\s+/g, '')}@starmicro.com.np`;
+    return `${name.toLowerCase().replace(/\s+/g, '')}@starmicroinsurance.com`;
   };
 
   const getPhoneDetails = (phoneStr) => {
@@ -151,55 +150,60 @@ const Branches = () => {
   };
 
   // === RENDER BRANCH CARD (Reusable) ===
-  const renderBranchCard = (branch, index, isTp = false) => {
-    const branchName = isTp
-      ? `${branch.subBranch} (TP Counter)`
-      : branch.type === 'main'
-      ? `${branch.location} Office`
-      : `${branch.subBranch} Branch`;
+const renderBranchCard = (branch, index, isTp = false) => {
+  const branchName = isTp
+    ? `${branch.subBranch} (TP Counter)`
+    : branch.type === 'main'
+    ? `${branch.location} Office`
+    : `${branch.subBranch} Branch`;
 
-    const contactPerson = isTp
-      ? branch.contact || 'N/A'
-      : branch.type === 'main'
-      ? 'Branch Manager'
-      : branch.contact || 'N/A';
+  const contactPerson = isTp
+    ? branch.contact || 'N/A'
+    : branch.type === 'main'
+    ? 'Branch Manager'
+    : branch.contact || 'N/A';
 
-    const email = generateEmail(branch);
-    const { display: phoneDisplay, tel: phoneTel } = getPhoneDetails(branch.phone);
-    const badgeBg = isTp ? 'bg-secondary' : 'bg-info';
+  const email = generateEmail(branch);
+  const { display: phoneDisplay, tel: phoneTel } = getPhoneDetails(branch.phone);
+  const badgeBg = isTp ? 'bg-secondary' : 'bg-info';
 
-    return (
-      <div key={index} className="branch-card">
-        <div className="branch-content">
-          <span className={`branch-province badge ${badgeBg} text-dark`}>
-            {branch.province || 'Unknown'}
-          </span>
-          <h2 className="branch-district">{branch.district}</h2>
-          <h3 className="branch-name">{branchName}</h3>
-          <p className="branch-address">{branch.address}</p>
+  return (
+    <div key={index} className="branch-card">
+      <div className="branch-content">
+        <span className={`branch-province badge ${badgeBg} text-dark`}>
+          {branch.province || 'Unknown'}
+        </span>
+        <h2 className="branch-district">{branch.district}</h2>
+        <h3 className="branch-name">{branchName}</h3>
+        <p className="branch-address">{branch.address}</p>
+      </div>
+      <div className="contact-info">
+        <div className="contact-title">Contact Details</div>
+        <div className="contact-item">
+          <div className="contact-label">Contact Person</div>
+          <div className="contact-value">{contactPerson}</div>
         </div>
-        <div className="contact-info">
-          <div className="contact-title">Contact Details</div>
-          <div className="contact-item">
-            <div className="contact-label">Contact Person</div>
-            <div className="contact-value">{contactPerson}</div>
+        {!isTp && (
+          <>
+        <div className="contact-item">
+          <div className="contact-label">Phone</div>
+          <div className="contact-value">
+            {phoneTel ? <a href={`tel:${phoneTel}`}>{phoneDisplay}</a> : phoneDisplay}
           </div>
-          <div className="contact-item">
-            <div className="contact-label">Phone</div>
-            <div className="contact-value">
-              {phoneTel ? <a href={`tel:${phoneTel}`}>{phoneDisplay}</a> : phoneDisplay}
-            </div>
-          </div>
+        </div>
+      
           <div className="contact-item">
             <div className="contact-label">Email</div>
             <div className="contact-value">
               <a href={`mailto:${email}`}>{email}</a>
             </div>
           </div>
-        </div>
+          </>
+        )}
       </div>
-    );
-  };
+    </div>
+  );
+};
 
   return (
     <div className="bg-light min-vh-100">
