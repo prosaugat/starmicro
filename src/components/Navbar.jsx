@@ -88,7 +88,7 @@ const handleMouseLeave = () => {
               <i className="fa fa-phone me-2"></i> 041-591453
             </span>
             <span className="navbar-contact-item d-flex align-items-center">
-              <i className="fa fa-clock me-2"></i> 9:30–5:30pm (Sun–Thu) | 9:30–2:00pm (Fri)
+              <i className="fa fa-clock me-2"></i> 9:30-5:30pm (Sun-Thu) | 9:30-2:00pm (Fri)
             </span>
           </div>
           <div className="d-flex align-items-center gap-4">

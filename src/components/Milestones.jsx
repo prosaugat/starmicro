@@ -4,9 +4,9 @@ import React from 'react';
 
 const Milestones = () => {
   const milestones = [
-    { value: '18 Cr. +', label: 'TOTAL BUSINESS' },
-    { value: '86,000+', label: 'NUMBER OF POLICIES' },
-    { value: '1 Cr. +', label: 'CLAIM PAID' },
+    { value: '32 Cr. +', label: 'TOTAL BUSINESS' },
+    { value: '1,44,000+', label: 'NUMBER OF POLICIES' },
+    { value: '4 Cr. +', label: 'CLAIM PAID' },
     { value: '45', label: 'AGENTS' },
     { value: '40 +', label: 'BRANCHES' },
   ];

@@ -61,17 +61,15 @@ const GetInTouch = () => {
               {[
                 {
                   label: "Phone",
-                  value: "+977 1-5234567",
-                  link: "tel:+97715234567"
+                  value: "+977-041-591453 / 01-5350859(60)"
                 },
                 {
                   label: "Location",
-                  value: "Kathmandu, Nepal\nBagmati Province"
+                  value: "Bhanuchowk-1, Dhanusha,\nJanakpurdham, Nepal"
                 },
                 {
                   label: "Email",
-                  value: "info@starmicro.com.np",
-                  link: "mailto:info@starmicro.com.np"
+                  value: "info@starmicroinsure.com\nclaim@starmicroinsure.com",
                 }
               ].map((item, index) => (
                 <div

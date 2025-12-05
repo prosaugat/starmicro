@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 
 const Breadcrumb = ({
   variant = "hero",      // hero | products
-  divider = ">",
+  divider = "/",
   align = "left",
   className = "",
 }) => {

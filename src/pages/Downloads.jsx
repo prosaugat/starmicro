@@ -40,6 +40,34 @@ const downloads = [
     name: "4th Quarterly Financial Report - FY 2081-82", 
     path: "/downloads/4thQuarterFinancialReportFY2081-82.pdf" 
   },
+  {
+    name: "Burglary Proposal KYC Form SMIC",
+    path: "/downloads/BurgleryProposalKYCFormSMIC.pdf" // 👈 Fixed typo: "Burglery" → "Burglary"
+  },
+  {
+    name: "Accident Micro Proposal KYC Form SMIC",
+    path: "/downloads/AccidentMicroProposalKYCFormSMIC.pdf"
+  },
+  {
+    name: "MC Proposal with KYC SMIC",
+    path: "/downloads/MCProposalwithKYCSMIC.pdf"
+  },
+  {
+    name: "Ghar Proposal with KYC Form SMIC",
+    path: "/downloads/GharProposalwithKYCFormSMIC.pdf"
+  },
+  {
+    name: "CV Proposal with KYC SMIC",
+    path: "/downloads/CVProposalwithKYCSMIC.pdf"
+  },
+  {
+    name: "Property Proposal with KYC Form SMIC",
+    path: "/downloads/PropertyProposalwithKYCFormSMIC.pdf"
+  },
+  {
+    name: "PC Proposal with KYC Star",
+    path: "/downloads/PCProposalwithKYCStar.pdf"
+  }
 ];
 
 const Downloads = () => {
