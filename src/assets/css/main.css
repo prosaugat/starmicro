@@ -750,16 +750,15 @@ section {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
+@media (min-width: 555px) and (max-width: 645px) {
+  .skip-ad {
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 25px;
+    height: 25px;
+    font-size: 20px;
+  }
+}
 
 
 /* === IMAGE CONTAINER - RESPONSIVE & SCROLLABLE === */
