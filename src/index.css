@@ -64,3 +64,79 @@ h1, h2, h3, h4 {
 @keyframes fadeIn {
   to { opacity: 1; }
 }
+
+
+
+
+
+
+
+
+/* Close button shown outside the modal, fixed to the top-right of the viewport */
+.skip-ad {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10050;               /* above most modal overlays */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  border: 0;
+  border-radius: 9999px;        /* circular button */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease, opacity 120ms ease, background-color 120ms ease;
+  backdrop-filter: blur(4px);   /* subtle frosted look on supported browsers */
+}
+
+/* Icon sizing inside button */
+.skip-ad .fas,
+.skip-ad i {
+  font-size: 16px;
+  line-height: 1;
+  pointer-events: none;        /* clicks go to the button, not the icon */
+}
+
+/* Hover / focus / active states */
+.skip-ad:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.skip-ad:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.skip-ad:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18); /* accessible focus ring */
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .skip-ad {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Smaller screens: slightly smaller / closer to edge */
+@media (max-width: 480px) {
+  .skip-ad {
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .skip-ad .fas,
+  .skip-ad i {
+    font-size: 14px;
+  }
+}

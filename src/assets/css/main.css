@@ -708,31 +708,59 @@ section {
   flex-direction: column;
 }
 
-/* === SKIP AD BUTTON - ATTACHED TO MODAL, TOP-RIGHT CORNER === */
+
+/* Close button OUTSIDE of modal, fixed to top-right of screen */
 .skip-ad {
-  position: absolute;
+  position: fixed;        /* attach to SCREEN, not modal */
   top: 1rem;
   right: 1rem;
-  background: var(--primary, #007bff);
-  color: white;
+
+  width: 45px;
+  height: 45px;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  border: none;
+
+  background: rgba(0, 255, 0, 0.25);
+
+  color: #fff;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 22px;
+
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  z-index: 10;
-  border: none;
-  outline: none;
+  z-index: 999999999;     /* ALWAYS on top of modal + content */
+  backdrop-filter: blur(4px);
+  transition: 0.2s ease-in-out;
 }
 
 .skip-ad:hover {
-  background: var(--primary-dark, #e0d90d);
+  background: rgba(255, 0, 0, 1);
+  transform: scale(1.07);
 }
+
+@media (max-width: 990px) {
+  .skip-ad {
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* === IMAGE CONTAINER - RESPONSIVE & SCROLLABLE === */
 .desktop-view {

@@ -1,7 +1,7 @@
 // src/pages/BlogPost.jsx
-import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import './blog-post.css';
+import React, { useState } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import "./blog-post.css";
 
 // Sample blog posts - in a real app, this would come from an API
 const BLOG_POSTS = [
@@ -69,11 +69,18 @@ const BLOG_POSTS = [
     date: "2025-03-15",
     author: "Bishwo Ram Timila",
     authorRole: "Chief Executive Officer",
-    authorBio: "Bishwo Ram Timila has led Star Micro Insurance since 2020, bringing over 15 years of experience in microfinance and insurance innovation across South Asia. Under his leadership, the company has expanded to serve over 300,000 customers across Nepal.",
+    authorBio:
+      "Bishwo Ram Timila has led Star Micro Insurance since 2020, bringing over 15 years of experience in microfinance and insurance innovation across South Asia. Under his leadership, the company has expanded to serve over 300,000 customers across Nepal.",
     authorImage: "https://randomuser.me/api/portraits/men/32.jpg",
-    imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+    imageUrl:
+      "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
     readTime: "4 min read",
-    tags: ["Mobile App", "Digital Banking", "Customer Experience", "Technology"]
+    tags: [
+      "Mobile App",
+      "Digital Banking",
+      "Customer Experience",
+      "Technology",
+    ],
   },
   // Add more posts with similar structure
 ];
@@ -81,15 +88,17 @@ const BLOG_POSTS = [
 const BlogPost = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const post = BLOG_POSTS.find(p => p.id === parseInt(id));
-  const [activeTab, setActiveTab] = useState('comments');
+  const post = BLOG_POSTS.find((p) => p.id === parseInt(id));
+  const [activeTab, setActiveTab] = useState("comments");
 
   // Get related posts (same category, excluding current post)
-  const relatedPosts = BLOG_POSTS.filter(p => p.category === post?.category && p.id !== post?.id).slice(0, 3);
+  const relatedPosts = BLOG_POSTS.filter(
+    (p) => p.category === post?.category && p.id !== post?.id
+  ).slice(0, 3);
 
   const formatDate = (dateString) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString('en-US', options);
+    const options = { year: "numeric", month: "long", day: "numeric" };
+    return new Date(dateString).toLocaleDateString("en-US", options);
   };
 
   if (!post) {
@@ -97,10 +106,12 @@ const BlogPost = () => {
       <div className="min-vh-100 d-flex align-items-center justify-content-center">
         <div className="text-center">
           <h2 className="mb-3">Post Not Found</h2>
-          <p className="text-muted mb-4">The blog post you're looking for doesn't exist.</p>
-          <button 
-            className="btn btn-primary px-4 py-2 rounded-pill" 
-            onClick={() => navigate('/blog')}
+          <p className="text-muted mb-4">
+            The blog post you're looking for doesn't exist.
+          </p>
+          <button
+            className="btn btn-primary px-4 py-2 rounded-pill"
+            onClick={() => navigate("/blog")}
           >
             Back to Blog
           </button>
@@ -111,24 +122,31 @@ const BlogPost = () => {
 
   return (
     <div className="blog-post-page">
-      
       {/* Post Hero Section */}
-      <section className="post-hero position-relative overflow-hidden text-white py-5" 
-        style={{ 
+      <section
+        className="post-hero position-relative overflow-hidden text-white py-5"
+        style={{
           background: "linear-gradient(90deg, #0d6efd, #20c997)",
-          minHeight: '300px'
-        }}>
+          minHeight: "300px",
+        }}
+      >
         <div className="container position-relative z-2">
           <div className="row">
             <div className="col-lg-8 mx-auto text-center">
-              <span className="badge bg-light text-dark px-3 py-2 mb-3">{post.category}</span>
+              <span className="badge bg-light text-dark px-3 py-2 mb-3">
+                {post.category}
+              </span>
               <h1 className="display-4 fw-bold mb-3">{post.title}</h1>
               <div className="d-flex align-items-center justify-content-center gap-4 mt-4">
                 <div className="d-flex align-items-center">
                   <div className="me-3">
-                    <div className="bg-light rounded-circle d-flex align-items-center justify-content-center" 
-                      style={{ width: '45px', height: '45px' }}>
-                      <span className="fw-bold text-primary">{post.author.charAt(0)}</span>
+                    <div
+                      className="bg-light rounded-circle d-flex align-items-center justify-content-center"
+                      style={{ width: "45px", height: "45px" }}
+                    >
+                      <span className="fw-bold text-primary">
+                        {post.author.charAt(0)}
+                      </span>
                     </div>
                   </div>
                   <div className="text-start">
@@ -145,9 +163,20 @@ const BlogPost = () => {
             </div>
           </div>
         </div>
-        <div className="position-absolute bottom-0 start-0 w-100 overflow-hidden z-1" style={{ height: '120px' }}>
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120H1440V0C1260 60 1080 60 900 30C720 0 540 60 360 30C180 0 90 30 0 120Z" fill="white" fillOpacity="0.15"/>
+        <div
+          className="position-absolute bottom-0 start-0 w-100 overflow-hidden z-1"
+          style={{ height: "120px" }}
+        >
+          <svg
+            viewBox="0 0 1440 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0 120H1440V0C1260 60 1080 60 900 30C720 0 540 60 360 30C180 0 90 30 0 120Z"
+              fill="white"
+              fillOpacity="0.15"
+            />
           </svg>
         </div>
       </section>
@@ -160,11 +189,11 @@ const BlogPost = () => {
             <div className="col-lg-8">
               <article className="mb-5">
                 <div className="position-relative mb-5 rounded-4 overflow-hidden shadow-sm">
-                  <img 
-                    src={post.imageUrl} 
-                    alt={post.title} 
+                  <img
+                    src={post.imageUrl}
+                    alt={post.title}
                     className="w-100"
-                    style={{ height: '500px', objectFit: 'cover' }}
+                    style={{ height: "500px", objectFit: "cover" }}
                   />
                   <div className="position-absolute bottom-0 start-0 bg-dark bg-opacity-50 text-white p-3 w-100">
                     <div className="d-flex justify-content-between align-items-center">
@@ -190,11 +219,17 @@ const BlogPost = () => {
                   <h5 className="fw-bold mb-3">Tags:</h5>
                   <div className="d-flex flex-wrap gap-2">
                     {post.tags.map((tag, index) => (
-                      <span 
-                        key={index} 
+                      <span
+                        key={index}
                         className="badge bg-light text-dark border py-2 px-3 fs-small cursor-pointer"
-                        onClick={() => navigate(`/blog?tag=${tag.toLowerCase().replace(/\s+/g, '-')}`)}
-                        style={{ cursor: 'pointer' }}
+                        onClick={() =>
+                          navigate(
+                            `/blog?tag=${tag
+                              .toLowerCase()
+                              .replace(/\s+/g, "-")}`
+                          )
+                        }
+                        style={{ cursor: "pointer" }}
                       >
                         {tag}
                       </span>
@@ -206,10 +241,13 @@ const BlogPost = () => {
                 <div className="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
                   <div className="card-body p-4">
                     <div className="d-flex align-items-start gap-4">
-                      <div className="flex-shrink-0" style={{ width: '80px', height: '80px' }}>
-                        <img 
-                          src={post.authorImage} 
-                          alt={post.author} 
+                      <div
+                        className="flex-shrink-0"
+                        style={{ width: "80px", height: "80px" }}
+                      >
+                        <img
+                          src={post.authorImage}
+                          alt={post.author}
                           className="w-100 h-100 rounded-circle object-fit-cover"
                         />
                       </div>
@@ -227,46 +265,68 @@ const BlogPost = () => {
                   <div className="d-flex justify-content-between align-items-center mb-4">
                     <h3 className="fw-bold fs-2 mb-0">Comments (24)</h3>
                     <div className="nav nav-pills">
-                      <button 
-                        className={`nav-link ${activeTab === 'comments' ? 'active bg-primary text-white' : 'text-muted'}`}
-                        onClick={() => setActiveTab('comments')}
+                      <button
+                        className={`nav-link ${
+                          activeTab === "comments"
+                            ? "active bg-primary text-white"
+                            : "text-muted"
+                        }`}
+                        onClick={() => setActiveTab("comments")}
                       >
                         Comments
                       </button>
-                      <button 
-                        className={`nav-link ${activeTab === 'leave-comment' ? 'active bg-primary text-white' : 'text-muted'}`}
-                        onClick={() => setActiveTab('leave-comment')}
+                      <button
+                        className={`nav-link ${
+                          activeTab === "leave-comment"
+                            ? "active bg-primary text-white"
+                            : "text-muted"
+                        }`}
+                        onClick={() => setActiveTab("leave-comment")}
                       >
                         Leave a Comment
                       </button>
                     </div>
                   </div>
 
-                  {activeTab === 'comments' && (
+                  {activeTab === "comments" && (
                     <div className="vstack gap-4">
                       {[1, 2, 3].map((commentId) => (
                         <div key={commentId} className="border-bottom pb-4">
                           <div className="d-flex gap-3">
-                            <div className="flex-shrink-0" style={{ width: '50px', height: '50px' }}>
+                            <div
+                              className="flex-shrink-0"
+                              style={{ width: "50px", height: "50px" }}
+                            >
                               <div className="bg-light rounded-circle d-flex align-items-center justify-content-center w-100 h-100">
                                 <span className="fw-bold text-primary">U</span>
                               </div>
                             </div>
                             <div className="flex-grow-1">
                               <div className="d-flex justify-content-between align-items-start mb-1">
-                                <h6 className="fw-semibold mb-0">User {commentId}</h6>
+                                <h6 className="fw-semibold mb-0">
+                                  User {commentId}
+                                </h6>
                                 <small className="text-muted">2 days ago</small>
                               </div>
-                              <p className="mb-2">This is a really informative article. I've been looking for information about mobile insurance apps for a while now, and this covers exactly what I needed to know.</p>
+                              <p className="mb-2">
+                                This is a really informative article. I've been
+                                looking for information about mobile insurance
+                                apps for a while now, and this covers exactly
+                                what I needed to know.
+                              </p>
                               <div>
-                                <button className="btn btn-sm btn-outline-primary me-2">Reply</button>
-                                <button className="btn btn-sm btn-outline-secondary">Like</button>
+                                <button className="btn btn-sm btn-outline-primary me-2">
+                                  Reply
+                                </button>
+                                <button className="btn btn-sm btn-outline-secondary">
+                                  Like
+                                </button>
                               </div>
                             </div>
                           </div>
                         </div>
                       ))}
-                      
+
                       <div className="text-center py-4">
                         <button className="btn btn-outline-primary rounded-pill px-4 py-2">
                           Load More Comments
@@ -275,27 +335,58 @@ const BlogPost = () => {
                     </div>
                   )}
 
-                  {activeTab === 'leave-comment' && (
+                  {activeTab === "leave-comment" && (
                     <form>
                       <div className="mb-3">
-                        <label htmlFor="commentName" className="form-label">Your Name</label>
-                        <input type="text" className="form-control" id="commentName" placeholder="Enter your name" />
+                        <label htmlFor="commentName" className="form-label">
+                          Your Name
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          id="commentName"
+                          placeholder="Enter your name"
+                        />
                       </div>
                       <div className="mb-3">
-                        <label htmlFor="commentEmail" className="form-label">Email Address</label>
-                        <input type="email" className="form-control" id="commentEmail" placeholder="Enter your email" />
+                        <label htmlFor="commentEmail" className="form-label">
+                          Email Address
+                        </label>
+                        <input
+                          type="email"
+                          className="form-control"
+                          id="commentEmail"
+                          placeholder="Enter your email"
+                        />
                       </div>
                       <div className="mb-3">
-                        <label htmlFor="commentContent" className="form-label">Your Comment</label>
-                        <textarea className="form-control" id="commentContent" rows="4" placeholder="Write your comment here..."></textarea>
+                        <label htmlFor="commentContent" className="form-label">
+                          Your Comment
+                        </label>
+                        <textarea
+                          className="form-control"
+                          id="commentContent"
+                          rows="4"
+                          placeholder="Write your comment here..."
+                        ></textarea>
                       </div>
                       <div className="mb-3 form-check">
-                        <input type="checkbox" className="form-check-input" id="subscribeComments" />
-                        <label className="form-check-label" htmlFor="subscribeComments">
+                        <input
+                          type="checkbox"
+                          className="form-check-input"
+                          id="subscribeComments"
+                        />
+                        <label
+                          className="form-check-label"
+                          htmlFor="subscribeComments"
+                        >
                           Notify me of follow-up comments via email
                         </label>
                       </div>
-                      <button type="submit" className="btn btn-primary px-4 py-2 rounded-pill fw-medium">
+                      <button
+                        type="submit"
+                        className="btn btn-primary px-4 py-2 rounded-pill fw-medium"
+                      >
                         Post Comment
                       </button>
                     </form>
@@ -304,13 +395,30 @@ const BlogPost = () => {
 
                 {/* Newsletter Signup */}
                 <div className="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
-                  <div className="card-body p-4 text-center" style={{ background: 'linear-gradient(135deg, #0d6efd 0%, #20c997 100%)' }}>
+                  <div
+                    className="card-body p-4 text-center"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #0d6efd 0%, #20c997 100%)",
+                    }}
+                  >
                     <i className="fas fa-envelope fs-1 text-white mb-3"></i>
-                    <h4 className="text-white fw-bold mb-2">Never Miss an Update</h4>
-                    <p className="text-white-75 mb-3">Subscribe to our newsletter for the latest news, articles, and resources.</p>
+                    <h4 className="text-white fw-bold mb-2">
+                      Never Miss an Update
+                    </h4>
+                    <p className="text-white-75 mb-3">
+                      Subscribe to our newsletter for the latest news, articles,
+                      and resources.
+                    </p>
                     <div className="input-group max-w-400 mx-auto">
-                      <input type="email" className="form-control" placeholder="Your email address" />
-                      <button className="btn btn-light" type="button">Subscribe</button>
+                      <input
+                        type="email"
+                        className="form-control"
+                        placeholder="Your email address"
+                      />
+                      <button className="btn btn-light" type="button">
+                        Subscribe
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -319,12 +427,18 @@ const BlogPost = () => {
               {/* Navigation - Previous/Next Post */}
               <div className="d-flex justify-content-between border-top pt-4">
                 <div>
-                  <Link to="/blog" className="text-muted text-decoration-none d-flex align-items-center">
+                  <Link
+                    to="/blog"
+                    className="text-muted text-decoration-none d-flex align-items-center"
+                  >
                     <i className="fas fa-arrow-left me-2"></i> Back to Blog
                   </Link>
                 </div>
                 <div>
-                  <Link to="/blog" className="text-muted text-decoration-none d-flex align-items-center">
+                  <Link
+                    to="/blog"
+                    className="text-muted text-decoration-none d-flex align-items-center"
+                  >
                     View All Posts <i className="fas fa-arrow-right ms-2"></i>
                   </Link>
                 </div>
@@ -333,7 +447,7 @@ const BlogPost = () => {
 
             {/* Sidebar */}
             <div className="col-lg-4">
-              <div className="sticky-top" style={{ top: '100px' }}>
+              <div className="sticky-top" style={{ top: "100px" }}>
                 {/* Related Posts */}
                 <div className="card border-0 shadow-sm rounded-4 mb-4">
                   <div className="card-header bg-white border-0 py-3 px-4 fw-bold fs-5">
@@ -342,30 +456,47 @@ const BlogPost = () => {
                   <div className="card-body p-0">
                     <ul className="list-group list-group-flush">
                       {relatedPosts.map((relatedPost) => (
-                        <li 
+                        <li
                           key={relatedPost.id}
                           className="list-group-item py-3 px-4 cursor-pointer"
                           onClick={() => navigate(`/blog/${relatedPost.id}`)}
-                          style={{ 
-                            cursor: 'pointer',
-                            transition: 'background-color 0.2s ease'
+                          style={{
+                            cursor: "pointer",
+                            transition: "background-color 0.2s ease",
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8f9fa'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = ''}
+                          onMouseEnter={(e) =>
+                            (e.currentTarget.style.backgroundColor = "#f8f9fa")
+                          }
+                          onMouseLeave={(e) =>
+                            (e.currentTarget.style.backgroundColor = "")
+                          }
                         >
                           <div className="d-flex align-items-start gap-3">
-                            <div style={{ width: '70px', height: '70px', flexShrink: 0, overflow: 'hidden' }}>
-                              <img 
-                                src={relatedPost.imageUrl} 
-                                alt={relatedPost.title} 
+                            <div
+                              style={{
+                                width: "70px",
+                                height: "70px",
+                                flexShrink: 0,
+                                overflow: "hidden",
+                              }}
+                            >
+                              <img
+                                src={relatedPost.imageUrl}
+                                alt={relatedPost.title}
                                 className="w-100 h-100 object-fit-cover rounded"
                               />
                             </div>
                             <div className="flex-grow-1">
-                              <h6 className="fw-semibold mb-1 fs-6">{relatedPost.title}</h6>
+                              <h6 className="fw-semibold mb-1 fs-6">
+                                {relatedPost.title}
+                              </h6>
                               <div className="d-flex align-items-center">
-                                <span className="badge bg-light text-dark border fs-tiny">{formatDate(relatedPost.date)}</span>
-                                <span className="ms-2 text-muted small">{relatedPost.readTime}</span>
+                                <span className="badge bg-light text-dark border fs-tiny">
+                                  {formatDate(relatedPost.date)}
+                                </span>
+                                <span className="ms-2 text-muted small">
+                                  {relatedPost.readTime}
+                                </span>
                               </div>
                             </div>
                           </div>
@@ -382,20 +513,48 @@ const BlogPost = () => {
                   </div>
                   <div className="card-body p-0">
                     <ul className="list-group list-group-flush">
-                      {["Company News", "Product Updates", "Industry Insights", "Community", "Education"].map((category, index) => (
-                        <li 
+                      {[
+                        "Company News",
+                        "Product Updates",
+                        "Industry Insights",
+                        "Community",
+                        "Education",
+                      ].map((category, index) => (
+                        <li
                           key={category}
                           className="list-group-item d-flex justify-content-between align-items-center py-3 px-4 cursor-pointer"
-                          onClick={() => navigate(`/blog?category=${category.toLowerCase().replace(/\s+/g, '-')}`)}
-                          style={{ 
-                            cursor: 'pointer',
-                            transition: 'background-color 0.2s ease'
+                          onClick={() =>
+                            navigate(
+                              `/blog?category=${category
+                                .toLowerCase()
+                                .replace(/\s+/g, "-")}`
+                            )
+                          }
+                          style={{
+                            cursor: "pointer",
+                            transition: "background-color 0.2s ease",
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8f9fa'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = ''}
+                          onMouseEnter={(e) =>
+                            (e.currentTarget.style.backgroundColor = "#f8f9fa")
+                          }
+                          onMouseLeave={(e) =>
+                            (e.currentTarget.style.backgroundColor = "")
+                          }
                         >
                           <div className="d-flex align-items-center">
-                            <i className={`fas ${index === 0 ? 'fa-building' : index === 1 ? 'fa-bolt' : index === 2 ? 'fa-chart-line' : index === 3 ? 'fa-users' : 'fa-book'} me-3 text-primary`}></i>
+                            <i
+                              className={`fas ${
+                                index === 0
+                                  ? "fa-building"
+                                  : index === 1
+                                  ? "fa-bolt"
+                                  : index === 2
+                                  ? "fa-chart-line"
+                                  : index === 3
+                                  ? "fa-users"
+                                  : "fa-book"
+                              } me-3 text-primary`}
+                            ></i>
                             <span>{category}</span>
                           </div>
                           <span className="badge bg-primary rounded-pill">
@@ -413,18 +572,33 @@ const BlogPost = () => {
                     Connect With Us
                   </div>
                   <div className="card-body p-4 text-center">
-                    <p className="text-muted mb-4">Follow us on social media for daily updates and community stories.</p>
+                    <p className="text-muted mb-4">
+                      Follow us on social media for daily updates and community
+                      stories.
+                    </p>
                     <div className="d-flex justify-content-center gap-3 mb-4">
-                      <a href="#" className="btn btn-light btn-circle shadow-sm">
+                      <a
+                        href="#"
+                        className="btn btn-light btn-circle shadow-sm"
+                      >
                         <i className="fab fa-facebook-f text-primary"></i>
                       </a>
-                      <a href="#" className="btn btn-light btn-circle shadow-sm">
+                      <a
+                        href="#"
+                        className="btn btn-light btn-circle shadow-sm"
+                      >
                         <i className="fab fa-twitter text-info"></i>
                       </a>
-                      <a href="#" className="btn btn-light btn-circle shadow-sm">
+                      <a
+                        href="#"
+                        className="btn btn-light btn-circle shadow-sm"
+                      >
                         <i className="fab fa-linkedin-in text-primary"></i>
                       </a>
-                      <a href="#" className="btn btn-light btn-circle shadow-sm">
+                      <a
+                        href="#"
+                        className="btn btn-light btn-circle shadow-sm"
+                      >
                         <i className="fab fa-instagram text-danger"></i>
                       </a>
                     </div>
@@ -441,7 +615,6 @@ const BlogPost = () => {
           </div>
         </div>
       </section>
-
     </div>
   );
 };
