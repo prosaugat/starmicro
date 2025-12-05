@@ -117,13 +117,7 @@ const Team = () => {
         title='Photo Gallery'
         subtitle='Our dedicated team is the driving force behind our nationwide presence—spreading trust, quality, and our brand across Nepal.'
       />
-      {/* Hero Section */}
-      {/* <section className="gallery-hero">
-        <div className="hero-content">
-          <h1 className="hero-title">Photo Gallery</h1>
-          <p className="hero-subtitle">Moments that Define Our Team Across Nepal</p>
-        </div>
-      </section> */}
+    
 
 
       {/* Gallery Section */}

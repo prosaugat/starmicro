@@ -54,7 +54,8 @@ const MotorInsurance = () => {
     {
       icon: <CarIcon />,
       title: 'Third-Party Private Vehicle Insurance',
-      desc: 'Provides compensation for third-party property damage or bodily injury caused by privately owned vehicles.'
+      desc: 'Provides compensation for third-party property damage or bodily injury caused by privately owned vehicles.',
+      mandatory: true
     },
     {
       icon: <HeartIcon />,
@@ -100,7 +101,7 @@ const MotorInsurance = () => {
         options={options}
       />
 
-     <QuoteButton/>
+      <QuoteButton />
     </div>
   );
 };

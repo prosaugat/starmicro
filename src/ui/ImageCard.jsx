@@ -29,7 +29,7 @@ const ImageCard = ({ image, name, position, appointmentDate, bio }) => {
             className="card-img-top img-fluid"
             style={{
               width: "100%",
-              height: "250px", // 👈 Fixed height for image - adjust as needed
+              height: "400px", // 👈 Fixed height for image - adjust as needed
               objectFit: "cover", // Ensures image fills area without distortion
               objectPosition: "center top", // Focus on face
               opacity: isHovered ? 0.3 : 1,

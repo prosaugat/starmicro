@@ -86,7 +86,6 @@ body {
 .image-card {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
   border-radius: 20px;
   overflow: hidden;
   cursor: pointer;

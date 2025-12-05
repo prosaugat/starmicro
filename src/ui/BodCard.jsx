@@ -41,7 +41,7 @@ const BodCard = ({ image, name, position, bio,appointmentDate }) => {
               border: '1px solid #e6a600'
             }}
           >
-            <div className="text-center">
+            <div className="text-justify">
               {bio ?(
                 <p className="fs-small mb-0">{bio}</p>
               ):(

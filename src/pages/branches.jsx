@@ -79,13 +79,13 @@ const Branches = () => {
   const tpCountersRaw = [
     { sno: 1, province: "Madesh", district: "Sarlahi", subBranch: "Malangwa", address: "Kabilasi-09, Sarlahi", contactPerson: "Bal Govinda Yadav", ncell: "" },
     { sno: 2, province: "Koshi", district: "Jhapa", subBranch: "Birtamode", address: "Birtamod na pa ward no 3, Jhapa", contactPerson: "Bikram Raut", ncell: "" },
-    { sno: 3, province: "", district: "Sunsari", subBranch: "Itahari", address: "Itahari 10, Sambhidan Chowk", contactPerson: "Sudip Regmi", ncell: "9802356651" },
+    { sno: 3, province: "Koshi", district: "Sunsari", subBranch: "Itahari", address: "Itahari 10, Sambhidan Chowk", contactPerson: "Sudip Regmi", ncell: "9802356651" },
     { sno: 4, province: "Lumbini", district: "Kapilvastu", subBranch: "Taulihawa", address: "Kapilvastu Taulihawa Ward No 1 Kalikatole", contactPerson: "Rahul Pandey", ncell: "" },
-    { sno: 5, province: "", district: "Parasi", subBranch: "Parasi", address: "Ramgram Municipality 4", contactPerson: "Sudip Pandey", ncell: "" },
-    { sno: 6, province: "", district: "Palpa", subBranch: "Palpa", address: "Tansen 7, Bartung Palpa", contactPerson: "Manju Gaire", ncell: "" },
-    { sno: 7, province: "", district: "Rupandehi", subBranch: "Bhairawaha", address: "Siddharthanagar Nagarpalika Ward 9", contactPerson: "Laxmi Kumari Chaudhary", ncell: "9802356605" },
+    { sno: 5, province: "Lumbini", district: "Parasi", subBranch: "Parasi", address: "Ramgram Municipality 4", contactPerson: "Sudip Pandey", ncell: "" },
+    { sno: 6, province: "Lumbini", district: "Palpa", subBranch: "Palpa", address: "Tansen 7, Bartung Palpa", contactPerson: "Manju Gaire", ncell: "" },
+    { sno: 7, province: "Lumbini", district: "Rupandehi", subBranch: "Bhairawaha", address: "Siddharthanagar Nagarpalika Ward 9", contactPerson: "Laxmi Kumari Chaudhary", ncell: "9802356605" },
     { sno: 8, province: "Bagmati", district: "Kathmandu", subBranch: "Sanobharyan", address: "Yatayat Sanobharyan", contactPerson: "Bishnu Gharti Magar", ncell: "9802356523" },
-    { sno: 9, province: "Bagmati", district: "", subBranch: "Gurjudhara", address: "Yatayat Gurujudhara", contactPerson: "Sunil Achhami", ncell: "" },
+    { sno: 9, province: "Bagmati", district: "Kathmandu", subBranch: "Gurjudhara", address: "Yatayat Gurujudhara", contactPerson: "Sunil Achhami", ncell: "" },
     { sno: 10, province: "Bagmati", district: "Bhaktapur", subBranch: "Sallaghari", address: "Yatayat Sallaghari", contactPerson: "Anish Sakiju", ncell: "9802356521" },
     { sno: 11, province: "Bagmati", district: "Lalitpur", subBranch: "Satdobato", address: "Yatayat Ekantakuna", contactPerson: "Sunita Asthani", ncell: "980-2356522" },
     { sno: 12, province: "Gandaki", district: "Kaski", subBranch: "Pokhara", address: "Pokhara-09", contactPerson: "Goma Sharma Pathak", ncell: "9802375386" },
@@ -94,9 +94,9 @@ const Branches = () => {
     { sno: 15, province: "Lumbini", district: "Rupandehi", subBranch: "Butwal", address: "Butwal-13, Belbas", contactPerson: "Samjhana Gautam", ncell: "" },
     { sno: 16, province: "Lumbini", district: "Dang", subBranch: "Tulsipur", address: "Tulsipur-6", contactPerson: "Aliza Budhathoki", ncell: "" },
     { sno: 16.1, province: "Lumbini", district: "Dang", subBranch: "Lamahi", address: "Lamahi-05, Dang", contactPerson: "Anilnath Yogi", ncell: "9802375389" },
-    { sno: 17, province: "", district: "Banke", subBranch: "Nepalgunj", address: "Nepalgunj-10", contactPerson: "Kriti Banjara", ncell: "" },
+    { sno: 17, province: "Lumbini", district: "Banke", subBranch: "Nepalgunj", address: "Nepalgunj-10", contactPerson: "Kriti Banjara", ncell: "" },
     { sno: 18, province: "Bagmati", district: "Bharatpur", subBranch: "Chitwan", address: "Bharatpur-10", contactPerson: "Sameer Thapa Magar", ncell: "" },
-    { sno: 19, province: "Madesh", district: "", subBranch: "Lahan", address: "Lahan Yatayat-08", contactPerson: "Ram Kumar Yadav", ncell: "9802356606" },
+    { sno: 19, province: "Madesh", district: "Siraha", subBranch: "Lahan", address: "Lahan Yatayat-08", contactPerson: "Ram Kumar Yadav", ncell: "9802356606" },
     { sno: 20, province: "Madesh", district: "Dhanusha", subBranch: "Janakpur", address: "Janakpurdham - 14, Mujheliya, Dhanusha", contactPerson: "Ravi Kumar Thakur", ncell: "" }
   ];
 

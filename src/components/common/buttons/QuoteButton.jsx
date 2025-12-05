@@ -11,7 +11,7 @@ const QuoteButton = () => {
                 We stand by you and your family when you need it the most.
               </p>
               <a
-                href="#"
+                href="/contact"
                 className="btn px-5 py-3 fw-bold"
                 style={{
                   backgroundColor: '#e6a600',

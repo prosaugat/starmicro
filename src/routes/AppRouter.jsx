@@ -8,7 +8,6 @@ import Downloads from "../pages/Downloads";
 import Claim from "../pages/Claim";
 import Contact from "../pages/Contact";
 import FAQ from "../pages/FAQ";
-import Team from "../pages/Team";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Dashboard from '../admin/pages/Dashboard';
@@ -35,7 +34,7 @@ import BlogPost from "../pages/BlogPost";
 import VehicleInsuranceCalculator from "../pages/VehicleInsuranceCalculator";
 import SiteMap from "../pages/Sitemap";
 import Branches from "../pages/Branches";
-
+import Team from "../pages/Team";
 
 const AppRouter = () => (
   <>
