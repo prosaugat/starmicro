@@ -1,8 +1,8 @@
 // src/components/GlobalIntro.jsx
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from '../assets/images/goldLogo.jpg';
-import './css/GlobalIntro.css';
+import logo from "../assets/images/logos/whiteLogo.png";
+import "./css/GlobalIntro.css";
 
 const coreValues = [
   {
@@ -10,11 +10,8 @@ const coreValues = [
       "S – Sustainable care <br/> T – Trusted service <br/> A – Affordable protection <br/> R – Reliable support",
   },
 ];
-;
-
-
 const GlobalIntro = ({ onCompleted }) => {
-  const [stage, setStage] = useState('typing');
+  const [stage, setStage] = useState("typing");
   const [displayText, setDisplayText] = useState("");
   const [introCompleted, setIntroCompleted] = useState(false);
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
@@ -22,15 +19,18 @@ const GlobalIntro = ({ onCompleted }) => {
   // Combined texts array: brand intro + core value descriptions
   const texts = [
     "We are S-T-A-R...",
-    ...coreValues.map(value => value.description)
+    ...coreValues.map((value) => value.description),
   ];
 
   useEffect(() => {
     const isRefresh =
-      (performance && performance.getEntriesByType('navigation')[0]?.type === 'reload') ||
-      (window.performance && window.performance.navigation?.type === window.performance.navigation.TYPE_RELOAD);
+      (performance &&
+        performance.getEntriesByType("navigation")[0]?.type === "reload") ||
+      (window.performance &&
+        window.performance.navigation?.type ===
+          window.performance.navigation.TYPE_RELOAD);
 
-    if (!isRefresh && sessionStorage.getItem('introShown') === 'true') {
+    if (!isRefresh && sessionStorage.getItem("introShown") === "true") {
       setIntroCompleted(true);
       onCompleted();
       return;
@@ -42,7 +42,7 @@ const GlobalIntro = ({ onCompleted }) => {
 
     const typeNextText = () => {
       if (currentTextIndex >= texts.length) {
-        sessionStorage.setItem('introShown', 'true');
+        sessionStorage.setItem("introShown", "true");
         setTimeout(() => {
           setIntroCompleted(true);
           onCompleted();
@@ -63,7 +63,7 @@ const GlobalIntro = ({ onCompleted }) => {
           clearInterval(typingInterval);
           // Minimal delay before next text
           textSequenceTimer = setTimeout(() => {
-            setCurrentTextIndex(prev => prev + 1);
+            setCurrentTextIndex((prev) => prev + 1);
           }, 20); // Reduced to 20ms
         }
       }, 20); // Ultra-fast typing speed (5ms per character)
@@ -113,9 +113,11 @@ const GlobalIntro = ({ onCompleted }) => {
               lineHeight: 1.1,
               textShadow: "0 1px 2px rgba(0,0,0,0.3)",
               // color:'var(--accent)'
-              color:'white'
+              color: "white",
             }}
-            dangerouslySetInnerHTML={{ __html: displayText.replace(/\n/g, "<br/>") }}
+            dangerouslySetInnerHTML={{
+              __html: displayText.replace(/\n/g, "<br/>"),
+            }}
           />
         </div>
       </motion.div>

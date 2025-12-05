@@ -1,11 +1,11 @@
 // src/pages/BoardOfDirectors.js
 
 import React from 'react';
-import prajuni from '../assets/images/75.jpg';
-import shreya from '../assets/images/76.jpg';
-import sita from '../assets/images/77.jpg';
-import anoj from '../assets/images/78.jpg';
-import asmit from '../assets/images/asmit.jpg';
+import prajuni from '../assets/images/individuals/75.jpg';
+import shreya from '../assets/images/individuals/76.jpg';
+import sita from '../assets/images/individuals/77.jpg';
+import anoj from '../assets/images/individuals/78.jpg';
+import asmit from '../assets/images/individuals/asmit.jpg';
 import BodCard from '../ui/BodCard';
 
 const BoardOfDirectors = () => {

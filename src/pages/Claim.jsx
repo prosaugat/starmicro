@@ -1,6 +1,6 @@
 // src/pages/Claim.jsx
 
-import ClaimForm from "../components/ClaimForm";
+import ClaimForm from "../components/forms/ClaimForm";
 import { FaExclamationTriangle, FaShieldAlt, FaClock, FaCar, FaCamera, FaFileAlt } from "react-icons/fa";
 
 const Claim = () => {

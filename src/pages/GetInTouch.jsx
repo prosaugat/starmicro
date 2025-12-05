@@ -1,6 +1,6 @@
 // src/components/GetInTouch.jsx
 import React from 'react';
-import ContactForm from '../components/ContactForm';
+import ContactForm from '../components/forms/ContactForm';
 
 const GetInTouch = () => {
   const sectionStyle = {
