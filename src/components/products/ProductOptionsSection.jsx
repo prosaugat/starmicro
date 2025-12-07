@@ -1,6 +1,5 @@
 // src/components/ProductOptionsSection.jsx
 import React from 'react';
-import "./ProductOptionsSection.module.css";
 
 const ProductOptionsSection = ({ title, highlight = "", options, sectionType = "product-options-section" }) => {
   const bgDark = "#111111";

@@ -29,24 +29,27 @@
   text-transform: uppercase;
   letter-spacing: 1.2px;
   margin-bottom: 25px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   opacity: 0.9;
-  position: relative;
+  white-space: nowrap;
+}
+
+.footer-heading span.title-text {
+  white-space: nowrap;
+}
+
+.footer-heading span.dash {
+  color: #e6a600;
+  opacity: 0.8;
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: 1.2em;
 }
 
 .footer-heading::after {
-  content: '';
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 25px;
-  height: 1px;
-  background: #e6a600;
-  opacity: 0.6;
-  margin-left: 10px;
+  display: none;
 }
 
 .location-text {
@@ -112,50 +115,6 @@
   color: #e6a600;
 }
 
-.officer-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-  padding: 12px;
-  border-radius: 12px;
-  background: transparent;
-  border: 1px solid transparent;
-  transition: all 0.3s ease;
-}
-
-.officer-card:hover {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: #222;
-}
-
-
-
-.officer-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.officer-role {
-  color: #e6a600;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 4px;
-}
-
-.officer-name {
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-
-.officer-contact {
-  font-size: 0.85rem;
-  color: #777;
-}
 
 .footer-links {
   list-style: none;
@@ -264,10 +223,6 @@
     padding: 80px 30px 70px 30px;
   }
 
-  .footer-heading::after {
-    display: none;
-  }
-
   .footer-bottom {
     padding: 30px 30px;
   }
@@ -347,9 +302,7 @@
   }
 }
 
-/* src/components/css/footer.css */
-
-/* Update officer card layout */
+/* Officer card layout */
 .officer-card {
   display: flex;
   align-items: center;
@@ -406,40 +359,6 @@
   background: rgba(255, 255, 255, 0.03);
   border-color: #222;
 }
-/* Fix footer heading formatting - remove the decorative line and use proper dash */
-/* Update footer heading structure */
-.footer-heading {
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  margin-bottom: 25px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  opacity: 0.9;
-  white-space: nowrap;
-}
-
-.footer-heading span.title-text {
-  white-space: nowrap;
-}
-
-.footer-heading span.dash {
-  color: #e6a600;
-  opacity: 0.8;
-  font-weight: 500;
-  white-space: nowrap;
-  /* Make the dash longer by using an em dash and adjusting its size */
-  font-size: 1.2em;
-  /* Alternative: you could also use a longer dash character like "—" (em dash) */
-}
-
-/* Remove the pseudo-element that was creating the decorative line */
-.footer-heading::after {
-  display: none;
-}
 
 /* Mobile-specific fix - prevent wrapping */
 @media (max-width: 768px) {
@@ -452,11 +371,6 @@
   
   .footer-heading span {
     white-space: nowrap;
-  }
-  
-  /* Ensure the entire heading stays on one line */
-  .footer-heading::after {
-    display: none;
   }
 }
 

@@ -139,24 +139,6 @@ section {
 
 
 
-/* =========================
-   INFO CARD (if used elsewhere)
-   ========================= */
-.info-card {
-  background-color: transparent;
-  color: #f0f0f0;
-  padding: 1rem;
-  border: 1px solid #333;
-  border-radius: 0.5rem;
-  margin-bottom: 1rem;
-  font-size: 0.875rem;
-}
-
-.info-card__title {
-  color: #e6a600;
-  font-weight: bold;
-  margin-bottom: 0.25rem;
-}
 
 /* =========================
    DROPDOWN CONTENT
@@ -622,13 +604,6 @@ section {
   transform: scale(0.95) !important;
 }
 
-.milestones-container {
-  background-color: var(--black-bg);
-}
-
-.milestone-divider {
-  background-color: var(--brand-accent);
-}
 
 
 /* Ensure navbar is always on top of everything */
@@ -709,56 +684,6 @@ section {
 }
 
 
-/* Close button OUTSIDE of modal, fixed to top-right of screen */
-.skip-ad {
-  position: fixed;        /* attach to SCREEN, not modal */
-  top: 1rem;
-  right: 1rem;
-
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  border: none;
-
-  background: rgba(0, 255, 0, 0.25);
-
-  color: #fff;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-
-  cursor: pointer;
-  z-index: 999999999;     /* ALWAYS on top of modal + content */
-  backdrop-filter: blur(4px);
-  transition: 0.2s ease-in-out;
-}
-
-.skip-ad:hover {
-  background: rgba(255, 0, 0, 1);
-  transform: scale(1.07);
-}
-
-@media (max-width: 990px) {
-  .skip-ad {
-    top: 0.7rem;
-    right: 0.7rem;
-    width: 30px;
-    height: 30px;
-    font-size: 20px;
-  }
-}
-
-@media (min-width: 555px) and (max-width: 645px) {
-  .skip-ad {
-    top: 0.7rem;
-    right: 0.7rem;
-    width: 25px;
-    height: 25px;
-    font-size: 20px;
-  }
-}
 
 
 /* === IMAGE CONTAINER - RESPONSIVE & SCROLLABLE === */
@@ -781,137 +706,12 @@ section {
   background: #fff;
 }
 
-/* === MOBILE-FRIENDLY NOTICE TEXT === */
-.notice-text {
-  padding: 1rem;
-  background: #fffbe6;
-  border-left: 4px solid #ffd700;
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: #555;
-  text-align: center;
-}
-
-.notice-text strong {
-  color: #333;
-  font-weight: 600;
-}
-
-/* === ACTION BUTTON === */
-.action-button {
-  display: block;
-  width: 100%;
-  max-width: 300px;
-  margin: 1rem auto;
-  padding: 0.75rem 1.5rem;
-  background: #ffc107;
-  color: #212529;
-  font-weight: 600;
-  text-align: center;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  font-size: 1rem;
-}
-
-.action-button:hover {
-  background: #e0a800;
-  transform: translateY(-1px);
-}
-
-/* CEO Section */
+/* CEO Section - base styles only, detailed styles in CEOMessage.css */
 .ceo-section {
   position: relative;
   min-height: 100vh;
   padding: 4rem 2rem;
   background: linear-gradient(to bottom, #f9f9f9, #ffffff);
-}
-
-.ceo-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: flex;
-  gap: 4rem;
-  align-items: flex-start;
-}
-
-.ceo-content {
-  flex: 1;
-  padding-right: 2rem;
-}
-
-.ceo-content h2 {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  color: var(--primary);
-  margin-bottom: 2rem;
-  font-weight: 700;
-}
-
-.ceo-text {
-  font-size: clamp(1rem, 1.8vw, 1.15rem);
-  line-height: 1.8;
-  color: #333;
-  margin-bottom: 1.5rem;
-}
-
-.ceo-signature {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 2px solid #e0e0e0;
-}
-
-.ceo-name {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #111;
-  margin-bottom: 0.3rem;
-}
-
-.ceo-title {
-  font-size: 1rem;
-  color: #666;
-  font-weight: 500;
-  margin-bottom: 0.2rem;
-}
-
-.company-name {
-  font-size: 0.95rem;
-  color: #888;
-}
-
-.ceo-photo-wrapper {
-  position: sticky;
-  top: 4rem;
-  width: 480px;
-  flex-shrink: 0;
-}
-
-.ceo-photo {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-  object-fit: cover;
-}
-
-@media (max-width: 1024px) {
-  .ceo-container {
-    flex-direction: column;
-  }
-
-  .ceo-photo-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-    top: 0;
-  }
-
-  .ceo-content {
-    padding-right: 0;
-  }
 }
 
 .partner-logo {
@@ -943,13 +743,6 @@ section {
     .btn, .bi-printer, .bi-download {
         display: none !important;
     }
-}
-/* HeroSection specific styles */
-.hover-opacity-100:hover {
-  opacity: 1 !important;
-}
-.hover-opacity-85:hover {
-  opacity: 0.85 !important;
 }
 
 @media (max-width: 768px) {
