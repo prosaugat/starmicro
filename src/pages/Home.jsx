@@ -1,12 +1,12 @@
 // src/pages/Home.jsx
 
 import SEO from '../components/SEO';
-import WhyChooseUs from '../components/WhyChooseUs';
-import HeroSlider from '../components/HeroSlider';
-import Products from './Products';
+import WhyChooseUs from '../components/whyChooseUs/WhyChooseUs';
+import HeroSlider from '../components/heros/HeroSlider';
+import Products from './products/Products';
 import NoticeModal from '../components/popver/NoticeModal';
-import CEOMessage from '../pagedetail/CEOMessage'
-import Testimonials from './Testimonials';
+import CEOMessage from '../pagedetail/ceo/CEOMessage';
+import Testimonials from './test/Testimonials';
 import IntroSection from '../components/IntroSection';
 import GetInTouch from './GetInTouch';
 

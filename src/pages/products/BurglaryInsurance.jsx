@@ -1,9 +1,9 @@
 // src/pages/products/BurglaryInsurance.jsx
 import SEO from '../../components/SEO';
-import ProductsHeroSection from '../../components/ProductsHeroSection';
-import ProductOptionsSection from '../../components/ProductOptionsSection';
-import BurglaryGraphic from '../../components/graphics/BurglaryGraphic';
-import ProductOverviewSection from '../../components/ProductOverviewSection';
+import ProductsHeroSection from '../../components/heros/ProductsHeroSection';
+import ProductOptionsSection from '../../components/products/ProductOptionsSection';
+import BurglaryGraphic from '../../components/products/graphics/BurglaryGraphic';
+import ProductOverviewSection from '../../components/products/ProductOverviewSection';
 import QuoteButton from '../../components/common/buttons/QuoteButton';
 
 const BurglaryInsurance = () => {

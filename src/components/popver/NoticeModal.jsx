@@ -45,7 +45,7 @@ const NoticeModal = () => {
       <button 
         onClick={handleClose}
         className="skip-ad"
-        aria-label="Close notice"
+        aria-label="Close Notice Modal"
       >
         <i className="fas fa-times"></i>
       </button>

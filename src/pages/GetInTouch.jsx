@@ -1,6 +1,6 @@
 // src/components/GetInTouch.jsx
-import React from 'react';
-import ContactForm from '../components/ContactForm';
+import React from "react";
+import ContactForm from "../components/forms/ContactForm";
 
 const GetInTouch = () => {
   const sectionStyle = {
@@ -52,7 +52,7 @@ const GetInTouch = () => {
               <h2 className="fw-bold display-3 mb-3">
                 Get in <span className="text-warning">Touch</span>
               </h2>
-              <p className="lead opacity-75" style={{ maxWidth: '300px' }}>
+              <p className="lead opacity-75" style={{ maxWidth: "300px" }}>
                 We're here to help and answer any questions you might have.
               </p>
             </div>
@@ -61,16 +61,16 @@ const GetInTouch = () => {
               {[
                 {
                   label: "Phone",
-                  value: "+977-041-591453 / 01-5350859(60)"
+                  value: "+977-041-591453 / 01-5350859(60)",
                 },
                 {
                   label: "Location",
-                  value: "Bhanuchowk-1, Dhanusha,\nJanakpurdham, Nepal"
+                  value: "Bhanuchowk-1, Dhanusha,\nJanakpurdham, Nepal",
                 },
                 {
                   label: "Email",
                   value: "info@starmicroinsure.com\nclaim@starmicroinsure.com",
-                }
+                },
               ].map((item, index) => (
                 <div
                   className="contact-item d-flex align-items-start mb-4 position-relative pb-3"
@@ -79,8 +79,9 @@ const GetInTouch = () => {
                   <div
                     className="position-absolute start-0 top-0 h-100"
                     style={{
-                      width: '3px',
-                      background: 'linear-gradient(180deg, #e6a600 0%, #ffbd1a 100%)'
+                      width: "3px",
+                      background:
+                        "linear-gradient(180deg, #e6a600 0%, #ffbd1a 100%)",
                     }}
                   ></div>
 
@@ -90,16 +91,21 @@ const GetInTouch = () => {
                     </div>
                     <div className="touch-value fs-5 fw-medium">
                       {item.link ? (
-                        <a href={item.link} className="text-white text-decoration-none">
+                        <a
+                          href={item.link}
+                          className="text-white text-decoration-none"
+                        >
                           {item.value}
                         </a>
                       ) : (
-                        <span className="d-block">{item.value.split('\n').map((line, i) => (
-                          <span key={i}>
-                            {line}
-                            {i < item.value.split('\n').length - 1 && <br />}
-                          </span>
-                        ))}</span>
+                        <span className="d-block">
+                          {item.value.split("\n").map((line, i) => (
+                            <span key={i}>
+                              {line}
+                              {i < item.value.split("\n").length - 1 && <br />}
+                            </span>
+                          ))}
+                        </span>
                       )}
                     </div>
                   </div>
@@ -110,55 +116,52 @@ const GetInTouch = () => {
 
           {/* Contact Form - Right Side */}
           <div className="col-lg-6 offset-lg-1">
-            <ContactForm
-              compact={true}
-              tall={true}
-            />
+            <ContactForm compact={true} tall={true} />
           </div>
         </div>
       </div>
 
       <style jsx>{`
-  .contact-section {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 20px 0;
-  }
+        .contact-section {
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          padding: 20px 0;
+        }
 
-  .contact-item {
-    padding-left: 20px;
-  }
+        .contact-item {
+          padding-left: 20px;
+        }
 
-  @media (max-width: 992px) {
-    .contact-section {
-      min-height: auto;
-      padding: 50px 0;
-    }
-    
-    .section-header h2 {
-      font-size: 2.5rem;
-    }
-  }
+        @media (max-width: 992px) {
+          .contact-section {
+            min-height: auto;
+            padding: 50px 0;
+          }
 
-  @media (max-width: 768px) {
-    .contact-section {
-      padding: 30px 0;
-    }
-    
-    .section-header {
-      text-align: center;
-    }
-    
-    .contact-item {
-      padding-left: 0 !important;
-    }
+          .section-header h2 {
+            font-size: 2.5rem;
+          }
+        }
 
-    .contact-item .position-absolute {
-      display: none;
-    }
-  }
-`}</style>
+        @media (max-width: 768px) {
+          .contact-section {
+            padding: 30px 0;
+          }
+
+          .section-header {
+            text-align: center;
+          }
+
+          .contact-item {
+            padding-left: 0 !important;
+          }
+
+          .contact-item .position-absolute {
+            display: none;
+          }
+        }
+      `}</style>
     </section>
   );
 };

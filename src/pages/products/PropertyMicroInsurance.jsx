@@ -1,9 +1,9 @@
 // src/pages/products/PropertyMicroInsurance.jsx
 import React from 'react';
-import ProductsHeroSection from '../../components/ProductsHeroSection';
-import PropertyGraphic from '../../components/graphics/PropertyGraphic';
-import ProductOptionsSection from '../../components/ProductOptionsSection';
-import ProductOverviewSection from '../../components/ProductOverviewSection';
+import ProductsHeroSection from '../../components/heros/ProductsHeroSection';
+import PropertyGraphic from '../../components/products/graphics/PropertyGraphic';
+import ProductOptionsSection from '../../components/products/ProductOptionsSection';
+import ProductOverviewSection from '../../components/products/ProductOverviewSection';
 import QuoteButton from '../../components/common/buttons/QuoteButton';
 
 

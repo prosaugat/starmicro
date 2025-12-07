@@ -1,9 +1,9 @@
 // src/pages/products/AccidentInsurance.jsx
 import React from 'react';
-import ProductsHeroSection from '../../components/ProductsHeroSection';
-import AccidentGraphic from '../../components/graphics/AccidentGraphic';
-import ProductOptionsSection from '../../components/ProductOptionsSection';
-import ProductOverviewSection from '../../components/ProductOverviewSection';
+import ProductsHeroSection from '../../components/heros/ProductsHeroSection';
+import AccidentGraphic from '../../components/products/graphics/AccidentGraphic';
+import ProductOptionsSection from '../../components/products/ProductOptionsSection';
+import ProductOverviewSection from '../../components/products/ProductOverviewSection';
 import QuoteButton from '../../components/common/buttons/QuoteButton';
 
 const AccidentInsurance = () => {

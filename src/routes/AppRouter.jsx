@@ -1,21 +1,21 @@
 // AppRouter.jsx
 import { Routes, Route } from "react-router-dom";
 import Home from "../pages/Home";
-import About from "../pages/About";
-import Products from "../pages/Products";
-import Blog from "../pages/Blog";
-import Downloads from "../pages/Downloads";
+import About from "../pages/about/About";
+import Products from "../pages/products/Products";
+import Blog from "../components/blogs/Blog";
+import Downloads from "../pages/downloads/Downloads";
 import Claim from "../pages/Claim";
-import Contact from "../pages/Contact";
-import FAQ from "../pages/FAQ";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import Contact from "../pages/contacts/Contact";
+import FAQ from "../pages/faq/FAQ";
+import Navbar from "../components/navbar/Navbar";
+import Footer from "../components/footer/Footer";
 import Dashboard from '../admin/pages/Dashboard';
 import ManageBlogs from '../admin/pages/ManageBlogs';
 import ManageNotices from '../admin/pages/ManageNotices';
 import ManageMessages from '../admin/pages/ManageMessages';
 import ManageFiles from '../admin/pages/ManageFiles';
-import AdminRoutes from './AdminRoutes';
+import AdminRoutes from '../routes/AdminRoutes';
 import AdminLayout from '../admin/AdminLayout';
 import BoardOfDirectors from '../pagedetail/BoardOfDirectors';
 import ManagementTeam from '../pagedetail/ManagementTeam';
@@ -25,16 +25,16 @@ import PropertyMicroInsurance from "../pages/products/PropertyMicroInsurance";
 import BurglaryInsurance from "../pages/products/BurglaryInsurance";
 import AccidentInsurance from "../pages/products/AccidentInsurance";
 import MarineCargoInsurance from "../pages/products/MarineCargoInsurance";
-import CEOMessage from "../pagedetail/CEOMessage";
-import ChairpersonMessage from "../pagedetail/ChairpersonMessage";
+import CEOMessage from "../pagedetail/ceo/CEOMessage";
+import ChairpersonMessage from "../pagedetail/chairperson/ChairpersonMessage";
 // Assuming you have a NotFoundPage component
-import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed
+import NotFoundPage from "../pages/NotFoundPage"; // Adjust the import path as needed //
 import ScrollToTop from "../components/ScrollToTop";
-import BlogPost from "../pages/BlogPost";
-import VehicleInsuranceCalculator from "../pages/VehicleInsuranceCalculator";
-import SiteMap from "../pages/Sitemap";
-import Branches from "../pages/Branches";
-import Team from "../pages/Team";
+import BlogPost from "../components/blogs/BlogPost";
+import VehicleInsuranceCalculator from "../components/calculators/VehicleInsuranceCalculator";
+import SiteMap from "../pages/sitemaps/Sitemap";
+import Branches from "../pages/branches/branches";
+import Team from "../components/teams/Team";
 
 const AppRouter = () => (
   <>

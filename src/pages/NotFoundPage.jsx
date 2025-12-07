@@ -28,8 +28,8 @@ const NotFoundPage = () => {
       {/* Message */}
       <h3 className="fw-semibold mb-md fs-h3">Oops! Page Not Found</h3>
       <p className="text-muted mb-md fs-body" style={{ maxWidth: "420px" }}>
-        The page you’re trying to access doesn’t exist or has been moved.
-        Please check the URL or return to a safe place.
+        The page you’re trying to access doesn’t exist or has been moved. Please
+        check the URL or return to a safe place.
       </p>
 
       {/* Back Home Button */}

@@ -1,9 +1,9 @@
 // src/pages/MotorInsurance.jsx (Example implementation)
 import React from 'react';
-import ProductsHeroSection from '../../components/ProductsHeroSection';
-import ProductOptionsSection from '../../components/ProductOptionsSection';
-import MotorGraphic from '../../components/graphics/MotorGraphic';
-import ProductOverviewSection from '../../components/ProductOverviewSection';
+import ProductsHeroSection from '../../components/heros/ProductsHeroSection';
+import ProductOptionsSection from '../../components/products/ProductOptionsSection';
+import MotorGraphic from '../../components/products/graphics/MotorGraphic';
+import ProductOverviewSection from '../../components/products/ProductOverviewSection';
 import QuoteButton from '../../components/common/buttons/QuoteButton';
 
 const ShieldIcon = () => (
