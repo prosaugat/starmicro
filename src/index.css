@@ -62,21 +62,21 @@ h1, h2, h3, h4 {
 
 /* Close button shown outside the modal, fixed to the top-right of the viewport */
 .skip-ad {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
+  position: absolute;
+  top:0;
+  right:0;
   z-index: 10050;               /* above most modal overlays */
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  background: rgba(0, 255, 0, 0.2);
+  background: rgba(0, 0, 0, 0.8);
   color: #ffffff;
   border: 0;
   border-radius: 9999px;        /* circular button */
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: transform 120ms ease, opacity 120ms ease, background-color 120ms ease;
@@ -94,7 +94,9 @@ h1, h2, h3, h4 {
 /* Hover / focus / active states */
 .skip-ad:hover {
   transform: translateY(-2px) scale(1.04);
-  background: rgba(255, 0, 0, 0.75);
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  top: 4px;
+  right: 4px;
 }
 
 .skip-ad:active {
@@ -114,16 +116,13 @@ h1, h2, h3, h4 {
 /* Smaller screens: slightly smaller / closer to edge */
 @media (max-width: 989px) {
   .skip-ad {
-    top: 0.6rem;
-    right: 0.6rem;
-    width: 30px;
-    height: 30px;
-  }
+    width: 35px;
+    height: 35px;
+  }}
 
-  
 
-  .skip-ad .fas,
-  .skip-ad i {
-    font-size: 14px;
-  }
-}
+  @media (max-width: 689px) {
+    .skip-ad {
+      width: 25px;
+      height: 25px;
+    }}

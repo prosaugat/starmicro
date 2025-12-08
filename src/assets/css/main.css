@@ -684,23 +684,37 @@ section {
 }
 
 
+.roadblock-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.roadblock-wrap {
+  position: relative; /* positioning context for skip-ad */
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  max-width: 90vw;
+  max-height: 80vh; /* limit height */
+  overflow-y: auto; /* scroll content if too tall */
+}
 
 
 /* === IMAGE CONTAINER - RESPONSIVE & SCROLLABLE === */
-.desktop-view {
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: auto;
-  flex-grow: 1;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 .desktop-view img {
   max-width: 100%;
   height: auto;
   display: block;
-  margin: 0 auto;
+  margin:auto;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border: 1px solid #eee;
   background: #fff;
