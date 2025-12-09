@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react";
-import "./about.css";
+import "./About.css";
 const About = () => {
   const canvasRef = useRef(null);
 
