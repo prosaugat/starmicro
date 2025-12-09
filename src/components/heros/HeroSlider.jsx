@@ -108,7 +108,7 @@ const HeroSlider = () => {
             <span>Buy Policies</span>
           </a>
           <a href="/premium-calculator" className="action-btn-mobile fs-small" aria-label="Premium Calculator">
-            <i className="bi bi-calculator fs-4"></i>
+            <i className="bi bi-calculator fs-7"></i>
             <span>Calculator</span>
           </a>
           <a href="/claim" className="action-btn-mobile fs-small" aria-label="Make a Claim">

@@ -1,14 +1,17 @@
 /* ======== Typography ======== */
 body {
-  font-family: 'Inter', sans-serif;
-  color: #1A1A1A;
-  background-color: #FFFFFF;
+  font-family: "Inter", sans-serif;
+  color: #1a1a1a;
+  background-color: #ffffff;
   line-height: 1.6;
 }
 
 /* Headings */
-h1, h2, h3, h4 {
-  font-family: 'Poppins', sans-serif;
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Poppins", sans-serif;
   font-weight: 600;
 }
 
@@ -18,36 +21,41 @@ h1, h2, h3, h4 {
 }
 
 /* ======== Gold Accent Utilities ======== */
-.gold-text { color: #C9A959; }
-.gold-bg { background-color: #C9A959; }
-.gold-border { border-color: #C9A959 !important; }
+.gold-text {
+  color: #c9a959;
+}
+.gold-bg {
+  background-color: #c9a959;
+}
+.gold-border {
+  border-color: #c9a959 !important;
+}
 
 .gold-underline {
   width: 60px;
   height: 4px;
-  background-color: #C9A959;
+  background-color: #c9a959;
   margin-top: 10px;
 }
 
-
 /* Card Styling */
 .premium-card {
-  border: 1px solid #C9A95933;
+  border: 1px solid #c9a95933;
   padding: 30px;
   border-radius: 10px;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   transition: 0.3s ease-in-out;
 }
 
 .premium-card:hover {
-  border-color: #C9A959;
+  border-color: #c9a959;
   transform: translateY(-5px);
 }
 
 /* Dark Section (Gold Pops here) */
 .dark-section {
-  background-color: #1A1A1A;
-  color: #FFFFFF;
+  background-color: #1a1a1a;
+  color: #ffffff;
 }
 
 /* Smooth fade animation (for hero) */
@@ -57,30 +65,33 @@ h1, h2, h3, h4 {
 }
 
 @keyframes fadeIn {
-  to { opacity: 1; }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Close button shown outside the modal, fixed to the top-right of the viewport */
 .skip-ad {
   position: absolute;
-  top:0;
-  right:0;
-  z-index: 10050;               /* above most modal overlays */
+  top: 0;
+  right: 0;
+  z-index: 10050; /* above most modal overlays */
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
   padding: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.6);
   color: #ffffff;
   border: 0;
-  border-radius: 9999px;        /* circular button */
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  border-radius: 9999px; /* circular button */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 120ms ease, opacity 120ms ease, background-color 120ms ease;
-  backdrop-filter: blur(4px);   /* subtle frosted look on supported browsers */
+  transition: transform 120ms ease, opacity 120ms ease,
+    background-color 120ms ease;
+  backdrop-filter: blur(4px); /* subtle frosted look on supported browsers */
 }
 
 /* Icon sizing inside button */
@@ -88,22 +99,20 @@ h1, h2, h3, h4 {
 .skip-ad i {
   font-size: 16px;
   line-height: 1;
-  pointer-events: none;        /* clicks go to the button, not the icon */
+  pointer-events: none; /* clicks go to the button, not the icon */
 }
 
 /* Hover / focus / active states */
 .skip-ad:hover {
-  transform: translateY(-2px) scale(1.04);
-  background: linear-gradient(135deg, #FFD700, #FFA500);
   top: 4px;
   right: 4px;
+  transform: translateY(-2px) scale(1.04);
+  background: linear-gradient(135deg, #ffd700, #ffa500);
 }
 
 .skip-ad:active {
   transform: translateY(0) scale(0.98);
 }
-
-
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
@@ -116,13 +125,32 @@ h1, h2, h3, h4 {
 /* Smaller screens: slightly smaller / closer to edge */
 @media (max-width: 989px) {
   .skip-ad {
-    width: 35px;
-    height: 35px;
-  }}
+    width: 30px;
+    height: 30px;
+  }
+}
 
+@media (max-width: 680px) {
+  .skip-ad {
+    width: 25px;
+    height: 25px;
+  }
+}
 
-  @media (max-width: 689px) {
-    .skip-ad {
-      width: 25px;
-      height: 25px;
-    }}
+.skip-ad .fas,
+.skip-ad i {
+  font-size: 14px;
+}
+
+.roadblock-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}

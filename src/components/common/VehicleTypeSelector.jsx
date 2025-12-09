@@ -1,16 +1,28 @@
-// VehicleTypeSelector.jsx
+// src/components/common/VehicleTypeSelector.jsx
 import React from 'react';
 
+const iconMap = {
+    electric_motorcycle: "fa fa-motorcycle",
+    motorcycle: "fa fa-motorcycle",
+    private_car: "bi-car-front",
+    electric_car: "bi-car-front",
+    tempo: "fa fa-bus",
+    passenger_bus: "bi-bus-front",
+    goods_truck: "bi-truck",
+    tractor: "fas fa-tractor",
+    taxi: "bi-taxi-front"
+};
+
 const vehicleTypes = [
-    { id: 'motorcycle', label: 'Motorcycle', icon: 'fa fa-motorcycle' },
-    { id: 'private', label: 'Private Vehicle', icon: 'bi-car-front' },
-    { id: 'taxi', label: 'Taxi', icon: 'bi-taxi-front' },
-    { id: 'goods', label: 'Goods Carrying', icon: 'bi-truck' },
-    { id: 'tractor', label: 'Tractor & Power Trailer', icon: 'fas fa-tractor' },
-    { id: 'passenger', label: 'Passenger Carrying', icon: 'bi-bus-front' },
-    { id: 'tempo', label: 'Tempo', icon: 'fa fa-bus' },
-    { id: 'electric', label: 'Electric Vehicle', icon: 'bi-car-front' },
-    { id: 'electric_moto', label: 'Electric Motorcycle', icon: 'fa fa-motorcycle' },
+    { id: 'motorcycle', label: 'Motorcycle' },
+    { id: 'private_car', label: 'Private Car' },
+    { id: 'tempo', label: 'Tempo' },
+    { id: 'passenger_bus', label: 'Passenger Bus' },
+    { id: 'goods_truck', label: 'Goods Truck' },
+    { id: 'tractor', label: 'Tractor' },
+    { id: 'taxi', label: 'Taxi' },
+    { id: 'electric_motorcycle', label: 'Electric Motorcycle' },
+    { id: 'electric_car', label: 'Electric Car' },
 ];
 
 const VehicleTypeSelector = ({ selected, onSelect }) => {
@@ -18,16 +30,19 @@ const VehicleTypeSelector = ({ selected, onSelect }) => {
         <div className="bg-white p-4 rounded-3 shadow-sm h-100">
             <h5 className="fw-bold text-uppercase mb-4">Calculate</h5>
             <h6 className="text-muted mb-3">Vehicle Insurance</h6>
-            <div className="d-grid gap-2">
+
+            {/* VEHICLE TYPE BUTTONS */}
+            <div className="d-grid gap-2 mb-4">
                 {vehicleTypes.map((v) => (
                     <button
                         key={v.id}
-                        className={`btn d-flex align-items-center justify-content-start py-2 px-3 rounded-2 ${
-                            selected === v.id ? 'btn-warning text-dark fw-bold' : 'btn-outline-warning text-dark'
-                        }`}
-                        onClick={() => onSelect(v.id)}
+                        className={`btn d-flex align-items-center justify-content-start py-2 px-3 rounded-2 ${selected === v.id
+                            ? "btn-warning text-dark fw-bold"
+                            : "btn-outline-warning text-dark"
+                            }`}
+                        onClick={() => onSelect?.(v.id)}
                     >
-                        <i className={`${v.icon} me-2 fs-5`}></i>
+                        <i className={`${iconMap[v.id]} me-2 fs-5`}></i>
                         <span>{v.label}</span>
                     </button>
                 ))}

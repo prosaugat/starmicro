@@ -9,23 +9,26 @@ import MediaDropdownContent from '../../components/navbar/MediaDropdownContent';
 import '../../components/navbar/Navbar.css';
 
 const Navbar = () => {
-  // ✅ SINGLE STATE FOR ACTIVE MENU
-  const [activeMenu, setActiveMenu] = useState(null); // 'company', 'products', 'media', or null
+  // ✅ ACTIVE MENU STATE
+  const [activeMenu, setActiveMenu] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // ✅ REF FOR CLICK OUTSIDE
+  const navRef = useRef(null);
 
-const hoverTimeoutRef = useRef(null);
+  const hoverTimeoutRef = useRef(null);
 
-const handleMouseEnter = (menuType) => {
-  if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
-  setActiveMenu(menuType);
-};
+  const handleMouseEnter = (menuType) => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    setActiveMenu(menuType);
+  };
 
-const handleMouseLeave = () => {
-  hoverTimeoutRef.current = setTimeout(() => {
-    setActiveMenu(null);
-  }, 100); // 100ms grace period
-};
+  const handleMouseLeave = () => {
+    hoverTimeoutRef.current = setTimeout(() => {
+      setActiveMenu(null);
+    }, 100);
+  };
+
   // Prevent scrolling when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -45,17 +48,33 @@ const handleMouseLeave = () => {
     };
   }, [isMobileMenuOpen]);
 
-  // No need for isDropdownOpen effect anymore
-
+  // ✅ CLOSE ALL MENUS
   const closeAllMenus = () => {
     setIsMobileMenuOpen(false);
-    setActiveMenu(null); // ✅ Close all dropdowns
+    setActiveMenu(null);
   };
 
   const handleDropdownLinkClick = () => {
     closeAllMenus();
   };
- 
+
+  // 🆕 CLICK OUTSIDE TO CLOSE (MOBILE)
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setIsMobileMenuOpen(false);
+        setActiveMenu(null);
+      }
+    }
+
+    if (isMobileMenuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isMobileMenuOpen]);
 
   const desktopNavItems = [
     { label: 'Home', to: '/', isDropdown: false },
@@ -67,7 +86,7 @@ const handleMouseLeave = () => {
 
   const productLinks = [
     { to: '/products/motor-insurance', label: 'Motor Insurance' },
-    { to: '/products/property-micro-insurance', label: 'Property Micro Insurance' },
+    { to: '/products/property-insurance', label: 'Property Micro Insurance' },
     { to: '/products/burglary-insurance', label: 'Burglary Insurance' },
     { to: '/products/accident-insurance', label: 'Accident Insurance' },
   ];
@@ -79,7 +98,7 @@ const handleMouseLeave = () => {
   ];
 
   return (
-    <header className="navbar-header">
+    <header className="navbar-header" ref={navRef}>
       {/* Top Bar */}
       <div className="navbar-top-bar bg-dark text-white position-relative top-0 start-0 end-0 z-3">
         <div className="container d-flex justify-content-between align-items-center">
@@ -105,7 +124,7 @@ const handleMouseLeave = () => {
       {/* Main Navigation */}
       <nav
         className="navbar navbar-main navbar-expand-lg navbar-light bg-white border-bottom w-100 position-fixed start-0 end-0 z-2"
-        style={{ top: '0px' }} // ✅ Because top bar is hidden via CSS
+        style={{ top: '0px' }}
       >
         <div className="container-fluid px-0">
           <Link
@@ -142,7 +161,6 @@ const handleMouseLeave = () => {
                         {item.label}
                       </span>
 
-                      {/* ✅ Render only the active dropdown */}
                       {activeMenu === item.type && (
                         <div
                           className="navbar-dropdown position-absolute start-50 translate-middle-x mt-2 w-100 max-w-[1200px]"
@@ -294,10 +312,10 @@ const handleMouseLeave = () => {
               )}
             </div>
 
-            {/* Contact Us Button for Mobile */}
+            {/* Contact Us Button */}
             <Link
               to="/contact"
-              className="nav-link btn btn-black w-100 d-flex justify-content-center align-items-center py-2 text-white rounded-pill px-4 py-2"
+              className="nav-link btn btn-black w-100 d-flex justify-content-center align-items-center text-white rounded-pill px-4 py-2"
               onClick={closeAllMenus}
               style={{
                 backgroundColor: '#000',
