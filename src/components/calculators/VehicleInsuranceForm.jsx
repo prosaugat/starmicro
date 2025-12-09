@@ -1,121 +1,303 @@
-// VehicleInsuranceForm.jsx
+// src/components/calculators/VehicleInsuranceForm.jsx
 import React from 'react';
 import InputField from '../common/InputField';
 import SelectField from '../common/SelectField';
-import RadioGroup from '../common/RadioGroup';
+import DiscountOptions from './DiscountOptions';
 
-const VehicleInsuranceForm = ({ formData, onInputChange, onRadioChange, selectedVehicleType }) => {
-    // Updated NCD options to match Excel (0%, 15%, 25%, 35%)
-    const noClaimOptions = [
-        { value: '0', label: '0 Year (0%)' },
-        { value: '15', label: '1 Year (15%)' },
-        { value: '25', label: '2 Years (25%)' },
-        { value: '35', label: '3+ Years (35%)' },
-    ];
+// Vehicle types where government rate is available
+const GOVERNMENT_AVAILABLE_TYPES = [
+    'motorcycle',
+    'private_car',
+    'tempo',
+    'passenger_bus',
+    'tractor',
+    'goods_truck',
+    'taxi'
+];
 
-    // Updated EOD options to be more descriptive
-    const eodOptions = [
-        { value: '0', label: 'No Excess (0%)' },
-        { value: '500', label: 'Rs. 500 (10%)' },
-        { value: '1000', label: 'Rs. 1,000 (15%)' },
-        { value: '2000', label: 'Rs. 2,000 (20%)' },
-    ];
+const VehicleInsuranceForm = ({ formData, onInputChange, selectedVehicleType }) => {
+    const renderVehicleSpecificFields = () => {
+        switch (selectedVehicleType) {
+            case 'motorcycle':
+            case 'electric_motorcycle':
+            case 'private_car': // Add private_car here
+            case 'taxi':
+                return (
+                    <div className="col-md-6">
+                        <InputField
+                            label="Cubic Capacity"
+                            name="cubicCapacity"
+                            value={formData.cubicCapacity || ''}
+                            onChange={onInputChange}
+                            type="number"
+                            suffix="CC"
+                            placeholder="150"
+                            required
+                        />
+                    </div>
+                );
 
-    const yesNoOptions = [
-        { value: true, label: 'Yes' },
-        { value: false, label: 'No' },
-    ];
+            case 'tractor':
+                return (
+                    <div className="col-md-6">
+                        <InputField
+                            label="Horse Power"
+                            name="horsepower"
+                            value={formData.horsepower}
+                            onChange={onInputChange}
+                            type="number"
+                            placeholder="25"
+                            required
+                        />
+                    </div>
+                );
 
-    return (
-        <div className="row g-3">
-            <div className="col-md-6">
-                <InputField
-                    label="Sum Insured Amount"
-                    name="sumInsured"
-                    value={formData.sumInsured}
-                    onChange={onInputChange}
-                    type="number"
-                    prefix="Rs."
-                    placeholder="Enter Amount"
-                    required
-                />
-                <InputField
-                    label="Age of Vehicle"
-                    name="ageOfVehicle"
-                    value={formData.ageOfVehicle}
-                    onChange={onInputChange}
-                    type="number"
-                    suffix="Yrs."
-                    placeholder="0"
-                    required
-                />
-                {selectedVehicleType === 'motorcycle' && (
-                    <RadioGroup
-                        label="Government Vehicle?"
-                        name="isGovernmentVehicle"
-                        value={formData.isGovernmentVehicle}
-                        onChange={onRadioChange}
-                        options={yesNoOptions}
-                    />
-                )}
-                <SelectField
-                    label="No Claim Discount"
-                    name="noClaimDiscount"
-                    value={formData.noClaimDiscount}
-                    onChange={onInputChange}
-                    options={noClaimOptions}
-                />
-                <RadioGroup
-                    label="Direct Business?"
-                    name="directBusiness"
-                    value={formData.directBusiness}
-                    onChange={onRadioChange}
-                    options={yesNoOptions}
-                />
-            </div>
+            case 'goods_truck':
+                return (
+                    <div className="col-md-6">
+                        <InputField
+                            label="Goods Carrying Capacity"
+                            name="goodsCarryingCapacity"
+                            value={formData.goodsCarryingCapacity}
+                            onChange={onInputChange}
+                            type="number"
+                            suffix="Tons"
+                            placeholder="5"
+                            required
+                        />
+                    </div>
+                );
 
-            <div className="col-md-6">
-                {['motorcycle', 'private', 'taxi', 'tempo', 'electric', 'electric_moto'].includes(selectedVehicleType) && (
+            case 'passenger_bus':
+                return (
+                    <div className="col-md-6">
+                        <InputField
+                            label="Passenger Carrying Capacity"
+                            name="passengerCarryingCapacity"
+                            value={formData.passengerCarryingCapacity}
+                            onChange={onInputChange}
+                            type="number"
+                            suffix="Persons"
+                            placeholder="20"
+                            required
+                        />
+                    </div>
+                );
+
+            case 'tempo':
+                return (
+                    <div className="col-md-6">
+                        <InputField
+                            label="Passenger Carrying Capacity"
+                            name="passengerCarryingCapacity"
+                            value={formData.passengerCarryingCapacity}
+                            onChange={onInputChange}
+                            type="number"
+                            suffix="Persons"
+                            placeholder="10"
+                            required
+                        />
+                    </div>
+                );
+
+            default:
+                return null;
+        }
+    };
+
+    const renderPassengerFields = () => {
+        if (!['passenger_bus', 'taxi', 'tempo', 'goods_truck'].includes(selectedVehicleType)) {
+            return null;
+        }
+
+        return (
+            <div className="row g-3 mb-4">
+                <h6 className="fw-bold mb-3">Passenger Accident Covers</h6>
+                <div className="col-md-3">
                     <InputField
-                        label="Cubic Capacity"
-                        name="cubicCapacity"
-                        value={formData.cubicCapacity}
+                        label="Driver"
+                        name="driverCount"
+                        value={formData.driverCount}
                         onChange={onInputChange}
                         type="number"
-                        suffix="CC"
+                        placeholder="1"
+                        min="0"
+                    />
+                </div>
+                <div className="col-md-3">
+                    <InputField
+                        label="Passengers"
+                        name="passengerCount"
+                        value={formData.passengerCount}
+                        onChange={onInputChange}
+                        type="number"
                         placeholder="0"
+                        min="0"
+                    />
+                </div>
+                {['passenger_bus', 'goods_truck'].includes(selectedVehicleType) && (
+                    <>
+                        <div className="col-md-3">
+                            <InputField
+                                label="Helpers"
+                                name="helperCount"
+                                value={formData.helperCount}
+                                onChange={onInputChange}
+                                type="number"
+                                placeholder="0"
+                                min="0"
+                            />
+                        </div>
+                        <div className="col-md-3">
+                            <InputField
+                                label="Conductors"
+                                name="conductorCount"
+                                value={formData.conductorCount}
+                                onChange={onInputChange}
+                                type="number"
+                                placeholder="0"
+                                min="0"
+                            />
+                        </div>
+                    </>
+                )}
+            </div>
+        );
+    };
+    const renderSeatField = () => {
+        // Only show for private cars
+        if (selectedVehicleType === 'private_car') {
+            return (
+                <div className="col-md-6">
+                    <InputField
+                        label="Total Seats (including driver)"
+                        name="totalSeats"
+                        value={formData.totalSeats || '5'} // Ensure it always has a string value
+                        onChange={onInputChange}
+                        type="number"
+                        min="1"
                         required
                     />
-                )}
-
-                {selectedVehicleType === 'tractor' && (
+                </div>
+            );
+        }
+        return null;
+    };
+    return (
+        <div>
+            <div className="row g-3 mb-4">
+                <div className="col-md-6">
                     <InputField
-                        label="Horse Power"
-                        name="horsepower"
-                        value={formData.horsepower}
+                        label="Sum Insured Amount"
+                        name="sumInsured"
+                        value={formData.sumInsured}
                         onChange={onInputChange}
                         type="number"
-                        placeholder="0"
+                        prefix="Rs."
+                        placeholder="500000"
+                        required
                     />
-                )}
+                </div>
+                <div className="col-md-6">
+                    <InputField
+                        label="Age of Vehicle"
+                        name="ageOfVehicle"
+                        value={formData.ageOfVehicle}
+                        onChange={onInputChange}
+                        type="number"
+                        suffix="Years"
+                        placeholder="3"
+                        required
+                    />
+                </div>
 
-                <SelectField
-                    label="Excess on Own Damage"
-                    name="eodAmount"
-                    value={formData.eodAmount}
-                    onChange={onInputChange}
-                    options={eodOptions}
-                />
-
-                {/* Fixed terminology and naming */}
-                <RadioGroup
-                    label="Riot, Strike, Malicious Damage & Terrorism Coverage?"
-                    name="terrorismCoverage"
-                    value={formData.terrorismCoverage}
-                    onChange={onRadioChange}
-                    options={yesNoOptions}
-                />
+                {renderVehicleSpecificFields()}
+                {renderSeatField()} {/* Add this line */}
             </div>
+
+            {/* Government Vehicle Toggle - Only show for applicable vehicle types */}
+            {GOVERNMENT_AVAILABLE_TYPES.includes(selectedVehicleType) && (
+                <div className="row mb-4">
+                    <div className="col-12">
+                        <div className="form-check p-3 bg-light rounded-2 border">
+                            <input
+                                type="checkbox"
+                                className="form-check-input"
+                                id="isGovernmentVehicle"
+                                name="isGovernmentVehicle"
+                                checked={formData.isGovernmentVehicle || false}
+                                onChange={onInputChange}
+                            />
+                            <label className="form-check-label fw-medium" htmlFor="isGovernmentVehicle">
+                                Government Vehicle
+                                <small className="d-block text-muted mt-1">
+                                    Qualifying government vehicles receive special rates and benefits
+                                </small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            <div className="row mb-4">
+                <div className="col-12">
+                    <div className="form-check p-3 bg-light rounded-2 border">
+                        <input
+                            type="checkbox"
+                            className="form-check-input"
+                            id="rsmtCoverage"
+                            name="rsmtCoverage"
+                            checked={formData.rsmtCoverage || false}
+                            onChange={onInputChange}
+                        />
+                        <label className="form-check-label fw-medium" htmlFor="rsmtCoverage">
+                            Riot, Strike, Malicious Damage & Terrorism Coverage (RSMT)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            {/* RSMT Coverage Type Selector - Only show when enabled */}
+            {formData.rsmtCoverage && (
+                <div className="row mb-3">
+                    <div className="col-md-6">
+                        <label className="form-label">RSMT Coverage Type</label>
+                        <select
+                            className="form-select"
+                            name="rsmtCoverageType"
+                            value={formData.rsmtCoverageType || 'vehicle'}
+                            onChange={onInputChange}
+                        >
+                            <option value="vehicle">Vehicle Only</option>
+                            <option value="vehicle_driver">Vehicle + Driver</option>
+                            <option value="full">Vehicle + Driver + Passenger(s)</option>
+                        </select>
+                    </div>
+
+                    {/* Passenger count input for "full" coverage */}
+                    {formData.rsmtCoverageType === 'full' && (
+                        <div className="col-md-6">
+                            <InputField
+                                label="Number of Passengers"
+                                name="passengerCount"
+                                value={formData.passengerCount || ''}
+                                onChange={onInputChange}
+                                type="number"
+                                placeholder="0"
+                                min="0"
+                            />
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {renderPassengerFields()}
+
+            <DiscountOptions
+                vehicleType={selectedVehicleType}
+                formData={formData}
+                onChange={onInputChange}
+            />
         </div>
     );
 };

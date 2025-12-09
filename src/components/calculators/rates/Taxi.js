@@ -1,0 +1,34 @@
+export const TaxiRate={
+    taxi:{
+        private:{
+            od:{
+                base:0.02,
+                fixedAddition:{'<1600':1000,'>1600':500},
+                ageLoading:{'10+':0.10}
+            },
+            tp:{
+                '<1000cc':3500,
+                '1000-1600cc':4500,
+                '>1600cc':6500
+            },
+            rsd:{
+                vehicle:0.02,
+                personal:0.0025
+            },
+            discounts:{
+                direct:0.025,
+                voluntaryExcess:{
+                    '1000':0.10,
+                    '2000':0.15,
+                    '5000':0.20,
+                    '10000':0.25
+                },
+                ncd:{
+                    '1':0.15,
+                    '2':0.25,
+                    '3+':0.30,
+                }
+            }
+        }
+    }
+}
