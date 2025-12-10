@@ -4,7 +4,7 @@ import ceo from '../assets/images/management/CEO.jpg';
 import dceo from '../assets/images/management/DCEO.jpg';
 import gm from '../assets/images/management/GM.jpg';
 import management from '../assets/images/teamPhotos/management.jpg';
-import ImageCard from '../ui/ImageCard';
+import ImageCard from '../components/common/card/ImageCard';
 
 const ManagementTeam = () => {
   const info = [
