@@ -9,7 +9,7 @@ import underwriting from '../assets/images/hod/underwriting.jpg';
 import it from '../assets/images/hod/it.jpg';
 import claim from '../assets/images/hod/claim.jpg';
 import marketing from '../assets/images/hod/marketing.jpg';
-import ImageCard from '../ui/ImageCard';
+import ImageCard from '../components/common/card/ImageCard';
 import hod from '../assets/images/hod/hod.jpg';
 
 const DepartmentHeads = () => {
