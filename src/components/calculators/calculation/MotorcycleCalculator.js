@@ -1,5 +1,5 @@
-import { MotorcycleRates } from "../rates/Motorcycle";
-import { BaseCalculator } from "./base/BaseCalculator";
+import { MotorcycleRates } from "../Rates/Motorcycle";
+import { BaseCalculator } from "./Base/BaseCalculator";
 
 
 export class MotorcycleCalculator extends BaseCalculator {

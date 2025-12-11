@@ -1,5 +1,5 @@
-import { goodsTruckRates } from "../rates/goodsTruck";
-import { BaseCalculator } from "./base/BaseCalculator";
+import { goodsTruckRates } from "../Rates/GoodsTruck";
+import { BaseCalculator } from "./Base/BaseCalculator";
 
 
 export class GoodsTruckCalculator extends BaseCalculator {

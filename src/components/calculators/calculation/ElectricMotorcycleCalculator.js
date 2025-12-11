@@ -1,4 +1,4 @@
-import { BaseCalculator } from "./base/BaseCalculator";
+import { BaseCalculator } from "./Base/BaseCalculator";
 
 export class ElectricMotorcycleCalculator extends BaseCalculator {
   constructor(isGovernment = false) {

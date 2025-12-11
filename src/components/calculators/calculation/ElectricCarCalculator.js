@@ -1,5 +1,5 @@
-import { electricCarRates } from "../rates/electricCar";
-import { BaseCalculator } from "./base/BaseCalculator";
+import { electricCarRates } from "../Rates/ElectricCar";
+import { BaseCalculator } from "./Base/BaseCalculator";
 
 
 export class ElectricCarCalculator extends BaseCalculator {

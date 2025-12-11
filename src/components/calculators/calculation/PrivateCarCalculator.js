@@ -1,6 +1,8 @@
 // src/components/calculators/PrivateCarCalculator.js
-import { BaseCalculator } from "./base/BaseCalculator";
-import { PrivateCarRates } from "../rates/privateCar";
+
+import { PrivateCarRates } from "../Rates/PrivateCar";
+import { BaseCalculator } from "./Base/BaseCalculator";
+
 
 export class PrivateCarCalculator extends BaseCalculator {
   constructor(isGovernment = false) {
