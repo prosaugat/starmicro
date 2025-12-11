@@ -771,3 +771,71 @@ section {
     padding-top: 20px;
   }
 }
+
+
+
+
+
+/* Mobile styles */
+.action-btn-mobile-container {
+  padding: 15px;
+}
+
+/* Stack items in column for mobile */
+.action-btn-mobile-row {
+  justify-content: center;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  width:auto;
+}
+
+/* Button style */
+.action-btn-mobile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* Icon */
+.action-btn-mobile i {
+  font-size: 24px;
+  color: #fff;
+}
+
+/* Hover (optional) */
+.action-btn-mobile:hover {
+  background-color: #0056b3;
+  color: #fff;
+}
+
+/* Optional: Adjust text size */
+.fs-small {
+  font-size: 14px;
+}
+
+/* Apply only on mobile */
+@media (min-width: 768px) {
+  .action-btn-mobile-row {
+    flex-direction: row; /* On desktop show in row */
+    gap: 20px;
+  }
+}
+
+
+@media (max-width: 431px)
+{
+  .action-btn-mobile-row {
+    flex-direction: column;
+    width:130px;
+   margin-left: 30%;
+   padding:0px;
+  }
+
+}
