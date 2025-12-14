@@ -39,7 +39,6 @@ html, body {
 
 /* General Improvements */
 body {
-  background-color: var(--bg-primary);
   color: var(--text-primary);
 }
 
@@ -809,19 +808,13 @@ section {
   color: #fff;
 }
 
-/* Hover (optional) */
-.action-btn-mobile:hover {
-  background-color: #0056b3;
-  color: #fff;
-}
-
 /* Optional: Adjust text size */
 .fs-small {
   font-size: 14px;
 }
 
 /* Apply only on mobile */
-@media (min-width: 768px) {
+@media (min-width: 767px) {
   .action-btn-mobile-row {
     flex-direction: row; /* On desktop show in row */
     gap: 20px;

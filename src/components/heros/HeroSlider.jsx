@@ -102,6 +102,7 @@ const HeroSlider = () => {
       </div>
 
       <div className="d-md-none action-btn-mobile-container">
+
         <div className="action-btn-mobile-row">
           <a href="/products" className="action-btn-mobile fs-small" aria-label="Buy Policies">
             <i className="bi bi-credit-card fs-4"></i>
