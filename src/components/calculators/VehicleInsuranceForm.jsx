@@ -11,7 +11,7 @@ const GOVERNMENT_AVAILABLE_TYPES = [
     'tempo',
     'passenger_bus',
     'tractor',
-    'goods_truck',
+    'goods_truck'
 ];
 
 const VehicleInsuranceForm = ({ formData, onInputChange, selectedVehicleType }) => {

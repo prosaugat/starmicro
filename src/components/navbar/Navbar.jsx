@@ -224,7 +224,7 @@ const Navbar = () => {
             paddingBottom: '20px',
           }}
         >
-          <div className="vstack gap-3 px-3 pt-3">
+          <div className="vstack gap-3 px-3 pt-3 m-2">
             <Link to="/" className="navbar-mobile-link" onClick={closeAllMenus}>
               Home
             </Link>
@@ -270,7 +270,7 @@ const Navbar = () => {
                 <i className={`fa ${activeMenu === 'products' ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
               </button>
               {activeMenu === 'products' && (
-                <ul className="mt-2 ms-3 vstack gap-2 list-unstyled">
+                <ul className="mt-4 ms-3 vstack gap-2 list-unstyled">
                   {productLinks.map((item) => (
                     <li key={item.to}>
                       <Link
