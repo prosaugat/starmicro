@@ -1,5 +1,5 @@
 // AppRouter.jsx
-import { Routes, Route,Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Home from "../pages/Home";
 import About from "../pages/about/About";
 import Products from "../pages/products/Products";
@@ -30,10 +30,15 @@ import Team from "../components/teams/Team";
 import Login from "../pages/Auth/Login";
 
 
-const RequireAuth=({children})=> {
-  const isAuthenticated = !!localStorage.getItem('adminToken');
-  return isAuthenticated ? children : <Navigate to="/admin/login" replace/>; 
-}
+const RequireAuth = ({ children }) => {
+  const token = localStorage.getItem("adminToken"); // or check cookies/context
+
+  if (!token) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
+  return children ? children : <Outlet />;
+};
 const AppRouter = () => (
   <>
     <ScrollToTop />
@@ -75,34 +80,42 @@ const AppRouter = () => (
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
-       {/* 🔐 Admin Auth Routes (no layout) */}
+      {/* 🔐 Admin Auth Routes (no layout) */}
       <Route path="/admin/login" element={<Login />} />
-      <Route path="auth/admin/register" element={<Register />} />
-      
-      {/* 🔐 Admin Protected Routes: wrapped with AdminLayout */}
-      <Route path="/admin/*" element={
-        <RequireAuth>
-          <AdminLayout />
-        </RequireAuth>
-      }>
-        <Route index element={<Navigate to ="dashboard" replace/>}></Route>
+     
+
+      {/* 🔐 Admin Protected Routes */}
+      <Route
+        path="/admin"
+        element={
+          <RequireAuth>
+            <AdminLayout />
+          </RequireAuth>
+        }
+      >
+        {/* Redirect /admin → /admin/dashboard */}
+        <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="blogs" element={<Blogs />} />
-       
-
-
+        <Route path="popups" element={<PopupManager />} />
+        <Route path="update-credentials" element={<ChangeCredentials />} />
+         <Route path="create-users" element={<CreateUsers />} />
+        <Route path="*" element={<Navigate to="dashboard" replace />} />
       </Route>
-   
-      
+
+      {/* Catch-all for non-admin routes */}
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   </>
 );
 
 // Add this import at the top if not already present
 import { Outlet } from "react-router-dom";
-import Register from "../pages/Auth/Register";
 import Dashboard from "../components/admin/Dashboard";
 import Blogs from "../components/admin/views/Blogs";
 import AdminLayout from "../components/admin/AdminLayout";
+import ChangeCredentials from "../components/admin/views/ChangeCredentials";
+import CreateUsers from "../components/admin/views/CreateUsers";
+import PopupManager from "../components/admin/views/PopupManager";
 
 export default AppRouter;

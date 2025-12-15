@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const Register = () => {
+const CreateUsers = () => {
   const [form, setForm] = useState({
     username: "",
     email: "",
@@ -66,7 +66,7 @@ const Register = () => {
         }}
       >
         <h2 style={{ textAlign: "center", marginBottom: "1.5rem" }}>
-          Create Account
+          Create New User Account
         </h2>
 
         {error && (
@@ -173,4 +173,4 @@ const Register = () => {
   );
 };
 
-export default Register;
+export default CreateUsers;

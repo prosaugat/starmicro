@@ -1,6 +1,7 @@
 // src/pages/Auth/Login.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from '../../services/api';
 
 const Login = () => {
   const [form, setForm] = useState({
@@ -25,26 +26,11 @@ const Login = () => {
 
     // ✅ Use the `form` from state — no need to redeclare!
     try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        // ✅ Correct: send the existing `form` object
-        body: JSON.stringify(form)
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({ message: "Server error" }));
-        throw new Error(data.message || "Login failed");
-      }
-
-      // Optional: you can use the response data if needed
-      // const data = await res.json();
+      const res = await api.post("/auth/login", form);
 
       // Save auth state
       localStorage.setItem("adminToken", "authenticated");
       localStorage.setItem("adminEmail", form.email);
-
-      // Redirect
       navigate("/admin/dashboard");
 
     } catch (err) {
