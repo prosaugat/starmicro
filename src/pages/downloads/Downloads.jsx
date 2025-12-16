@@ -11,7 +11,7 @@ const Downloads = () => {
   useEffect(() => {
     const fetchDownloads = async () => {
       try {
-        const response = await fetch("/api/download/list");
+        const response = await fetch("/api/download");
         if (!response.ok) {
           throw new Error("Failed to fetch download list");
         }

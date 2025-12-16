@@ -1,7 +1,8 @@
+// src/pages/Blog.jsx
 import { useState, useEffect } from "react";
-import SEO from "../SEO";
-import axios from "axios";
 import HeroSection from "../../components/heros/HeroSection";
+import api from "../../services/api";
+import { Link } from "react-router-dom";
 
 const Blog = () => {
   const [blogs, setBlogs] = useState([]);
@@ -14,20 +15,29 @@ const Blog = () => {
 
   // Fetch blog data from API
   useEffect(() => {
-    axios
-      .get("http://localhost:5000/api/blogs")
+    api.get("/blog")
       .then((res) => {
-        // Add category, author, and other fields if missing in API response
-        const formattedBlogs = res.data.map((blog) => ({
-          ...blog,
-          category: blog.category || "News",
-          author: blog.author || "Admin",
-          authorRole: blog.authorRole || "Content Writer",
-          date: blog.date || new Date().toISOString(),
-          readTime: blog.readTime || "3 min read",
-          featured: blog.featured || false,
-          tags: blog.tags || ["insurance", "updates"],
-        }));
+        // Format each blog post
+        const formattedBlogs = res.data.map((blog) => {
+          // Use updated_at if available and newer, else created_at
+          const displayDate = new Date(blog.updated_at || blog.created_at);
+          
+          return {
+            ...blog,
+            category: blog.category || "News",
+            date: displayDate.toISOString(),
+            featured: blog.featured || false,
+            tags: blog.tags || ["insurance", "updates"],
+            // Add formatted date string for display
+            formattedDate: formatDate(displayDate),
+          };
+        });
+
+        // Sort by date (newest first)
+        formattedBlogs.sort((a, b) => 
+          new Date(b.date) - new Date(a.date)
+        );
+
         setBlogs(formattedBlogs);
         setLoading(false);
       })
@@ -53,7 +63,7 @@ const Blog = () => {
     return matchesCategory && matchesSearch;
   });
 
-  // Get featured posts
+  // Get featured posts (first 2 published)
   const featuredPosts = filteredBlogs
     .filter((post) => post.featured)
     .slice(0, 2);
@@ -66,10 +76,12 @@ const Blog = () => {
 
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
-  // Format date
-  const formatDate = (dateString) => {
-    const options = { year: "numeric", month: "long", day: "numeric" };
-    return new Date(dateString).toLocaleDateString("en-US", options);
+  // Format date as "DD MMM YYYY | Day"
+  const formatDate = (date) => {
+    const options = { day: '2-digit', month: 'short', year: 'numeric' };
+    const dateString = date.toLocaleDateString('en-US', options);
+    const dayName = date.toLocaleDateString('en-US', { weekday: 'long' });
+    return `${dateString} | ${dayName}`;
   };
 
   if (loading) {
@@ -85,7 +97,6 @@ const Blog = () => {
   return (
     <div className="bg-light min-vh-100">
       {/* Hero Section */}
-
       <HeroSection
         title="Blog & News"
         subtitle="Stay informed about the latest developments in microinsurance, community impact stories, 
@@ -134,8 +145,9 @@ const Blog = () => {
                         >
                           <img
                             src={
-                              post.image ||
-                              "https://via.placeholder.com/400x250?text=Blog+Image"
+                              post.featured_image
+                                ? `http://localhost:5000${post.featured_image}`
+                                : "https://via.placeholder.com/400x250?text=Blog+Image"
                             }
                             alt={post.title}
                             className="w-100 h-100 object-fit-cover"
@@ -148,44 +160,23 @@ const Blog = () => {
                       <div className="col-md-7">
                         <div className="card-body d-flex flex-column p-4">
                           <div className="d-flex align-items-center mb-3">
-                            <span className="badge bg-light text-dark border">
-                              {formatDate(post.date)}
-                            </span>
-                            <span className="ms-3 text-muted small">
-                              {post.readTime}
-                            </span>
+                            
+                            
                           </div>
                           <h3 className="card-title fs-4 fw-bold mb-2">
-                            <a
-                              href={`/blog/${post.id}`}
+                            <Link
+                              to={`/blog/${post.slug}`}
                               className="text-decoration-none text-dark"
                             >
                               {post.title}
-                            </a>
+                            </Link>
                           </h3>
                           <p className="card-text text-muted mb-3">
                             {post.excerpt}
                           </p>
-                          <div className="mt-auto d-flex align-items-center">
-                            <div className="me-3">
-                              <div
-                                className="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                style={{ width: "40px", height: "40px" }}
-                              >
-                                <span className="fw-bold text-primary">
-                                  {post.author.charAt(0)}
-                                </span>
-                              </div>
-                            </div>
-                            <div>
-                              <h6 className="mb-0 fw-semibold">
-                                {post.author}
-                              </h6>
-                              <small className="text-muted">
-                                {post.authorRole}
-                              </small>
-                            </div>
-                          </div>
+                          <span className="badge bg-light text-dark border">
+                              {post.formattedDate}
+                            </span>                          
                         </div>
                       </div>
                     </div>
@@ -197,7 +188,7 @@ const Blog = () => {
         </section>
       )}
 
-      {/* Blog Content Section with Sidebar */}
+      {/* Blog Content Section */}
       <section className="py-5">
         <div className="container">
           <div className="row g-5">
@@ -209,11 +200,10 @@ const Blog = () => {
                   {categories.map((category) => (
                     <button
                       key={category}
-                      className={`btn ${
-                        selectedCategory === category
+                      className={`btn ${selectedCategory === category
                           ? "btn-primary"
                           : "btn-outline-primary"
-                      }`}
+                        }`}
                       onClick={() => setSelectedCategory(category)}
                     >
                       {category}
@@ -244,7 +234,7 @@ const Blog = () => {
                         cursor: "pointer",
                       }}
                       onClick={() =>
-                        (window.location.href = `/blog/${post.id}`)
+                        (window.location.href = `/blog/${post.slug}`)
                       }
                       onMouseEnter={(e) => {
                         e.currentTarget.style.transform = "translateY(-2px)";
@@ -265,8 +255,9 @@ const Blog = () => {
                           >
                             <img
                               src={
-                                post.image ||
-                                "https://via.placeholder.com/400x250?text=Blog+Image"
+                                post.featured_image
+                                  ? `http://localhost:5000${post.featured_image}`
+                                  : "https://via.placeholder.com/400x250?text=Blog+Image"
                               }
                               alt={post.title}
                               className="w-100 h-100 object-fit-cover"
@@ -278,13 +269,7 @@ const Blog = () => {
                         </div>
                         <div className="col-md-8">
                           <div className="card-body p-4">
-                            <div className="d-flex align-items-center mb-2">
-                              <span className="badge bg-light text-dark border">
-                                {formatDate(post.date)}
-                              </span>
-                              <span className="ms-3 text-muted small">
-                                {post.readTime}
-                              </span>
+                            <div className="d-flex align-items-center mb-2">                           
                             </div>
                             <h3 className="card-title fs-4 fw-bold mb-2">
                               {post.title}
@@ -292,26 +277,10 @@ const Blog = () => {
                             <p className="card-text text-muted mb-3">
                               {post.excerpt}
                             </p>
-                            <div className="d-flex align-items-center">
-                              <div className="me-3">
-                                <div
-                                  className="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                  style={{ width: "36px", height: "36px" }}
-                                >
-                                  <span className="fw-bold text-primary">
-                                    {post.author.charAt(0)}
-                                  </span>
-                                </div>
-                              </div>
-                              <div>
-                                <h6 className="mb-0 fw-semibold">
-                                  {post.author}
-                                </h6>
-                                <small className="text-muted">
-                                  {post.authorRole}
-                                </small>
-                              </div>
-                            </div>
+                             <span className="badge bg-light text-dark border">
+                                {post.formattedDate}
+                              </span>
+                            
                             <div className="position-absolute bottom-0 end-0 p-3">
                               <i className="fas fa-arrow-right text-primary fs-4"></i>
                             </div>
@@ -337,9 +306,8 @@ const Blog = () => {
                   <nav aria-label="Blog posts pagination">
                     <ul className="pagination pagination-lg">
                       <li
-                        className={`page-item ${
-                          currentPage === 1 ? "disabled" : ""
-                        }`}
+                        className={`page-item ${currentPage === 1 ? "disabled" : ""
+                          }`}
                       >
                         <button
                           className="page-link"
@@ -352,9 +320,8 @@ const Blog = () => {
                       {Array.from({ length: totalPages }, (_, i) => (
                         <li
                           key={i + 1}
-                          className={`page-item ${
-                            currentPage === i + 1 ? "active" : ""
-                          }`}
+                          className={`page-item ${currentPage === i + 1 ? "active" : ""
+                            }`}
                         >
                           <button
                             className="page-link"
@@ -365,9 +332,8 @@ const Blog = () => {
                         </li>
                       ))}
                       <li
-                        className={`page-item ${
-                          currentPage === totalPages ? "disabled" : ""
-                        }`}
+                        className={`page-item ${currentPage === totalPages ? "disabled" : ""
+                          }`}
                       >
                         <button
                           className="page-link"
@@ -388,7 +354,7 @@ const Blog = () => {
 
       {/* Call to Action Section */}
       <section
-        className="py-5  text-white"
+        className="py-5 text-white"
         style={{
           background: "#e6a600",
         }}

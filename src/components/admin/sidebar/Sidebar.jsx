@@ -6,8 +6,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => { // Fixed prop name
   const navigate = useNavigate();
 
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: 'fa-home',to: '' },
-    { id: 'blogs', label: 'Blog/News', icon: 'fa-file-alt',to: '' },
+    { id: 'dashboard', label: 'Dashboard', icon: 'fa-home',to: '/admin/dashboard' },
+    { id: 'blogs', label: 'Blog/News', icon: 'fa-file-alt',to: '/admin/blogs' },
     { id: 'downloads', label: 'Downloads', icon: 'fa-download',to: '/admin/downloads' },
     { id: 'popups', label: 'Popup', icon: 'fa-bell',to: '/admin/popups' }, 
     { id: 'Users', label: 'Create Users', icon: 'fa-users',to: '/admin/create-users' }, 

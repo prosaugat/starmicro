@@ -22,7 +22,6 @@ import CEOMessage from "../pagedetail/ceo/CEOMessage";
 import ChairpersonMessage from "../pagedetail/chairperson/ChairpersonMessage";
 import NotFoundPage from "../pages/NotFoundPage";
 import ScrollToTop from "../components/ScrollToTop";
-import BlogPost from "../components/blogs/BlogPost";
 import VehicleInsuranceCalculator from "../components/calculators/VehicleInsuranceCalculator";
 import SiteMap from "../pages/sitemaps/Sitemap";
 import Branches from "../pages/branches/branches";
@@ -64,7 +63,7 @@ const AppRouter = () => (
         <Route path="/products/accident-insurance" element={<AccidentInsurance />} />
         <Route path="/products/marine-cargo-insurance" element={<MarineCargoInsurance />} />
         <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:id" element={<BlogPost />} />
+        <Route path="/blog/:slug" element={<BlogDetail />} />
         <Route path="/downloads" element={<Downloads />} />
         <Route path="/claim" element={<Claim />} />
         <Route path="/contact" element={<Contact />} />
@@ -100,7 +99,7 @@ const AppRouter = () => (
         <Route path="popups" element={<PopupManager />} />
         <Route path="downloads" element={<DownloadManager />} />
         <Route path="update-credentials" element={<ChangeCredentials />} />
-         <Route path="create-users" element={<CreateUsers />} />
+         <Route path="create-users" element={<UserManager />} />
         <Route path="*" element={<Navigate to="dashboard" replace />} />
       </Route>
 
@@ -115,9 +114,10 @@ import { Outlet } from "react-router-dom";
 import Dashboard from "../components/admin/Dashboard";
 import AdminLayout from "../components/admin/AdminLayout";
 import ChangeCredentials from "../components/admin/views/ChangeCredentials";
-import CreateUsers from "../components/admin/views/CreateUsers";
 import PopupManager from "../components/admin/views/PopupManager";
 import BlogManager from "../components/admin/views/BlogManager";
 import DownloadManager from "../components/admin/views/DownloadManager";
+import UserManager from "../components/admin/views/UserManager";
+import BlogDetail from "../components/blogs/BlogDetail";
 
 export default AppRouter;

@@ -1,31 +1,69 @@
-// src/views/BlogManager.jsx
-import React, { useState } from 'react';
-import BlogModal from '../modals/BlogModal';
+// src/components/admin/BlogManager.jsx
+import React, { useState, useEffect, useRef } from "react";
+import ReactQuill from "react-quill-new";
+import "react-quill-new/dist/quill.snow.css";
+import axios from "axios";
+import BlogModal from "../modals/BlogModal"; // Enhanced modal
+import api from "../../../services/api";
 
 const BlogManager = () => {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const [editingPost, setEditingPost] = useState(null);
 
-  const blogPosts = [
-    { id: 1, title: 'New Insurance Policy Update', category: 'Policy', status: 'Published', date: '2025-11-20' },
-    { id: 2, title: 'Annual Report 2024', category: 'Report', status: 'Draft', date: '2025-11-15' },
-  ];
+  const fetchPosts = async () => {
+    try {
+      // ✅ Relative path → Vite proxy → includes Bearer token
+      const res = await api.get("/admin/blog/admin/list");
+      setPosts(res.data);
+    } catch (err) {
+      console.error("Failed to load blog posts", err);
+      alert("Failed to load blog posts. Please log in again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  const getStatusClass = (status) => {
-    return status === 'Published' ? 'bg-success text-white' : 'bg-warning text-dark';
+  useEffect(() => {
+    fetchPosts();
+  }, []);
+
+  const handleAddNew = () => {
+    setEditingPost(null);
+    setShowModal(true);
+  };
+
+  const handleEdit = (post) => {
+    setEditingPost(post);
+    setShowModal(true);
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this post?")) return;
+    try {
+      // ✅ Use `api` → sends Bearer token
+      await api.delete(`/admin/blog/${id}`);
+      fetchPosts();
+    } catch (err) {
+      alert("Delete failed. You may not be authenticated.");
+    }
   };
 
   return (
     <div className="container-fluid py-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2 className="h4 mb-0">Blog/News Management</h2>
-        <button className="btn btn-warning" onClick={() => setShowModal(true)}>
-          <i className="fas fa-plus me-1"></i> Add New Post
+        <h3>Blog Posts</h3>
+        <button className="btn btn-primary" onClick={handleAddNew}>
+          + Add New Post
         </button>
       </div>
 
-      <div className="card shadow-sm">
+      {loading ? (
+        <div className="text-center">Loading...</div>
+      ) : (
         <div className="table-responsive">
-          <table className="table mb-0">
+          <table className="table table-hover align-middle">
             <thead className="table-light">
               <tr>
                 <th>Title</th>
@@ -36,35 +74,65 @@ const BlogManager = () => {
               </tr>
             </thead>
             <tbody>
-              {blogPosts.map((post) => (
-                <tr key={post.id}>
-                  <td>{post.title}</td>
-                  <td>{post.category}</td>
-                  <td>
-                    <span className={`badge rounded-pill ${getStatusClass(post.status)}`}>
-                      {post.status}
-                    </span>
-                  </td>
-                  <td>{post.date}</td>
-                  <td>
-                    <button className="btn btn-sm text-primary">
-                      <i className="fas fa-edit"></i>
-                    </button>
-                    <button className="btn btn-sm text-danger ms-2">
-                      <i className="fas fa-trash-alt"></i>
-                    </button>
-                    <button className="btn btn-sm text-secondary ms-2">
-                      <i className="fas fa-eye"></i>
-                    </button>
+              {posts.length === 0 ? (
+                <tr>
+                  <td colSpan="5" className="text-center text-muted">
+                    No blog posts found
                   </td>
                 </tr>
-              ))}
+              ) : (
+                posts.map((post) => (
+                  <tr key={post.id}>
+                    <td>
+                      <strong>{post.title}</strong>
+                      {post.featured_image && (
+                        <span className="badge bg-info ms-2">Has Image</span>
+                      )}
+                    </td>
+                    <td>
+                      <span className="badge bg-secondary">{post.category}</span>
+                    </td>
+                    <td>
+                      <span
+                        className={`badge ${
+                          post.status === "published" ? "bg-success" : "bg-warning"
+                        }`}
+                      >
+                        {post.status}
+                      </span>
+                    </td>
+                    <td>{new Date(post.created_at).toLocaleDateString()}</td>
+                    <td>
+                      <div className="btn-group" role="group">
+                        <button
+                          className="btn btn-sm btn-outline-primary"
+                          onClick={() => handleEdit(post)}
+                        >
+                          Edit
+                        </button>
+                        <button
+                          className="btn btn-sm btn-outline-danger"
+                          onClick={() => handleDelete(post.id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
-      </div>
+      )}
 
-      <BlogModal show={showModal} onClose={() => setShowModal(false)} />
+      {/* Modal for Create/Edit */}
+      <BlogModal
+        show={showModal}
+        onClose={() => setShowModal(false)}
+        post={editingPost}
+        onSaved={fetchPosts}
+      />
     </div>
   );
 };

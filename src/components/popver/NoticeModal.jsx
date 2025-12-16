@@ -29,7 +29,7 @@ const NoticeModal = () => {
     if (isOpen) {
       const fetchLatestPopup = async () => {
         try {
-          const response = await api.get("/popup/latest");
+          const response = await api.get("/popup");
           setPopupData(response.data);
         } catch (err) {
           console.error("Failed to fetch popup", err);
