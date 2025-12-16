@@ -13,7 +13,7 @@ const PopupManager = () => {
   const [formData, setFormData] = useState({
     title: "",
     priority: 0,
-    image: null // CHANGED FROM 'pdf' to 'image'
+    image: null 
   });
 
   const fileInputRef = useRef(null);

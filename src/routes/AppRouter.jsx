@@ -96,8 +96,9 @@ const AppRouter = () => (
         {/* Redirect /admin → /admin/dashboard */}
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />
-        <Route path="blogs" element={<Blogs />} />
+        <Route path="blogs" element={<BlogManager />} />
         <Route path="popups" element={<PopupManager />} />
+        <Route path="downloads" element={<DownloadManager />} />
         <Route path="update-credentials" element={<ChangeCredentials />} />
          <Route path="create-users" element={<CreateUsers />} />
         <Route path="*" element={<Navigate to="dashboard" replace />} />
@@ -112,10 +113,11 @@ const AppRouter = () => (
 // Add this import at the top if not already present
 import { Outlet } from "react-router-dom";
 import Dashboard from "../components/admin/Dashboard";
-import Blogs from "../components/admin/views/Blogs";
 import AdminLayout from "../components/admin/AdminLayout";
 import ChangeCredentials from "../components/admin/views/ChangeCredentials";
 import CreateUsers from "../components/admin/views/CreateUsers";
 import PopupManager from "../components/admin/views/PopupManager";
+import BlogManager from "../components/admin/views/BlogManager";
+import DownloadManager from "../components/admin/views/DownloadManager";
 
 export default AppRouter;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { logout } from '../../../services/api';
 
 const Sidebar = ({ isOpen, toggleSidebar }) => { // Fixed prop name
   const navigate = useNavigate();
@@ -7,27 +8,15 @@ const Sidebar = ({ isOpen, toggleSidebar }) => { // Fixed prop name
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'fa-home',to: '' },
     { id: 'blogs', label: 'Blog/News', icon: 'fa-file-alt',to: '' },
-    { id: 'downloads', label: 'Downloads', icon: 'fa-download',to: '' },
+    { id: 'downloads', label: 'Downloads', icon: 'fa-download',to: '/admin/downloads' },
     { id: 'popups', label: 'Popup', icon: 'fa-bell',to: '/admin/popups' }, 
     { id: 'Users', label: 'Create Users', icon: 'fa-users',to: '/admin/create-users' }, 
     { id: 'password', label: ' Password', icon: 'fa-key', to: '/admin/update-credentials' },
   ];
 
-  const handleLogout = async () => {
-    try {
-      await fetch("http://localhost:5000/api/auth/logout", {
-        method: "POST",
-        credentials: "include",
-      });
-
-      localStorage.removeItem("adminToken");
-      localStorage.removeItem("adminEmail");
-      navigate("/admin/login");
-    } catch (err) {
-      console.error("Logout error:", err);
-      localStorage.removeItem("adminToken");
-      navigate("/admin/login");
-    }
+  const handleLogout = () => {
+   logout();
+   window.location.href="/admin/login";
   };
 
   return (

@@ -1,41 +1,37 @@
 // src/pages/Auth/Login.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import api from '../../services/api';
+import api, { setAuthTokens } from '../../services/api';
 
 const Login = () => {
-  const [form, setForm] = useState({
-    email: "",
-    password: ""
-  });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({
-      ...prev,
-      [name]: value
-    }));
-    if (error) setError(""); // Clear error on new input
+    setForm(prev => ({ ...prev, [name]: value }));
+    if (error) setError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
-    // ✅ Use the `form` from state — no need to redeclare!
     try {
       const res = await api.post("/auth/login", form);
 
-      // Save auth state
-      localStorage.setItem("adminToken", "authenticated");
-      localStorage.setItem("adminEmail", form.email);
-      navigate("/admin/dashboard");
+      const { tokens } = res.data; // ✅ tokens: { accessToken, refreshToken }
 
+      // Save tokens
+      setAuthTokens(tokens);
+      localStorage.setItem("adminTokens", JSON.stringify(tokens)); // Optional persistence
+
+      // Redirect
+      navigate("/admin/dashboard");
     } catch (err) {
       console.error("Login error:", err);
-      setError(err.message || "Unable to connect to server");
+      setError(err.response?.data?.message || "Login failed");
     }
   };
 
@@ -124,3 +120,5 @@ const Login = () => {
 };
 
 export default Login;
+// src/pages/Auth/Login.jsx
+

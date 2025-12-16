@@ -1,8 +1,8 @@
-// src/views/Blogs.jsx
+// src/views/BlogManager.jsx
 import React, { useState } from 'react';
 import BlogModal from '../modals/BlogModal';
 
-const Blogs = () => {
+const BlogManager = () => {
   const [showModal, setShowModal] = useState(false);
 
   const blogPosts = [
@@ -69,4 +69,4 @@ const Blogs = () => {
   );
 };
 
-export default Blogs;
+export default BlogManager;
