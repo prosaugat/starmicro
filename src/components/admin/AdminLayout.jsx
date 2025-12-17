@@ -1,27 +1,34 @@
-import React, { useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+// src/layouts/AdminLayout.jsx (or wherever it's located)
+import React, { useState, useEffect } from 'react';
+import { Outlet } from 'react-router-dom';
 import Sidebar from './sidebar/Sidebar';
 import Header from './header/Header';
 
 const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const navigate = useNavigate();
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 992);
 
-  const toggleSidebar = () => setSidebarOpen(prev => !prev);
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 992) {
+        setSidebarOpen(false); // auto-close on desktop resize
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const toggleSidebar = () => setSidebarOpen((prev) => !prev);
 
   return (
     <div className="d-flex min-vh-100 bg-light">
-      {/* FIXED PROP NAME: toggleSidebar instead of onToggle */}
-      <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
+      <Sidebar isOpen={sidebarOpen || isDesktop} toggleSidebar={toggleSidebar} isDesktop={isDesktop} />
       <div
         className="flex-grow-1 d-flex flex-column"
-        style={{ marginLeft: window.innerWidth >= 992 ? '250px' : '0' }}
+        style={{ marginLeft: isDesktop ? '250px' : '0' }}
       >
-        <Header 
-          userName="Super Admin" 
-          onMenuToggle={toggleSidebar} 
-        />
-        <main className="flex-grow-1 p-4">
+        <Header userName="Super Admin" onMenuToggle={toggleSidebar} />
+        <main className="flex-grow-1">
           <Outlet />
         </main>
       </div>

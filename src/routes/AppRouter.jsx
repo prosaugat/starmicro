@@ -1,5 +1,5 @@
 // AppRouter.jsx
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate,useNavigate } from "react-router-dom";
 import Home from "../pages/Home";
 import About from "../pages/about/About";
 import Products from "../pages/products/Products";
@@ -27,13 +27,43 @@ import SiteMap from "../pages/sitemaps/Sitemap";
 import Branches from "../pages/branches/branches";
 import Team from "../components/teams/Team";
 import Login from "../pages/Auth/Login";
-
-
 const RequireAuth = ({ children }) => {
-  const token = localStorage.getItem("adminToken"); // or check cookies/context
+  const navigate = useNavigate();
 
-  if (!token) {
+  const tokensRaw = localStorage.getItem("adminTokens");
+  
+  if (!tokensRaw) {
     return <Navigate to="/admin/login" replace />;
+  }
+
+  try {
+    const tokens = JSON.parse(tokensRaw);
+    const { accessToken } = tokens;
+
+    if (!accessToken) {
+      throw new Error("No access token");
+    }
+
+    // Decode token (UNSIGNED — only for reading payload)
+    const decoded = jwtDecode(accessToken);
+    
+    // Check if expired
+    const currentTime = Date.now() / 1000;
+    if (decoded.exp < currentTime) {
+      throw new Error("Token expired");
+    }
+
+    // Optional: check issuer if you want extra safety
+    // if (decoded.iss !== 'microinsurance-auth') throw new Error("Invalid issuer");
+
+  } catch (e) {
+    console.warn("Auth check failed:", e.message);
+    localStorage.removeItem("adminTokens");
+    
+    // Also clear in-memory token (from api.js)
+    // We can trigger a global logout, but at minimum:
+    navigate("/admin/login", { replace: true });
+    return null; // or loading spinner
   }
 
   return children ? children : <Outlet />;
@@ -119,5 +149,6 @@ import BlogManager from "../components/admin/views/BlogManager";
 import DownloadManager from "../components/admin/views/DownloadManager";
 import UserManager from "../components/admin/views/UserManager";
 import BlogDetail from "../components/blogs/BlogDetail";
+import { jwtDecode } from "jwt-decode";
 
 export default AppRouter;

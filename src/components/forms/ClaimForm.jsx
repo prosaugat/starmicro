@@ -1,6 +1,7 @@
 // src/components/ClaimForm.jsx
 
 import React, { useState } from 'react';
+import api from '../../services/api';
 
 const ClaimForm = () => {
   const [formData, setFormData] = useState({
@@ -13,6 +14,8 @@ const ClaimForm = () => {
     descriptionofloss: '',
     placeofincident: '',
   });
+  const [document, setDocument] = useState(null);
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -22,15 +25,50 @@ const ClaimForm = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.policynumber || !formData.insuredname || !formData.phonenumber || !formData.datetimeofincident) {
-      alert('Please fill in all required fields (Policy Number, Name of Insured, Contact Number, Date/Time of Incident).');
-      return;
-    }
-    console.log('Claim Form Data:', formData);
-    alert('Your claim has been submitted successfully!');
-  };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (!formData.policynumber || !formData.insuredname || !formData.phonenumber || !formData.datetimeofincident) {
+    alert("Please fill all required fields.");
+    return;
+  }
+
+  const data = new FormData();
+
+  Object.entries(formData).forEach(([key, value]) => {
+    data.append(key, value);
+  });
+
+  if (document) {
+    data.append("document", document);
+  }
+
+  try {
+    await api.post("/claim", data, {
+      headers: {
+        "Content-Type": "multipart/form-data"
+      }
+    });
+
+    alert("Your claim has been submitted successfully!");
+
+    setFormData({
+      policynumber: "",
+      insuredname: "",
+      phonenumber: "",
+      email: "",
+      typeofinsurance: "",
+      datetimeofincident: "",
+      descriptionofloss: "",
+      placeofincident: "",
+    });
+    setDocument(null);
+  } catch (error) {
+    console.error(error);
+    alert("Failed to submit claim. Please try again.");
+  }
+};
+
 
   return (
     <form onSubmit={handleSubmit} className="claim-form">
@@ -124,6 +162,23 @@ const ClaimForm = () => {
           </select>
         </div>
 
+        {/* Claim Document Upload */}
+        <div className="col-12">
+          <label htmlFor="document" className="form-label fs-body mb-sm">
+            Upload Supporting Document (PDF)
+          </label>
+          <input
+            type="file"
+            className="form-control claim-form__input fs-body"
+            id="document"
+            accept=".pdf"
+            onChange={(e) => setDocument(e.target.files[0])}
+          />
+          <small className="text-muted">
+            Max size: 5MB.
+          </small>
+        </div>
+
         {/* Date and Time of Incident */}
         <div className="col-md-6">
           <label htmlFor="datetimeofincident" className="form-label fs-body mb-sm">
@@ -172,6 +227,7 @@ const ClaimForm = () => {
             placeholder="Describe the incident, nature of loss/damage..."
           ></textarea>
         </div>
+
 
         {/* Submit Button */}
         <div className="col-12">

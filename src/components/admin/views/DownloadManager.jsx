@@ -11,7 +11,7 @@ const DownloadManager = () => {
 
   const fetchFiles = async () => {
     try {
-      const res = await api.get("/download/list");
+      const res = await api.get("/download");
       setFiles(res.data);
     } catch (err) {
       console.error("Fetch error:", err);

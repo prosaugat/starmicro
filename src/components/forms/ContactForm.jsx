@@ -1,5 +1,6 @@
 // src/components/ContactForm.jsx
 import React, { useState } from 'react';
+import api from '../../services/api';
 
 const ContactForm = ({ compact = false, tall = false }) => {
   const [formData, setFormData] = useState({
@@ -17,27 +18,35 @@ const ContactForm = ({ compact = false, tall = false }) => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const fullName = `${formData.firstName} ${formData.lastName}`.trim();
-    const submissionData = {
-      ...formData,
-      fullName
+
+    const payload = {
+      first_name: formData.firstName,
+      last_name: formData.lastName,
+      email: formData.email,
+      contact_number: formData.phone,
+      message: formData.message
     };
 
-    console.log('Form submitted:', submissionData);
-    
-    setFormData({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      message: ''
-    });
-    
-    alert('Message sent successfully!');
+    try {
+      await api.post("/message", payload);
+
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        message: ""
+      });
+
+      alert("Message sent successfully!");
+    } catch (error) {
+      console.error(error);
+      alert("Failed to send message. Please try again.");
+    }
   };
+
 
   // Dynamic styling based on compact mode
   const formClasses = compact
