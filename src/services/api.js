@@ -5,7 +5,7 @@ let authTokens = null;
 
 const api = axios.create({
   baseURL: "/api",
-  timeout: 10000,
+  timeout: 5000,
   headers: {
     "Content-Type": "application/json"
   }
@@ -77,6 +77,7 @@ if (typeof window !== "undefined") {
 // 🆕 Dashboard APIs
 export const getDashboardStats = () => api.get("/dashboard/stats").then(res => res.data);
 export const getRecentActivity = () => api.get("/dashboard/activity").then(res => res.data);
+export const getEmailActivity = () => api.get("/dashboard/email-activity").then(res => res.data);
 export const getCurrentUser = () => api.get("/auth/me").then(res => res.data);
 
 export default api;

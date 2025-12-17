@@ -18,34 +18,49 @@ const ContactForm = ({ compact = false, tall = false }) => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const payload = {
-      first_name: formData.firstName,
-      last_name: formData.lastName,
-      email: formData.email,
-      contact_number: formData.phone,
-      message: formData.message
-    };
-
-    try {
-      await api.post("/message", payload);
-
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        message: ""
-      });
-
-      alert("Message sent successfully!");
-    } catch (error) {
-      console.error(error);
-      alert("Failed to send message. Please try again.");
-    }
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+  
+  const payload = {
+    first_name: formData.firstName,
+    last_name: formData.lastName,
+    email: formData.email,
+    contact_number: formData.phone,
+    message: formData.message
   };
+
+  try {
+    const response = await api.post("/message", payload);
+    const messageId = response.data.id;
+    
+    setFormData({
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      message: ""
+    });
+
+    // Optional: Show email status to user after 5 seconds
+    setTimeout(async () => {
+      try {
+        const statusResponse = await api.get(`/email-status/${messageId}`);
+        if (statusResponse.email_status === 'failed') {
+          alert("We've received your message but encountered an issue sending the notification email. Our team will still respond to you!");
+        }
+      } catch (err) {
+        // Don't show error to user - just log it
+        console.log("Could not check email status");
+      }
+    }, 5000);
+
+    alert("Message sent successfully!");
+
+  } catch (error) {
+    console.error(error);
+    console.log("Failed to send message. Please try again.");
+  }
+};
 
 
   // Dynamic styling based on compact mode
@@ -205,7 +220,7 @@ const ContactForm = ({ compact = false, tall = false }) => {
         </button>
       </form>
 
-      <style jsx>{`
+      <style>{`
         .submit-button {
           transform: translateY(0);
         }

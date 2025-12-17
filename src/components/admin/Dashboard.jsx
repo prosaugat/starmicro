@@ -1,7 +1,7 @@
 // src/views/Dashboard.jsx
 import React, { useState, useEffect } from 'react';
 import Footer from './footer/Footer';
-import { getDashboardStats, getRecentActivity } from '../../services/api';
+import { getDashboardStats, getEmailActivity, getRecentActivity } from '../../services/api';
 
 const Dashboard = () => {
   const [stats, setStats] = useState({
@@ -11,17 +11,20 @@ const Dashboard = () => {
     activePopups: 0,
   });
   const [activity, setActivity] = useState([]);
+  const [emailActivity, setEmailActivity] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [statsRes, activityRes] = await Promise.all([
+        const [statsRes, activityRes,emailRes] = await Promise.all([
           getDashboardStats(),
-          getRecentActivity()
+          getRecentActivity(),
+          getEmailActivity()
         ]);
         setStats(statsRes);
         setActivity(activityRes);
+        setEmailActivity(emailRes);
       } catch (err) {
         console.error('Dashboard fetch error:', err);
       } finally {
@@ -101,6 +104,27 @@ const Dashboard = () => {
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="card shadow-sm flex-grow-1 mb-4">
+        <div className="card-header bg-white">
+          <h5 className="mb-0">Recent Email Activity</h5>
+        </div>
+        <ul className="list-group list-group-flush">
+          {emailActivity.length > 0 ? (
+            emailActivity.map((item) => (
+              <li className="list-group-item d-flex justify-content-between align-items-start" key={item.id}>
+                <div className="d-flex align-items-start gap-2">
+                  <i className={`fas ${getTypeIcon(item.type)} mt-1`}></i>
+                  <span>{item.msg}</span>
+                </div>
+                <small className="text-muted">{item.time}</small>
+              </li>
+            ))
+          ) : (
+            <li className="list-group-item text-center text-muted">No new  Emails</li>
+          )}
+        </ul>
       </div>
 
       <div className="card shadow-sm flex-grow-1 mb-4">
