@@ -45,11 +45,7 @@ const ClaimForm = () => {
   }
 
   try {
-    await api.post("/claim", data, {
-      headers: {
-        "Content-Type": "multipart/form-data"
-      }
-    });
+    await api.post("/claim", data);
 
     alert("Your claim has been submitted successfully!");
 

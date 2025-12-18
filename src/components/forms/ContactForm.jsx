@@ -54,7 +54,7 @@ const ContactForm = ({ compact = false, tall = false }) => {
       }
     }, 5000);
 
-    alert("Message sent successfully!");
+    console.log("Message sent successfully!");
 
   } catch (error) {
     console.error(error);

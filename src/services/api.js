@@ -5,10 +5,8 @@ let authTokens = null;
 
 const api = axios.create({
   baseURL: "/api",
-  timeout: 5000,
-  headers: {
-    "Content-Type": "application/json"
-  }
+  timeout: 15000,
+ 
 });
 
 // Request interceptor: attach token

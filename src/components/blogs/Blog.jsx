@@ -3,80 +3,17 @@ import { useState, useEffect } from "react";
 import HeroSection from "../../components/heros/HeroSection";
 import api from "../../services/api";
 import { Link } from "react-router-dom";
+import { getMediaUrl } from "../../utils/urls";
 
 const Blog = () => {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const postsPerPage = 6;
 
-  // Fetch blog data from API
-  useEffect(() => {
-    api.get("/blog")
-      .then((res) => {
-        // Format each blog post
-        const formattedBlogs = res.data.map((blog) => {
-          // Use updated_at if available and newer, else created_at
-          const displayDate = new Date(blog.updated_at || blog.created_at);
-          
-          return {
-            ...blog,
-            category: blog.category || "News",
-            date: displayDate.toISOString(),
-            featured: blog.featured || false,
-            tags: blog.tags || ["insurance", "updates"],
-            // Add formatted date string for display
-            formattedDate: formatDate(displayDate),
-          };
-        });
-
-        // Sort by date (newest first)
-        formattedBlogs.sort((a, b) => 
-          new Date(b.date) - new Date(a.date)
-        );
-
-        setBlogs(formattedBlogs);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error("Error fetching blogs:", err);
-        setError("Failed to load blog posts. Please try again later.");
-        setLoading(false);
-      });
-  }, []);
-
-  // Get categories from blog data
-  const categories = ["All", ...new Set(blogs.map((blog) => blog.category))];
-
-  // Filter and search blogs
-  const filteredBlogs = blogs.filter((blog) => {
-    const matchesCategory =
-      selectedCategory === "All" || blog.category === selectedCategory;
-    const matchesSearch = searchTerm
-      ? blog.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        blog.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        blog.category.toLowerCase().includes(searchTerm.toLowerCase())
-      : true;
-    return matchesCategory && matchesSearch;
-  });
-
-  // Get featured posts (first 2 published)
-  const featuredPosts = filteredBlogs
-    .filter((post) => post.featured)
-    .slice(0, 2);
-
-  // Pagination
-  const indexOfLastPost = currentPage * postsPerPage;
-  const indexOfFirstPost = indexOfLastPost - postsPerPage;
-  const currentPosts = filteredBlogs.slice(indexOfFirstPost, indexOfLastPost);
-  const totalPages = Math.ceil(filteredBlogs.length / postsPerPage);
-
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
-
-  // Format date as "DD MMM YYYY | Day"
+  // Format date helper
   const formatDate = (date) => {
     const options = { day: '2-digit', month: 'short', year: 'numeric' };
     const dateString = date.toLocaleDateString('en-US', options);
@@ -84,11 +21,81 @@ const Blog = () => {
     return `${dateString} | ${dayName}`;
   };
 
+  // Fetch blog data
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const res = await api.get("/blog");
+        const formattedBlogs = res.data.map((blog) => {
+          const displayDate = new Date(blog.updated_at || blog.created_at);
+          return {
+            ...blog,
+            category: blog.category || "News",
+            date: displayDate.toISOString(),
+            featured: blog.featured || false,
+            tags: blog.tags || [],
+            formattedDate: formatDate(displayDate),
+          };
+        });
+
+        // Sort by newest first
+        formattedBlogs.sort((a, b) => new Date(b.date) - new Date(a.date));
+        setBlogs(formattedBlogs);
+      } catch (err) {
+        console.error("Error fetching blogs:", err);
+        setError("Failed to load blog posts. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBlogs();
+  }, []);
+
+  // Get unique categories
+  const categories = ["All", ...new Set(blogs.map((blog) => blog.category))];
+
+  // Filter by category only (search removed)
+  const filteredBlogs = blogs.filter(
+    (blog) => selectedCategory === "All" || blog.category === selectedCategory
+  );
+
+  // Pagination logic
+  const indexOfLastPost = currentPage * postsPerPage;
+  const indexOfFirstPost = indexOfLastPost - postsPerPage;
+  const currentPosts = filteredBlogs.slice(indexOfFirstPost, indexOfLastPost);
+  const totalPages = Math.ceil(filteredBlogs.length / postsPerPage);
+
+  const paginate = (pageNumber) => setCurrentPage(pageNumber);
+
+  // Show loading spinner while fetching
   if (loading) {
     return (
       <div className="min-vh-100 d-flex align-items-center justify-content-center">
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
+        <div className="text-center">
+          <div className="spinner-border text-primary mb-3" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="text-muted">Loading latest articles...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error message if fetch failed
+  if (error) {
+    return (
+      <div className="min-vh-100 d-flex align-items-center justify-content-center">
+        <div className="text-center p-4">
+          <i className="fas fa-exclamation-triangle text-warning fs-1 mb-3"></i>
+          <h4 className="text-danger">Oops! Something went wrong</h4>
+          <p className="text-muted">{error}</p>
+          <button
+            className="btn btn-primary mt-3"
+            onClick={() => window.location.reload()}
+          >
+            Try Again
+          </button>
         </div>
       </div>
     );
@@ -103,162 +110,103 @@ const Blog = () => {
                 and product updates from Star Micro Insurance."
       />
 
-      {/* Featured Posts Section */}
-      {featuredPosts.length > 0 && (
+      {/* Featured Posts */}
+      {filteredBlogs.filter(post => post.featured).length > 0 && (
         <section className="py-5 bg-light-subtle">
           <div className="container">
             <div className="d-flex align-items-center justify-content-between mb-4">
               <h2 className="fw-bold fs-2">Featured Stories</h2>
-              <a
-                href="/blog"
-                className="link-primary text-decoration-none fw-medium"
-              >
+              <Link to="/blog" className="link-primary text-decoration-none fw-medium">
                 View All <i className="fas fa-arrow-right ms-1"></i>
-              </a>
+              </Link>
             </div>
             <div className="row g-4">
-              {featuredPosts.map((post) => (
-                <div key={post.id} className="col-lg-6">
-                  <div
-                    className="card border-0 rounded-4 overflow-hidden h-100 shadow-sm"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)",
-                      transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-5px)";
-                      e.currentTarget.style.boxShadow =
-                        "0 10px 25px rgba(0,0,0,0.1)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "none";
-                      e.currentTarget.style.boxShadow =
-                        "0 2px 10px rgba(0,0,0,0.05)";
-                    }}
-                  >
-                    <div className="row g-0">
-                      <div className="col-md-5">
-                        <div
-                          className="position-relative"
-                          style={{ height: "200px" }}
-                        >
-                          <img
-                            src={
-                              post.featured_image
-                                ? `http://localhost:5000${post.featured_image}`
-                                : "https://via.placeholder.com/400x250?text=Blog+Image"
-                            }
-                            alt={post.title}
-                            className="w-100 h-100 object-fit-cover"
-                          />
-                          <div className="position-absolute top-0 start-0 bg-warning text-dark px-2 py-1 fs-small fw-medium">
-                            {post.category}
+              {filteredBlogs
+                .filter(post => post.featured)
+                .slice(0, 2)
+                .map((post) => (
+                  <div key={post.id} className="col-lg-6">
+                    <div className="card border-0 rounded-4 overflow-hidden h-100 shadow-sm"
+                      style={{ background: "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)" }}>
+                      <div className="row g-0">
+                        <div className="col-md-5">
+                          <div className="position-relative" style={{ height: "200px" }}>
+                            <img
+                              src={post.featured_image ? getMediaUrl(post.featured_image) : "https://via.placeholder.com/400x250?text=Blog+Image"}
+                              alt={post.title}
+                              className="w-100 h-100 object-fit-cover"
+                            />
+                            <div className="position-absolute top-0 start-0 bg-warning text-dark px-2 py-1 fs-small fw-medium">
+                              {post.category}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                      <div className="col-md-7">
-                        <div className="card-body d-flex flex-column p-4">
-                          <div className="d-flex align-items-center mb-3">
-                            
-                            
-                          </div>
-                          <h3 className="card-title fs-4 fw-bold mb-2">
-                            <Link
-                              to={`/blog/${post.slug}`}
-                              className="text-decoration-none text-dark"
-                            >
-                              {post.title}
-                            </Link>
-                          </h3>
-                          <p className="card-text text-muted mb-3">
-                            {post.excerpt}
-                          </p>
-                          <span className="badge bg-light text-dark border">
+                        <div className="col-md-7">
+                          <div className="card-body d-flex flex-column p-4">
+                            <h3 className="card-title fs-4 fw-bold mb-2">
+                              <Link to={`/blog/${post.slug}`} className="text-decoration-none text-dark">
+                                {post.title}
+                              </Link>
+                            </h3>
+                            <p className="card-text text-muted mb-3">{post.excerpt}</p>
+                            <span className="badge bg-light text-dark border">
                               {post.formattedDate}
-                            </span>                          
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* Blog Content Section */}
+      {/* Main Blog Section */}
       <section className="py-5">
         <div className="container">
           <div className="row g-5">
-            {/* Blog Posts */}
             <div className="col-lg-8">
-              {/* Search and Filter */}
-              <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-                <div className="d-flex flex-wrap gap-2">
-                  {categories.map((category) => (
-                    <button
-                      key={category}
-                      className={`btn ${selectedCategory === category
-                          ? "btn-primary"
-                          : "btn-outline-primary"
-                        }`}
-                      onClick={() => setSelectedCategory(category)}
-                    >
-                      {category}
-                    </button>
-                  ))}
-                </div>
-                <div className="position-relative" style={{ width: "250px" }}>
-                  <input
-                    type="text"
-                    className="form-control ps-4"
-                    placeholder="Search articles..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                  />
-                  <i className="fas fa-search position-absolute top-50 start-3 translate-middle-y text-muted"></i>
-                </div>
+              {/* Category Filter Only */}
+              <div className="d-flex flex-wrap gap-2 mb-4">
+                {categories.map((category) => (
+                  <button
+                    key={category}
+                    className={`btn ${selectedCategory === category ? "btn-primary" : "btn-outline-primary"}`}
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      setCurrentPage(1); // Reset to page 1 on filter change
+                    }}
+                  >
+                    {category}
+                  </button>
+                ))}
               </div>
 
-              {/* Blog Posts Grid */}
+              {/* Blog Posts */}
               <div className="vstack gap-4">
                 {currentPosts.length > 0 ? (
                   currentPosts.map((post) => (
                     <div
                       key={post.id}
                       className="card border-0 shadow-sm rounded-4 overflow-hidden position-relative"
-                      style={{
-                        transition: "all 0.3s ease",
-                        cursor: "pointer",
-                      }}
-                      onClick={() =>
-                        (window.location.href = `/blog/${post.slug}`)
-                      }
+                      style={{ cursor: "pointer", transition: "all 0.3s ease" }}
+                      onClick={() => (window.location.href = `/blog/${post.slug}`)}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.transform = "translateY(-2px)";
-                        e.currentTarget.style.boxShadow =
-                          "0 5px 15px rgba(0,0,0,0.1)";
+                        e.currentTarget.style.boxShadow = "0 5px 15px rgba(0,0,0,0.1)";
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.transform = "none";
-                        e.currentTarget.style.boxShadow =
-                          "0 2px 8px rgba(0,0,0,0.08)";
+                        e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.08)";
                       }}
                     >
                       <div className="row g-0">
                         <div className="col-md-4">
-                          <div
-                            className="position-relative overflow-hidden"
-                            style={{ height: "200px" }}
-                          >
+                          <div className="position-relative overflow-hidden" style={{ height: "200px" }}>
                             <img
-                              src={
-                                post.featured_image
-                                  ? `http://localhost:5000${post.featured_image}`
-                                  : "https://via.placeholder.com/400x250?text=Blog+Image"
-                              }
+                              src={post.featured_image ? getMediaUrl(post.featured_image) : "https://via.placeholder.com/400x250?text=Blog+Image"}
                               alt={post.title}
                               className="w-100 h-100 object-fit-cover"
                             />
@@ -269,18 +217,11 @@ const Blog = () => {
                         </div>
                         <div className="col-md-8">
                           <div className="card-body p-4">
-                            <div className="d-flex align-items-center mb-2">                           
-                            </div>
-                            <h3 className="card-title fs-4 fw-bold mb-2">
-                              {post.title}
-                            </h3>
-                            <p className="card-text text-muted mb-3">
-                              {post.excerpt}
-                            </p>
-                             <span className="badge bg-light text-dark border">
-                                {post.formattedDate}
-                              </span>
-                            
+                            <h3 className="card-title fs-4 fw-bold mb-2">{post.title}</h3>
+                            <p className="card-text text-muted mb-3">{post.excerpt}</p>
+                            <span className="badge bg-light text-dark border">
+                              {post.formattedDate}
+                            </span>
                             <div className="position-absolute bottom-0 end-0 p-3">
                               <i className="fas fa-arrow-right text-primary fs-4"></i>
                             </div>
@@ -294,25 +235,22 @@ const Blog = () => {
                     <i className="fas fa-newspaper fs-1 text-muted mb-3 d-block"></i>
                     <h4 className="text-muted">No articles found</h4>
                     <p className="text-muted">
-                      Try adjusting your search or filter criteria
+                      Try selecting a different category
                     </p>
                   </div>
                 )}
               </div>
 
               {/* Pagination */}
-              {filteredBlogs.length > postsPerPage && (
+              {totalPages > 1 && (
                 <div className="d-flex justify-content-center mt-5">
-                  <nav aria-label="Blog posts pagination">
-                    <ul className="pagination pagination-lg">
-                      <li
-                        className={`page-item ${currentPage === 1 ? "disabled" : ""
-                          }`}
-                      >
+                  <nav aria-label="Blog pagination">
+                    <ul className="pagination">
+                      <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
                         <button
                           className="page-link"
                           onClick={() => paginate(currentPage - 1)}
-                          aria-disabled={currentPage === 1}
+                          disabled={currentPage === 1}
                         >
                           <i className="fas fa-chevron-left"></i>
                         </button>
@@ -320,8 +258,7 @@ const Blog = () => {
                       {Array.from({ length: totalPages }, (_, i) => (
                         <li
                           key={i + 1}
-                          className={`page-item ${currentPage === i + 1 ? "active" : ""
-                            }`}
+                          className={`page-item ${currentPage === i + 1 ? "active" : ""}`}
                         >
                           <button
                             className="page-link"
@@ -331,14 +268,11 @@ const Blog = () => {
                           </button>
                         </li>
                       ))}
-                      <li
-                        className={`page-item ${currentPage === totalPages ? "disabled" : ""
-                          }`}
-                      >
+                      <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
                         <button
                           className="page-link"
                           onClick={() => paginate(currentPage + 1)}
-                          aria-disabled={currentPage === totalPages}
+                          disabled={currentPage === totalPages}
                         >
                           <i className="fas fa-chevron-right"></i>
                         </button>
@@ -352,13 +286,8 @@ const Blog = () => {
         </div>
       </section>
 
-      {/* Call to Action Section */}
-      <section
-        className="py-5 text-white"
-        style={{
-          background: "#e6a600",
-        }}
-      >
+      {/* CTA Section */}
+      <section className="py-5 text-white" style={{ background: "#e6a600" }}>
         <div className="container">
           <div className="row align-items-center justify-content-between">
             <div className="col-lg-7 mb-4 mb-lg-0">
@@ -373,7 +302,7 @@ const Blog = () => {
             <div className="col-lg-4 text-lg-end">
               <a
                 href="/contact"
-                className="btn btn-light btn-lg rounded-pill px-4 py-3 fw-bold fs-5"
+                className="btn btn-light btn-lg rounded-pill px-4 py-3 fw-bold"
                 style={{ boxShadow: "0 4px 15px rgba(0,0,0,0.2)" }}
               >
                 Contact Our Team

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import api from "../../../services/api";
 import PopupModal from "../modals/PopupModal";
+import { getMediaUrl } from "../../../utils/urls";
 
 const PopupManager = () => {
   const [popups, setPopups] = useState([]);
@@ -152,7 +153,7 @@ const PopupManager = () => {
           <div className="border rounded bg-light d-flex align-items-center justify-content-center" style={{ height: "80vh" }}>
             {activePopup ? (
               <img
-                src={`http://localhost:5000${activePopup.image_url}`}
+                src={getMediaUrl(activePopup.image_url)}
                 alt={activePopup.title}
                 className="img-fluid"
                 onError={(e) => {

@@ -1,6 +1,7 @@
 // src/components/admin/modals/PopupModal.jsx
 import React, { useState, useEffect, useRef } from "react";
 import api from "../../../services/api";
+import { getMediaUrl } from "../../../utils/urls";
 
 const PopupModal = ({ show, onClose, popup, onSaved }) => {
   const [formData, setFormData] = useState({
@@ -125,7 +126,7 @@ const PopupModal = ({ show, onClose, popup, onSaved }) => {
                 {popup?.image_url && !file && (
                   <div className="mb-2">
                     <img
-                      src={`http://localhost:5000${popup.image_url}`}
+                      src={getMediaUrl(popup.image_url)}
                       alt="Current"
                       className="img-thumbnail"
                       style={{ maxHeight: "150px", width: "100%", objectFit: "cover" }}

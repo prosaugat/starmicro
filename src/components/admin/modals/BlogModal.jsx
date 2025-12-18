@@ -4,6 +4,7 @@ import ReactQuill from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
 import axios from "axios";
 import api from "../../../services/api";
+import { getMediaUrl } from "../../../utils/urls";
 
 const BlogModal = ({ show, onClose, post, onSaved }) => {
   const [formData, setFormData] = useState({
@@ -137,7 +138,6 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
         method,
         url,
         data,
-        headers: { "Content-Type": "multipart/form-data" },
       });
 
       setSuccess("Saved successfully!");
@@ -275,7 +275,7 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
                     {post?.featured_image && !formData.featured_image && (
                       <div className="mb-2">
                         <img
-                          src={`http://localhost:5000${post.featured_image}`}
+                          src={getMediaUrl(post.featured_image)}
                           alt="Current"
                           className="img-thumbnail"
                           style={{ width: "100%", maxHeight: "150px", objectFit: "cover" }}

@@ -6,6 +6,7 @@ import { getDashboardStats, getEmailActivity, getRecentActivity } from '../../se
 const Dashboard = () => {
   const [stats, setStats] = useState({
     totalClaims: 0,
+    totalMessages: 0,
     blogPosts: 0,
     downloads: 0,
     activePopups: 0,
@@ -42,6 +43,7 @@ const Dashboard = () => {
       color: 'bg-warning',
       subtitle: stats.totalClaims > 0 ? `${stats.totalClaims} submitted` : 'No claims yet',
     },
+   
     {
       title: 'Blog Posts',
       value: stats.blogPosts,
@@ -62,6 +64,13 @@ const Dashboard = () => {
       icon: 'fa-bell',
       color: 'bg-info',
       subtitle: stats.activePopups > 0 ? 'Currently live' : 'None active',
+    },
+     {
+      title: 'Total Messages Received',
+      value: stats.totalMessages,
+      icon: 'fa-message',
+      color: 'bg-warning',
+      subtitle: stats.totalMessages > 0 ? `${stats.totalMessages} submitted` : 'No claims yet',
     },
   ];
 

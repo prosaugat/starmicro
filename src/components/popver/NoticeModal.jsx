@@ -1,50 +1,27 @@
 // src/components/NoticeModal.jsx
 import React, { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import axios from "axios";
 import api from "../../services/api";
+import { getMediaUrl } from "../../utils/urls";
 
 const NoticeModal = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [popupData, setPopupData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [visiblePopup, setVisiblePopup] = useState(null);
+  const [validPopups, setValidPopups] = useState([]); // Only popups with working images
   const location = useLocation();
-  const hasShownModal = useRef(false);
+  const hasInitialized = useRef(false);
+  const currentIndex = useRef(0);
 
+  // Initialize once on homepage load
   useEffect(() => {
-    hasShownModal.current = false;
-  }, []);
-
-  useEffect(() => {
-    if (location.pathname === "/" && !hasShownModal.current) {
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 1500);
-      return () => clearTimeout(timer);
+    if (location.pathname === "/" && !hasInitialized.current) {
+      hasInitialized.current = true;
+      loadAndValidatePopups();
     }
   }, [location.pathname]);
 
+  // Handle body overflow when modal is open
   useEffect(() => {
-    if (isOpen) {
-      const fetchLatestPopup = async () => {
-        try {
-          const response = await api.get("/popup");
-          setPopupData(response.data);
-        } catch (err) {
-          console.error("Failed to fetch popup", err);
-          setError("Notice temporarily unavailable.");
-        } finally {
-          setLoading(false);
-        }
-      };
-
-      fetchLatestPopup();
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen) {
+    if (visiblePopup) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -52,44 +29,61 @@ const NoticeModal = () => {
     return () => {
       document.body.style.overflow = "auto";
     };
-  }, [isOpen]);
+  }, [visiblePopup]);
 
-  const handleClose = () => {
-    setIsOpen(false);
-    hasShownModal.current = true;
+  // Preload image and return true if successful
+  const preloadImage = (url) => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = url;
+    });
   };
 
-  if (!isOpen) return null;
+  // Fetch popups and preload images
+  const loadAndValidatePopups = async () => {
+    try {
+      const response = await api.get("/popup");
+      const popups = response.data;
 
-  if (loading) {
-    return (
-      <section className="roadblock-overlay" aria-live="polite">
-        <div className="roadblock-wrap">
-          <div className="roadblock__notice">
-            <p>Loading notice...</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
+      if (!Array.isArray(popups) || popups.length === 0) {
+        return; // Nothing to show
+      }
 
-  if (error) {
-    return (
-      <section className="roadblock-overlay" onClick={handleClose}>
-        <div className="roadblock-wrap" onClick={(e) => e.stopPropagation()}>
-          <div className="roadblock__notice">
-            <button onClick={handleClose} className="skip-ad" aria-label="Close">
-              <i className="fas fa-times"></i>
-            </button>
-            <p>{error}</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
+      // Validate each popup by preloading its image
+      const validated = [];
+      for (const popup of popups) {
+        if (!popup.image_url) continue;
+        const fullUrl = getMediaUrl(popup.image_url);
+        const loaded = await preloadImage(fullUrl);
+        if (loaded) {
+          validated.push({ ...popup, fullImageUrl: fullUrl });
+        }
+      }
 
-  // ✅ FIX: Convert is_active to number and compare
-  const shouldShowImage = Number(popupData?.is_active) === 1;
+      if (validated.length > 0) {
+        setValidPopups(validated);
+        currentIndex.current = 0;
+        setVisiblePopup(validated[0]);
+      }
+    } catch (err) {
+      console.warn("Failed to load popups:", err.message || err);
+      // Silently skip — no modal shown
+    }
+  };
+
+  const handleClose = () => {
+    const nextIndex = currentIndex.current + 1;
+    if (nextIndex < validPopups.length) {
+      currentIndex.current = nextIndex;
+      setVisiblePopup(validPopups[nextIndex]);
+    } else {
+      setVisiblePopup(null);
+    }
+  };
+
+  if (!visiblePopup) return null;
 
   return (
     <section
@@ -97,52 +91,24 @@ const NoticeModal = () => {
       onClick={handleClose}
       aria-modal="true"
       role="dialog"
-      aria-labelledby="modal-title"
     >
-      <div
-        className="roadblock-wrap"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="roadblock-wrap" onClick={(e) => e.stopPropagation()}>
         <div className="roadblock__notice">
           <button
             onClick={handleClose}
             className="skip-ad"
-            aria-label="Close Notice Modal"
+            aria-label="Close notice"
           >
             <i className="fas fa-times"></i>
           </button>
-
-          {/* Title */}
-          {/* <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
-            {popupData.title}
-          </h2> */}
-
-          {shouldShowImage ? (
-            <div className="desktop-view">
-              <img
-                src={`http://localhost:5000${popupData.image_url}`}
-                alt={popupData.title}
-                className="w-full object-contain"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src =
-                    "https://placehold.co/1200x800/gray/white?text=Notice+Unavailable";
-                }}
-              />
-            </div>
-          ) : (
-            <div
-              className="desktop-view"
-              style={{
-                padding: "20px",
-                textAlign: "center",
-                color: "#666",
-                fontSize: "16px",
-              }}
-            >
-              <p>Notice is currently hidden.</p>
-            </div>
-          )}
+          <div className="desktop-view">
+            <img
+              src={visiblePopup.fullImageUrl}
+              alt={visiblePopup.title || "Notice"}
+              className="w-full object-contain"
+              // Image already preloaded, so no onError needed
+            />
+          </div>
         </div>
       </div>
     </section>

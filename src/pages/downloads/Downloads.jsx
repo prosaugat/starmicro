@@ -1,6 +1,7 @@
 // src/pages/Downloads.jsx
 import React, { useState, useEffect } from "react";
 import './downloads.css';
+import { getMediaUrl } from "../../utils/urls";
 
 const Downloads = () => {
   const [downloads, setDownloads] = useState([]);
@@ -94,7 +95,7 @@ const Downloads = () => {
                   </div>
                 </div>
                 <a
-                  href={`http://localhost:5000${file.file_path}`}
+                  href={getMediaUrl(file.file_path)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline-orange d-flex align-items-center fs-body py-2 px-3"

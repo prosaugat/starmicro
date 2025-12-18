@@ -121,7 +121,7 @@ const GetInTouch = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .contact-section {
           min-height: 100vh;
           display: flex;

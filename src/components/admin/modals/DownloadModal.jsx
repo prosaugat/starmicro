@@ -1,6 +1,7 @@
 // src/components/admin/modals/DownloadModal.jsx
 import React, { useState, useEffect, useRef } from "react";
 import api from "../../../services/api";
+import { getMediaUrl } from "../../../utils/urls";
 
 const DownloadModal = ({ show, onClose, file, onSaved }) => {
   const [title, setTitle] = useState("");
@@ -94,7 +95,7 @@ const DownloadModal = ({ show, onClose, file, onSaved }) => {
                 {file?.file_path && !pdfFile && (
                   <div className="mb-2">
                     <a
-                      href={`http://localhost:5000${file.file_path}`}
+                      href={getMediaUrl(file.file_path)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-sm btn-outline-secondary"

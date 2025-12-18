@@ -6,6 +6,13 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+# --------------------------------------------------
+# Environment variables (VERY IMPORTANT)
+# Contains MySQL credentials, JWT secrets, API keys
+# --------------------------------------------------
+.env
+.env.local
+.env.*.local
 
 node_modules
 dist
