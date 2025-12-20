@@ -14,13 +14,14 @@ const GOVERNMENT_AVAILABLE_TYPES = [
     'goods_truck'
 ];
 
-const VehicleInsuranceForm = ({ formData, onInputChange, selectedVehicleType }) => {
+const VehicleInsuranceForm = ({ formData, onGovernmentToggle,onInputChange, selectedVehicleType }) => {
     const renderVehicleSpecificFields = () => {
         switch (selectedVehicleType) {
             case 'motorcycle':
             case 'electric_motorcycle':
             case 'private_car': // Add private_car here
             case 'taxi':
+            case 'tempo':
                 return (
                     <div className="col-md-6">
                         <InputField
@@ -83,21 +84,21 @@ const VehicleInsuranceForm = ({ formData, onInputChange, selectedVehicleType }) 
                     </div>
                 );
 
-            case 'tempo':
-                return (
-                    <div className="col-md-6">
-                        <InputField
-                            label="Passenger Carrying Capacity"
-                            name="passengerCarryingCapacity"
-                            value={formData.passengerCarryingCapacity}
-                            onChange={onInputChange}
-                            type="number"
-                            suffix="Persons"
-                            placeholder="10"
-                            required
-                        />
-                    </div>
-                );
+            // case 'tempo':
+            //     return (
+            //         <div className="col-md-6">
+            //             <InputField
+            //                 label="Passenger Carrying Capacity"
+            //                 name="passengerCarryingCapacity"
+            //                 value={formData.passengerCarryingCapacity}
+            //                 onChange={onInputChange}
+            //                 type="number"
+            //                 suffix="Persons"
+            //                 placeholder="10"
+            //                 required
+            //             />
+            //         </div>
+            //     );
 
             default:
                 return null;
@@ -105,7 +106,7 @@ const VehicleInsuranceForm = ({ formData, onInputChange, selectedVehicleType }) 
     };
 
     const renderPassengerFields = () => {
-        if (!['passenger_bus', 'taxi', 'tempo', 'goods_truck'].includes(selectedVehicleType)) {
+        if (!['passenger_bus', 'taxi', 'goods_truck'].includes(selectedVehicleType)) {
             return null;
         }
 
@@ -164,8 +165,9 @@ const VehicleInsuranceForm = ({ formData, onInputChange, selectedVehicleType }) 
         );
     };
     const renderSeatField = () => {
+        const seatVehicles = ['private_car', 'tempo'];
         // Only show for private cars
-        if (selectedVehicleType === 'private_car') {
+        if (seatVehicles.includes(selectedVehicleType)) {
             return (
                 <div className="col-md-6">
                     <InputField
@@ -225,7 +227,7 @@ const VehicleInsuranceForm = ({ formData, onInputChange, selectedVehicleType }) 
                                 id="isGovernmentVehicle"
                                 name="isGovernmentVehicle"
                                 checked={formData.isGovernmentVehicle || false}
-                                onChange={onInputChange}
+                                onChange={onGovernmentToggle}
                             />
                             <label className="form-check-label fw-medium" htmlFor="isGovernmentVehicle">
                                 Government Vehicle

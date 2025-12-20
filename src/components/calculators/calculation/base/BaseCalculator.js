@@ -44,6 +44,7 @@ export class BaseCalculator {
       electricmotorcycle: "electric_motorcycle",
       passengerbus: "passenger_bus",
       goodstruck: "goods_truck",
+      tempo: 'tempo'
     };
 
     const configType = typeMapping[vehicleType] || vehicleType;
@@ -202,7 +203,7 @@ export class BaseCalculator {
     let premium = odPremium;
 
     // Direct business discount
-    if (params.isDirectDiscount && this.rate.discounts?.direct) {
+    if (!this.isGovernment && params.isDirectDiscount && this.rate.discounts?.direct) {
       premium *= 1 - this.rate.discounts.direct;
     }
 
@@ -212,19 +213,18 @@ export class BaseCalculator {
     }
 
     // Private rent discount
-    if (params.isPrivateRent && this.rate.discounts?.privateRent) {
+    if (!this.isGovernment && params.isPrivateRent && this.rate.discounts?.privateRent) {
       premium *= 1 - this.rate.discounts.privateRent;
     }
 
     // Own goods carrying discount
-    if (params.isOwnGoodsCarrying && this.rate.discounts?.ownGoodsCarrying) {
+    if (!this.isGovernment && params.isOwnGoodsCarrying && this.rate.discounts?.ownGoodsCarrying) {
       premium *= 1 - this.rate.discounts.ownGoodsCarrying;
     }
 
     return premium;
   }
 
-  // src/components/calculators/BaseCalculator.js
   compute(params) {
     const {
       sumInsured = 0,
@@ -276,10 +276,10 @@ export class BaseCalculator {
       passengerCarryingCapacity,
     });
 
-    // Handle both object and number returns
     let odPremium = typeof odResult === "object" ? odResult.total : odResult;
     const odBreakdown = typeof odResult === "object" ? odResult.breakdown : {};
-    const odPremiumBeforeDiscounts = odPremium;
+    // Use basePremium for odPremiumBeforeDiscounts if available
+    const odPremiumBeforeDiscounts = odBreakdown.basePremium || odPremium;
 
     // Apply discounts and loadings IN CORRECT ORDER
     // Age loading is already applied in calculateOwnDamage for private cars
@@ -324,17 +324,30 @@ export class BaseCalculator {
     const towingCharge = isTowingRequired ? this.rate?.towingCharge || 200 : 0;
 
     // Calculate seat premium
+    // Calculate seat premium and breakdown
     let seatPremium = 0;
-    if (vehicleType === "privatecar") {
-      const actualTotalSeats = params.totalSeats || 5;
-      seatPremium = this.calculateSeatPremium
-        ? this.calculateSeatPremium({ totalSeats: actualTotalSeats })
-        : 0;
-    }
+    let seatBreakdown = null;
 
+    if (vehicleType === "privatecar" || vehicleType === "tempo") {
+      const actualTotalSeats = params.totalSeats || 5;
+      if (this.calculateSeatPremium) {
+        const driverRate = this.rate.seatPremium?.driver || 0;
+        const passengerRate = this.rate.seatPremium?.passenger || 0;
+        const driverPremium = 1 * driverRate;
+        const passengerCount = Math.max(0, actualTotalSeats - 1);
+        const passengerPremium = passengerCount * passengerRate;
+        seatPremium = driverPremium + passengerPremium;
+
+        seatBreakdown = {
+          driver: driverPremium,
+          passenger: passengerPremium,
+          passengerCount,
+          total: seatPremium,
+        };
+      }
+    }
     // Calculate totals
-    const subtotal =
-      odPremium + tpPremium + rsmtPremium + towingCharge + seatPremium;
+    const subtotal = odPremium + towingCharge + tpPremium + rsmtPremium  + seatPremium;
     const vat = applyVAT(subtotal);
     const stampDuty = 20;
     const totalPremium = subtotal + vat + stampDuty;
@@ -349,6 +362,7 @@ export class BaseCalculator {
       rsmtBreakdown: rsmtResult.breakdown,
       towingCharge: towingCharge.toFixed(2),
       seatPremium: seatPremium.toFixed(2),
+      seatBreakdown: seatBreakdown,
       subtotal: subtotal.toFixed(2),
       vat: vat.toFixed(2),
       stampDuty: stampDuty.toFixed(2),
@@ -364,6 +378,7 @@ export class BaseCalculator {
         isDirectDiscount: params.isDirectDiscount || false,
         isGovernment: this.isGovernment,
         vehicleType: vehicleType,
+        isPrivateRent: params.isPrivateRent || false,
       },
     };
   }

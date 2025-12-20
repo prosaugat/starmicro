@@ -3,13 +3,13 @@ export const NCD_OPTIONS = {
     { value: '0', label: 'No NCD' },
     { value: '1', label: '1 Year (15%)' },
     { value: '2', label: '2 Years (25%)' },
-    { value: '3', label: '3+ Years (35%)' }
+    { value: '3+', label: '3+ Years (35%)' }
   ],
   electric_motorcycle: [
     { value: '0', label: 'No NCD' },
     { value: '1', label: '1 Year (15%)' },
     { value: '2', label: '2 Years (25%)' },
-    { value: '3', label: '3+ Years (35%)' }
+    { value: '3+', label: '3+ Years (35%)' }
   ],
   private_car: [
     { value: '0', label: 'No NCD' },
@@ -17,19 +17,19 @@ export const NCD_OPTIONS = {
     { value: '2', label: '2 Years (30%)' },
     { value: '3', label: '3 Years (40%)' },
     { value: '4', label: '4 Years (45%)' },
-    { value: '5', label: '5+ Years (50%)' }
+    { value: '5+', label: '5+ Years (50%)' }
   ],
   taxi: [
     { value: '0', label: 'No NCD' },
     { value: '1', label: '1 Year (15%)' },
     { value: '2', label: '2 Years (25%)' },
-    { value: '3', label: '3+ Years (30%)' }
+    { value: '3+', label: '3+ Years (30%)' }
   ],
   tempo: [
     { value: '0', label: 'No NCD' },
     { value: '1', label: '1 Year (15%)' },
     { value: '2', label: '2 Years (25%)' },
-    { value: '3', label: '3+ Years (30%)' }
+    { value: '3+', label: '3+ Years (30%)' }
   ],
   electric_car: [
     { value: '0', label: 'No NCD' },
@@ -37,25 +37,25 @@ export const NCD_OPTIONS = {
     { value: '2', label: '2 Years (30%)' },
     { value: '3', label: '3 Years (40%)' },
     { value: '4', label: '4 Years (45%)' },
-    { value: '5', label: '5+ Years (50%)' }
+    { value: '5+', label: '5+ Years (50%)' }
   ],
   goods_truck: [
     { value: '0', label: 'No NCD' },
     { value: '1', label: '1 Year (15%)' },
     { value: '2', label: '2 Years (25%)' },
-    { value: '3', label: '3+ Years (30%)' }
+    { value: '3+', label: '3+ Years (30%)' }
   ],
   passenger_bus: [
     { value: '0', label: 'No NCD' },
     { value: '1', label: '1 Year (15%)' },
     { value: '2', label: '2 Years (25%)' },
-    { value: '3', label: '3+ Years (30%)' }
+    { value: '3+', label: '3+ Years (30%)' }
   ],
   tractor: [
     { value: '0', label: 'No NCD' },
     { value: '1', label: '1 Year (15%)' },
     { value: '2', label: '2 Years (25%)' },
-    { value: '3', label: '3+ Years (30%)' }
+    { value: '3+', label: '3+ Years (30%)' }
   ]
 };
 

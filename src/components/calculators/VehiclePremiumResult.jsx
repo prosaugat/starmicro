@@ -6,7 +6,7 @@ import PrivateCarBreakdown from './Result/PrivateCarBreakdown';
 const VehiclePremiumResult = ({ result }) => {
     const resultRef = useRef();
     const [showDetails, setShowDetails] = useState(false);
-    
+
     // Get vehicle type and government status from result
     const vehicleType = result.vehicleType || '';
     const isGovernment = result.isGovernment || false;
@@ -119,7 +119,7 @@ const VehiclePremiumResult = ({ result }) => {
                 <div className="border table-responsive rounded-3 p-3 mb-4">
                     <div className="d-flex justify-content-between align-items-center mt-4">
                         <h6 className="fw-bold mb-0">Calculation Breakdown</h6>
-                       
+
                     </div>
 
                     <table className="table table-bordered mb-4">
@@ -195,6 +195,21 @@ const VehiclePremiumResult = ({ result }) => {
                                             </td>
                                         </tr>
                                     )}
+                                    {/* private rent discount */}
+                                    {breakdown.isPrivateRent && (
+                                        <tr>
+                                            <td className="ps-4">Private Rent Disocunt</td>
+                                            <td className="text-end">
+                                                -Rs. {formatCurrency(
+                                                    parseFloat(result.odPremiumBeforeDiscounts) *
+                                                    (1+(breakdown.ageLoading || 0)) *
+                                                    (1 - breakdown.voluntaryExcessDiscount) *
+                                                    (1 - breakdown.ncdDiscount) *
+                                                    0.25
+                                                )}
+                                            </td>
+                                        </tr>
+                                    )}
 
                                     {/* Direct Business Discount */}
                                     {breakdown.isDirectDiscount && (
@@ -213,6 +228,7 @@ const VehiclePremiumResult = ({ result }) => {
                                             Rs. {formatCurrency(result.odPremium)}
                                         </td>
                                     </tr>
+                                   
 
                                     {/* Third Party Premium */}
                                     <tr>
@@ -279,15 +295,44 @@ const VehiclePremiumResult = ({ result }) => {
 
                                     {/* Seat Accident Covers */}
                                     {parseFloat(result.seatPremium) > 0 && (
-                                        <tr>
-                                            <td>Passenger Accident Covers</td>
-                                            <td className="text-end fw-bold">
-                                                Rs. {formatCurrency(result.seatPremium)}
-                                            </td>
-                                        </tr>
+                                        <>
+                                            {vehicleType === 'tempo' && result.seatBreakdown ? (
+                                                <>
+                                                    <tr>
+                                                        <td colSpan="2" className="fw-bold">Seat Accident Covers</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="ps-4">Driver</td>
+                                                        <td className="text-end">Rs. {formatCurrency(result.seatBreakdown.driver)}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="ps-4">
+                                                            Passenger (x{result.seatBreakdown.passengerCount})
+                                                        </td>
+                                                        <td className="text-end">
+                                                            Rs. {formatCurrency(result.seatBreakdown.passenger)}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="ps-4 fw-bold">Total Seat Premium</td>
+                                                        <td className="text-end fw-bold">
+                                                            Rs. {formatCurrency(result.seatBreakdown.total)}
+                                                        </td>
+                                                    </tr>
+                                                </>
+                                            ) : (
+                                                <tr>
+                                                    <td>Passenger Accident Covers</td>
+                                                    <td className="text-end fw-bold">
+                                                        Rs. {formatCurrency(result.seatPremium)}
+                                                    </td>
+                                                </tr>
+                                            )}
+                                        </>
                                     )}
 
-                                    {/* Towing Charge */}
+                                   
+                                      {/* Towing Charge */}
                                     {parseFloat(result.towingCharge) > 0 && (
                                         <tr>
                                             <td>Towing Charge</td>
@@ -296,6 +341,7 @@ const VehiclePremiumResult = ({ result }) => {
                                             </td>
                                         </tr>
                                     )}
+
 
                                     {/* Subtotal */}
                                     <tr>
@@ -326,7 +372,7 @@ const VehiclePremiumResult = ({ result }) => {
                     </table>
                 </div>
             )}
-            
+
             {/* Action Buttons - Always visible at bottom */}
             <div className="d-flex justify-content-end gap-2 mt-4 action-buttons">
                 <button

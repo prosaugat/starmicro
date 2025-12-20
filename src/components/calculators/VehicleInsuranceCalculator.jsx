@@ -12,7 +12,7 @@ const initialFormData = {
   ageOfVehicle: '',
   cubicCapacity: '',
   horsepower: '',
-  totalSeats: '5',
+  totalSeats: '',
   helperCount: '0',
   conductorCount: '0',
   voluntaryExcess: '0',
@@ -106,8 +106,23 @@ const VehicleInsuranceCalculator = () => {
   const handleVehicleSelect = (type) => {
     setSelectedVehicleType(type);
     setCalculatedResult(null);
-    setFormData(initialFormData);
+    setFormData(prev => ({
+      ...initialFormData,
+      isGovernmentVehicle: prev.isGovernmentVehicle
+    }));
   };
+
+   const handleGovernmentToggle = (e) => {
+   const isGovernment = e.target.checked;
+   setFormData(prev => ({
+     ...prev,
+     isGovernmentVehicle: isGovernment,
+     // Reset private-specific discounts when switching to government
+     isDirectDiscount: isGovernment ? false : prev.isDirectDiscount,
+     isPrivateRent: isGovernment ? false : prev.isPrivateRent,
+     isOwnGoodsCarrying: isGovernment ? false : prev.isOwnGoodsCarrying
+   }));
+ };
 
   return (
     <>
@@ -136,6 +151,7 @@ const VehicleInsuranceCalculator = () => {
                   formData={formData}
                   onInputChange={handleInputChange}
                   selectedVehicleType={selectedVehicleType}
+                  onGovernmentToggle={handleGovernmentToggle}
                 />
                 <div className="d-grid mt-4">
                   <button

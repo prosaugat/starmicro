@@ -132,7 +132,7 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
                 onChange={onChange}
               />
               <label className="form-check-label" htmlFor="isPrivateRent">
-                Not Used for Private Rent (25%)
+                 Private Rent (25%)
               </label>
             </div>
           )}

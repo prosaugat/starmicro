@@ -19,7 +19,7 @@ const PrivateCarBreakdown = ({ result, isGovernment }) => {
     breakdown: calcBreakdown,
     formData
   } = result;
-  
+
   const cubicCapacity = parseInt(formData.cubicCapacity) || 0;
   const ageOfVehicle = parseInt(formData.ageOfVehicle) || 0;
   const ncdYears = formData.ncdYears || '0';
@@ -43,10 +43,12 @@ const PrivateCarBreakdown = ({ result, isGovernment }) => {
   // Amount after age loading = odPremiumBeforeDiscounts
   const afterAgeLoading = parseFloat(odPremiumBeforeDiscounts);
 
-  // Amount after Voluntary Excess
-  const voluntaryExcessDiscountAmount = afterAgeLoading * (calcBreakdown.voluntaryExcessDiscount || 0);
-  const afterVoluntaryExcess = afterAgeLoading - voluntaryExcessDiscountAmount;
+  // Amount after CC Discount
+  const afterCCDiscount = parseFloat(odBreakdown.premiumAfterCCDiscount || afterAgeLoading);
 
+  // Amount after Voluntary Excess
+  const voluntaryExcessDiscountAmount = afterCCDiscount * (calcBreakdown.voluntaryExcessDiscount || 0);
+  const afterVoluntaryExcess = afterCCDiscount - voluntaryExcessDiscountAmount;
   // Amount after NCD
   const ncdDiscountAmount = afterVoluntaryExcess * (calcBreakdown.ncdDiscount || 0);
   const afterNCD = afterVoluntaryExcess - ncdDiscountAmount;
@@ -196,7 +198,7 @@ const PrivateCarBreakdown = ({ result, isGovernment }) => {
           {formatCurrency(tpPremiumBeforeNCD)}
         </td>
       </tr>
-      
+
       {calcBreakdown.ncdDiscount > 0 && (
         <>
           <tr>
@@ -213,7 +215,7 @@ const PrivateCarBreakdown = ({ result, isGovernment }) => {
           </tr>
         </>
       )}
-      
+
       {calcBreakdown.ncdDiscount === 0 && (
         <tr>
           <td className="ps-4 fw-bold">Final TP Premium</td>
