@@ -82,7 +82,9 @@ const VehicleInsuranceCalculator = () => {
         isGovernmentVehicle: formData.isGovernmentVehicle || false,
         rsmtCoverage: formData.rsmtCoverage || false,
         rsmtCoverageType: formData.rsmtCoverageType || 'vehicle',
-        passengerCount:parseInt(formData.passengerCount) ||0,
+        passengerCount: selectedVehicleType === 'passenger_bus' || selectedVehicleType === 'tempo'||selectedVehicleType === 'private_car' 
+    ? Math.max(0, (parseInt(formData.totalSeats) || 5) - 1) 
+    : parseInt(formData.passengerCount) || 0,
       };
 
       const result = calculatorService.calculate(

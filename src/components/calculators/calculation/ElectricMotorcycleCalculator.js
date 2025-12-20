@@ -1,6 +1,6 @@
 
+import { ElectricMotorcycleRates } from "../Rates/electricMotorcycle";
 import { BaseCalculator } from "./Base/BaseCalculator";
-import { ElectricMotorcycleRates } from "../Rates/electricMotorcycle.js";
 
 
 export class ElectricMotorcycleCalculator extends BaseCalculator {

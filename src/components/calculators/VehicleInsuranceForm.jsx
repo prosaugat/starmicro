@@ -68,21 +68,21 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                     </div>
                 );
 
-            case 'passenger_bus':
-                return (
-                    <div className="col-md-6">
-                        <InputField
-                            label="Passenger Carrying Capacity"
-                            name="passengerCarryingCapacity"
-                            value={formData.passengerCarryingCapacity}
-                            onChange={onInputChange}
-                            type="number"
-                            suffix="Persons"
-                            placeholder="20"
-                            required
-                        />
-                    </div>
-                );
+            // case 'passenger_bus':
+            //     return (
+            //         <div className="col-md-6">
+            //             <InputField
+            //                 label="Passenger Carrying Capacity"
+            //                 name="passengerCarryingCapacity"
+            //                 value={formData.passengerCarryingCapacity}
+            //                 onChange={onInputChange}
+            //                 type="number"
+            //                 suffix="Persons"
+            //                 placeholder="20"
+            //                 required
+            //             />
+            //         </div>
+            //     );
 
 
 
@@ -92,7 +92,7 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
     };
 
     const renderPassengerFields = () => {
-        if (!['passenger_bus', 'taxi', 'goods_truck'].includes(selectedVehicleType)) {
+        if (!['taxi', 'goods_truck'].includes(selectedVehicleType)) {
             return null;
         }
 
@@ -151,15 +151,14 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
         );
     };
     const renderSeatField = () => {
-        const seatVehicles = ['private_car', 'tempo'];
-        // Only show for private cars
+        const seatVehicles = ['private_car', 'tempo', 'passenger_bus'];
         if (seatVehicles.includes(selectedVehicleType)) {
             return (
                 <div className="col-md-6">
                     <InputField
                         label="Total Seats (including driver)"
                         name="totalSeats"
-                        value={formData.totalSeats || '5'} // Ensure it always has a string value
+                        value={formData.totalSeats} // Ensure it always has a string value
                         onChange={onInputChange}
                         type="number"
                         min="1"
@@ -232,14 +231,14 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                         <input
                             type="checkbox"
                             className="form-check-input"
-                            id="rsmtCoverageCheckbox" 
+                            id="rsmtCoverageCheckbox"
                             name="rsmtCoverage"
                             checked={formData.rsmtCoverage || false}
                             onChange={onInputChange}
                         />
                         <label
                             className="form-check-label fw-medium"
-                            htmlFor="rsmtCoverageCheckbox" 
+                            htmlFor="rsmtCoverageCheckbox"
                         >
                             Riot, Strike, Malicious Damage & Terrorism Coverage (RSMT)
                             <small className="d-block text-muted mt-1">
@@ -273,11 +272,12 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                             <InputField
                                 label="Number of Passengers"
                                 name="passengerCount"
-                                value={formData.passengerCount || ''}
-                                onChange={onInputChange}
+                                value={Math.max(0, (parseInt(formData.totalSeats) || 5) - 1)}
                                 type="number"
                                 placeholder="0"
                                 min="0"
+                                readOnly={true}
+                                disabled={true}
                             />
                         </div>
                     )}

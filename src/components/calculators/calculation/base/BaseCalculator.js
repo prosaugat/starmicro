@@ -126,7 +126,9 @@ export class BaseCalculator {
     const rsmtResult = this.calculateRSMT({
       sumInsured: params.sumInsured,
       driverCount: params.driverCount || 1,
-      passengerCount: params.passengerCount || 0,
+      passengerCount: params.passengerCount || 
+      (['private_car','tempo','passenger_bus'].includes(this.getVehicleType())?
+      Math.max(0,(params.totalSeats || 1)-1):0),
       helperCount: params.helperCount || 0,
       conductorCount: params.conductorCount || 0,
       isRSMTCoverage: params.rsmtCoverage || false,

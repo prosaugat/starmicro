@@ -23,7 +23,7 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
   const showPrivateRent = ['tempo', 'tractor', 'passenger_bus'].includes(vehicleType) && !formData.isGovernmentVehicle;
   
   // Own goods carrying discount for trucks and buses (non-government)
-  const showOwnGoodsCarrying = ['goods_truck', 'passenger_bus'].includes(vehicleType) && !formData.isGovernmentVehicle;
+  const showOwnGoodsCarrying = ['goods_truck'].includes(vehicleType) && !formData.isGovernmentVehicle;
   
   // Direct discount is not available for government vehicles
   const showDirectDiscount = !formData.isGovernmentVehicle;
@@ -148,7 +148,7 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
                 onChange={onChange}
               />
               <label className="form-check-label" htmlFor="isOwnGoodsCarrying">
-                Not Used for Own Goods Carrying (25%)
+                 Used for Own Goods Carrying (25%)
               </label>
             </div>
           )}
