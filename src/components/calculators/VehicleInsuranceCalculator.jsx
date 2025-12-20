@@ -81,7 +81,8 @@ const VehicleInsuranceCalculator = () => {
         voluntaryExcess: formData.voluntaryExcess || '0',
         isGovernmentVehicle: formData.isGovernmentVehicle || false,
         rsmtCoverage: formData.rsmtCoverage || false,
-        rsmtCoverageType: formData.rsmtCoverageType || 'vehicle'
+        rsmtCoverageType: formData.rsmtCoverageType || 'vehicle',
+        passengerCount:parseInt(formData.passengerCount) ||0,
       };
 
       const result = calculatorService.calculate(

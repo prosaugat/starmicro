@@ -14,7 +14,7 @@ const GOVERNMENT_AVAILABLE_TYPES = [
     'goods_truck'
 ];
 
-const VehicleInsuranceForm = ({ formData, onGovernmentToggle,onInputChange, selectedVehicleType }) => {
+const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, selectedVehicleType }) => {
     const renderVehicleSpecificFields = () => {
         switch (selectedVehicleType) {
             case 'motorcycle':
@@ -84,21 +84,7 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle,onInputChange, sele
                     </div>
                 );
 
-            // case 'tempo':
-            //     return (
-            //         <div className="col-md-6">
-            //             <InputField
-            //                 label="Passenger Carrying Capacity"
-            //                 name="passengerCarryingCapacity"
-            //                 value={formData.passengerCarryingCapacity}
-            //                 onChange={onInputChange}
-            //                 type="number"
-            //                 suffix="Persons"
-            //                 placeholder="10"
-            //                 required
-            //             />
-            //         </div>
-            //     );
+
 
             default:
                 return null;
@@ -246,13 +232,19 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle,onInputChange, sele
                         <input
                             type="checkbox"
                             className="form-check-input"
-                            id="rsmtCoverage"
+                            id="rsmtCoverageCheckbox" 
                             name="rsmtCoverage"
                             checked={formData.rsmtCoverage || false}
                             onChange={onInputChange}
                         />
-                        <label className="form-check-label fw-medium" htmlFor="rsmtCoverage">
+                        <label
+                            className="form-check-label fw-medium"
+                            htmlFor="rsmtCoverageCheckbox" 
+                        >
                             Riot, Strike, Malicious Damage & Terrorism Coverage (RSMT)
+                            <small className="d-block text-muted mt-1">
+                                Protects against losses due to riots, strikes, malicious acts, and terrorism
+                            </small>
                         </label>
                     </div>
                 </div>

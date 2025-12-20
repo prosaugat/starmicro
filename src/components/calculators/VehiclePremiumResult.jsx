@@ -1,7 +1,7 @@
-// src/components/calculators/VehiclePremiumResult.jsx
 import React, { useRef, useState } from 'react';
 import html2canvas from 'html2canvas';
-import PrivateCarBreakdown from './Result/PrivateCarBreakdown';
+import { BreakdownComponentRegistry, GenericBreakdown, } from './Result/GenericBreakdown';
+import { VehicleType } from '../models/VehicleType';
 
 const VehiclePremiumResult = ({ result }) => {
     const resultRef = useRef();
@@ -10,16 +10,19 @@ const VehiclePremiumResult = ({ result }) => {
     // Get vehicle type and government status from result
     const vehicleType = result.vehicleType || '';
     const isGovernment = result.isGovernment || false;
-    const isMotorcycle = vehicleType === 'motorcycle';
-    const breakdown = result.breakdown || {};
+    const isMotorcycle = vehicleType === VehicleType.motorcycle;
 
+    // Get the appropriate breakdown component with fallback
+    const BreakdownComponent = BreakdownComponentRegistry[vehicleType] || GenericBreakdown;
+
+    // Rest of component remains mostly the same, but replace the conditional rendering with:
+    <BreakdownComponent result={result} isGovernment={isGovernment} />
     const handlePrint = () => {
         window.print();
     };
 
     const handleDownloadJPEG = () => {
         const element = resultRef.current;
-
         if (!element) return;
 
         // Find the button container and hide it
@@ -78,15 +81,12 @@ const VehiclePremiumResult = ({ result }) => {
             {/* Total Premium Display */}
             <div className="border rounded-4 p-4 mb-4 shadow-sm text-center position-relative">
                 <div className="position-absolute top-0 start-0 w-100" style={{ height: '4px', background: 'linear-gradient(90deg, #ffc107, #fd7e14)' }}></div>
-
                 <h6 className="text-uppercase text-muted fw-semibold mb-2" style={{ fontSize: '0.9rem' }}>
                     Total Premium Payable
                 </h6>
-
                 <div className="fs-2 fw-bold text-dark mb-3">
                     Rs. {formatCurrency(result.totalPremium)}
                 </div>
-
                 <div className="d-flex justify-content-center">
                     <button
                         className="btn btn-sm rounded-pill px-4 py-2 fw-medium"
@@ -114,260 +114,15 @@ const VehiclePremiumResult = ({ result }) => {
                 </div>
             </div>
 
-            {/* Detailed Calculation Steps - For all vehicle types */}
+            {/* Detailed Calculation Steps - Dynamically loaded based on vehicle type */}
             {showDetails && (
                 <div className="border table-responsive rounded-3 p-3 mb-4">
                     <div className="d-flex justify-content-between align-items-center mt-4">
                         <h6 className="fw-bold mb-0">Calculation Breakdown</h6>
-
                     </div>
-
                     <table className="table table-bordered mb-4">
                         <tbody>
-                            {vehicleType === 'private_car' ? (
-                                <PrivateCarBreakdown result={result} isGovernment={isGovernment} />
-                            ) : (
-                                <>
-                                    {/* Own Damage Premium Calculation */}
-                                    <tr>
-                                        <td>Basic Own Damage Premium ({(breakdown.baseRate * 100).toFixed(2)}% of Sum Insured)</td>
-                                        <td className="text-end fw-bold">
-                                            Rs. {formatCurrency(result.odPremiumBeforeDiscounts)}
-                                        </td>
-                                    </tr>
-
-                                    {/* Age Loading */}
-                                    {breakdown.ageLoading > 0 && (
-                                        <tr>
-                                            <td className="ps-4">Age Loading ({(breakdown.ageLoading * 100).toFixed(0)}%)</td>
-                                            <td className="text-end">
-                                                + Rs. {formatCurrency(parseFloat(result.odPremiumBeforeDiscounts) * breakdown.ageLoading)}
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    {/* Premium after Age Loading */}
-                                    {breakdown.ageLoading > 0 && (
-                                        <tr>
-                                            <td className="ps-4 fw-bold">Premium After Age Loading</td>
-                                            <td className="text-end fw-bold">
-                                                Rs. {formatCurrency(parseFloat(result.odPremiumBeforeDiscounts) * (1 + breakdown.ageLoading))}
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    {/* Voluntary Excess Discount */}
-                                    {breakdown.voluntaryExcessDiscount > 0 && (
-                                        <tr>
-                                            <td className="ps-4">Voluntary Excess Discount ({(breakdown.voluntaryExcessDiscount * 100).toFixed(0)}%)</td>
-                                            <td className="text-end">
-                                                - Rs. {formatCurrency(parseFloat(result.odPremiumBeforeDiscounts) * (1 + (breakdown.ageLoading || 0)) * breakdown.voluntaryExcessDiscount)}
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    {/* Premium after Voluntary Excess */}
-                                    {breakdown.voluntaryExcessDiscount > 0 && (
-                                        <tr>
-                                            <td className="ps-4 fw-bold">Premium After Voluntary Excess</td>
-                                            <td className="text-end fw-bold">
-                                                Rs. {formatCurrency(parseFloat(result.odPremiumBeforeDiscounts) * (1 + (breakdown.ageLoading || 0)) * (1 - breakdown.voluntaryExcessDiscount))}
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    {/* NCD Discount */}
-                                    {breakdown.ncdDiscount > 0 && (
-                                        <tr>
-                                            <td className="ps-4">No Claim Discount ({(breakdown.ncdDiscount * 100).toFixed(0)}%)</td>
-                                            <td className="text-end">
-                                                - Rs. {formatCurrency(parseFloat(result.odPremiumBeforeDiscounts) * (1 + (breakdown.ageLoading || 0)) * (1 - breakdown.voluntaryExcessDiscount) * breakdown.ncdDiscount)}
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    {/* Premium After NCD */}
-                                    {breakdown.ncdDiscount > 0 && (
-                                        <tr>
-                                            <td className="ps-4 fw-bold">Premium After NCD</td>
-                                            <td className="text-end fw-bold">
-                                                Rs. {formatCurrency(parseFloat(result.odPremiumBeforeDiscounts) * (1 + (breakdown.ageLoading || 0)) * (1 - breakdown.voluntaryExcessDiscount) * (1 - breakdown.ncdDiscount))}
-                                            </td>
-                                        </tr>
-                                    )}
-                                    {/* private rent discount */}
-                                    {breakdown.isPrivateRent && (
-                                        <tr>
-                                            <td className="ps-4">Private Rent Disocunt</td>
-                                            <td className="text-end">
-                                                -Rs. {formatCurrency(
-                                                    parseFloat(result.odPremiumBeforeDiscounts) *
-                                                    (1+(breakdown.ageLoading || 0)) *
-                                                    (1 - breakdown.voluntaryExcessDiscount) *
-                                                    (1 - breakdown.ncdDiscount) *
-                                                    0.25
-                                                )}
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    {/* Direct Business Discount */}
-                                    {breakdown.isDirectDiscount && (
-                                        <tr>
-                                            <td className="ps-4">Direct Business Discount (2.5%)</td>
-                                            <td className="text-end">
-                                                - Rs. {formatCurrency(parseFloat(result.odPremiumBeforeDiscounts) * (1 + (breakdown.ageLoading || 0)) * (1 - breakdown.voluntaryExcessDiscount) * (1 - breakdown.ncdDiscount) * 0.025)}
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    {/* Final OD */}
-                                    <tr>
-                                        <td className="ps-4 fw-bold">Final Own Damage Premium</td>
-                                        <td className="text-end fw-bold">
-                                            Rs. {formatCurrency(result.odPremium)}
-                                        </td>
-                                    </tr>
-                                   
-
-                                    {/* Third Party Premium */}
-                                    <tr>
-                                        <td>Third Party Premium</td>
-                                        <td className="text-end fw-bold">
-                                            Rs. {formatCurrency(result.tpPremiumBeforeNCD)}
-                                        </td>
-                                    </tr>
-
-                                    {/* NCD Discount on TP */}
-                                    {breakdown.ncdDiscount > 0 && (
-                                        <tr>
-                                            <td className="ps-4">No Claim Discount ({(breakdown.ncdDiscount * 100).toFixed(0)}%)</td>
-                                            <td className="text-end">
-                                                - Rs. {formatCurrency(parseFloat(result.tpPremiumBeforeNCD) * breakdown.ncdDiscount)}
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    <tr>
-                                        <td className="ps-4 fw-bold">Final Third Party Premium</td>
-                                        <td className="text-end fw-bold">
-                                            Rs. {formatCurrency(result.tpPremium)}
-                                        </td>
-                                    </tr>
-
-                                    {/* RSMT Premium */}
-                                    {parseFloat(result.rsmtPremium) > 0 && (
-                                        <>
-                                            <tr>
-                                                <td>Riot, Strike & Malicious Damage & Terrorism Coverage (RSMT)</td>
-                                                <td className="text-end fw-bold">
-                                                    Rs. {formatCurrency(result.rsmtPremium)}
-                                                </td>
-                                            </tr>
-
-                                            {/* RSMT Breakdown */}
-                                            <tr>
-                                                <td className="ps-4">RSMT for Vehicle (0.15% of Sum Insured)</td>
-                                                <td className="text-end">
-                                                    Rs. {formatCurrency(result.rsmtBreakdown?.vehicle || 0)}
-                                                </td>
-                                            </tr>
-
-                                            {parseFloat(result.rsmtBreakdown?.driver || 0) > 0 && (
-                                                <tr>
-                                                    <td className="ps-4">RSMT for Driver (0.025% of Rs. 500,000)</td>
-                                                    <td className="text-end">
-                                                        Rs. {formatCurrency(result.rsmtBreakdown?.driver || 0)}
-                                                    </td>
-                                                </tr>
-                                            )}
-
-                                            {parseFloat(result.rsmtBreakdown?.passenger || 0) > 0 && (
-                                                <tr>
-                                                    <td className="ps-4">RSMT for Passenger (0.025% of Rs. 500,000)</td>
-                                                    <td className="text-end">
-                                                        Rs. {formatCurrency(result.rsmtBreakdown?.passenger || 0)}
-                                                    </td>
-                                                </tr>
-                                            )}
-                                        </>
-                                    )}
-
-                                    {/* Seat Accident Covers */}
-                                    {parseFloat(result.seatPremium) > 0 && (
-                                        <>
-                                            {vehicleType === 'tempo' && result.seatBreakdown ? (
-                                                <>
-                                                    <tr>
-                                                        <td colSpan="2" className="fw-bold">Seat Accident Covers</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="ps-4">Driver</td>
-                                                        <td className="text-end">Rs. {formatCurrency(result.seatBreakdown.driver)}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="ps-4">
-                                                            Passenger (x{result.seatBreakdown.passengerCount})
-                                                        </td>
-                                                        <td className="text-end">
-                                                            Rs. {formatCurrency(result.seatBreakdown.passenger)}
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className="ps-4 fw-bold">Total Seat Premium</td>
-                                                        <td className="text-end fw-bold">
-                                                            Rs. {formatCurrency(result.seatBreakdown.total)}
-                                                        </td>
-                                                    </tr>
-                                                </>
-                                            ) : (
-                                                <tr>
-                                                    <td>Passenger Accident Covers</td>
-                                                    <td className="text-end fw-bold">
-                                                        Rs. {formatCurrency(result.seatPremium)}
-                                                    </td>
-                                                </tr>
-                                            )}
-                                        </>
-                                    )}
-
-                                   
-                                      {/* Towing Charge */}
-                                    {parseFloat(result.towingCharge) > 0 && (
-                                        <tr>
-                                            <td>Towing Charge</td>
-                                            <td className="text-end fw-bold">
-                                                Rs. {formatCurrency(result.towingCharge)}
-                                            </td>
-                                        </tr>
-                                    )}
-
-
-                                    {/* Subtotal */}
-                                    <tr>
-                                        <td className="fw-bold">Subtotal (Before Tax)</td>
-                                        <td className="text-end fw-bold">
-                                            Rs. {formatCurrency(result.subtotal)}
-                                        </td>
-                                    </tr>
-
-                                    {/* Taxes */}
-                                    <tr>
-                                        <td>13% VAT</td>
-                                        <td className="text-end fw-bold">Rs. {formatCurrency(result.vat)}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Stamp Duty</td>
-                                        <td className="text-end fw-bold">Rs. {formatCurrency(result.stampDuty)}</td>
-                                    </tr>
-
-                                    {/* Total Premium */}
-                                    <tr className="table-warning">
-                                        <td className="fw-bold fs-5">Total Premium Payable</td>
-                                        <td className="text-end fw-bold fs-5">Rs. {formatCurrency(result.totalPremium)}</td>
-                                    </tr>
-                                </>
-                            )}
+                            <BreakdownComponent result={result} isGovernment={isGovernment} />
                         </tbody>
                     </table>
                 </div>

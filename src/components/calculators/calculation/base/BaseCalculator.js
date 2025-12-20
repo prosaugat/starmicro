@@ -1,128 +1,25 @@
-// src/components/calculators/calculation/base/BaseCalculator.js
-import {
-  NCD_OPTIONS,
-  VOLUNTARY_EXCESS_OPTIONS,
-} from "../../../../config/discountConfig.js";
+// src/components/calculators/calculation/BaseCalculator.js
 import { applyVAT } from "../../../../utils/helper.js";
 
 export class BaseCalculator {
   constructor(rateConfig, isGovernment = false) {
-    this.rate =
-      isGovernment && rateConfig.government
-        ? rateConfig.government
-        : rateConfig.private;
-    this.isGovernment = isGovernment;
     this.rateConfig = rateConfig;
+    this.isGovernment = isGovernment;
+    this.rate = isGovernment && rateConfig.government
+      ? rateConfig.government
+      : rateConfig.private;
   }
 
   // Must be implemented by child classes
   calculateOwnDamage(params) {
-    throw new Error("calculateOwnDamage must be implemented");
+    throw new Error("calculateOwnDamage must be implemented by child class");
   }
 
   calculateThirdParty(params) {
-    throw new Error("calculateThirdParty must be implemented");
+    throw new Error("calculateThirdParty must be implemented by child class");
   }
 
-  // Common methods that can be overridden if needed
-  applyAgeLoading(premium, ageCategory) {
-    const loading = this.rate.od?.ageLoading?.[ageCategory] || 0;
-    return premium * (1 + loading);
-  }
-
-  getVehicleType() {
-    return this.constructor.name.replace("Calculator", "").toLowerCase();
-  }
-
-  applyNCDDiscount(premium, ncdYears) {
-    const vehicleType = this.getVehicleType();
-
-    // Map calculator names to config keys
-    const typeMapping = {
-      privatecar: "private_car",
-      electriccar: "electric_car",
-      electricmotorcycle: "electric_motorcycle",
-      passengerbus: "passenger_bus",
-      goodstruck: "goods_truck",
-      tempo: 'tempo'
-    };
-
-    const configType = typeMapping[vehicleType] || vehicleType;
-    const ncdConfig = NCD_OPTIONS[configType];
-
-    if (!ncdConfig) {
-      return premium; // No config found, no discount
-    }
-
-    const ncdYearNum = parseInt(ncdYears);
-    let key = "0";
-
-    // Find the correct NCD bracket
-    for (let i = ncdConfig.length - 1; i >= 0; i--) {
-      const option = ncdConfig[i];
-      if (option.value.includes("+")) {
-        const baseValue = parseInt(option.value);
-        if (ncdYearNum >= baseValue) {
-          key = option.value;
-          break;
-        }
-      } else {
-        const optionValue = parseInt(option.value);
-        if (ncdYearNum >= optionValue) {
-          key = option.value;
-          break;
-        }
-      }
-    }
-
-    const discount = this.rate.discounts?.ncd?.[key] || 0;
-    return premium * (1 - discount);
-  }
-
-  applyVoluntaryExcessDiscount(odPremium, voluntaryExcess) {
-    if (!voluntaryExcess || voluntaryExcess === "0" || voluntaryExcess === 0) {
-      return odPremium;
-    }
-
-    const vehicleType = this.getVehicleType();
-    const typeMapping = {
-      privatecar: "private_car",
-      electriccar: "electric_car",
-      electricmotorcycle: "electric_motorcycle",
-      passengerbus: "passenger_bus",
-      goodstruck: "goods_truck",
-    };
-
-    const configType = typeMapping[vehicleType] || vehicleType;
-    const excessConfig = VOLUNTARY_EXCESS_OPTIONS[configType];
-
-    if (!excessConfig) {
-      return odPremium; // No config found, no discount
-    }
-
-    const excessValue = parseInt(voluntaryExcess);
-
-    // Validate that the selected excess is in the allowed options
-    const allowedValues = excessConfig.map((opt) => parseInt(opt.value));
-    if (!allowedValues.includes(excessValue)) {
-      return odPremium; // Invalid excess value
-    }
-
-    // Apply discount from rate configuration
-    const tiers = this.rate.discounts?.voluntaryExcess || {};
-    const applicableTiers = Object.keys(tiers)
-      .map((tier) => parseInt(tier))
-      .filter((tier) => excessValue >= tier)
-      .sort((a, b) => b - a);
-
-    if (applicableTiers.length > 0) {
-      const bestTier = applicableTiers[0];
-      return odPremium * (1 - tiers[bestTier]);
-    }
-
-    return odPremium;
-  }
-
+  // Default implementations that can be overridden
   calculateRSMT(params) {
     const {
       sumInsured,
@@ -133,18 +30,7 @@ export class BaseCalculator {
       isRSMTCoverage = false,
       rsmtCoverageType = "vehicle",
     } = params;
-    if (!isRSMTCoverage) {
-      return {
-        total: 0,
-        breakdown: {
-          vehicle: 0,
-          driver: 0,
-          passenger: 0,
-          helper: 0,
-          conductor: 0,
-        },
-      };
-    }
+    if (!isRSMTCoverage) return { total: 0, breakdown: { vehicle: 0 } };
 
     const rsmtConfig = this.rate.rsmt || {};
     const breakdown = {
@@ -156,7 +42,6 @@ export class BaseCalculator {
     };
     // Vehicle RSD
     breakdown.vehicle = sumInsured * (rsmtConfig.vehicleRate || 0.0015);
-
     // Personal accident covers
     if (["vehicle_driver", "full"].includes(rsmtCoverageType)) {
       breakdown.driver =
@@ -193,164 +78,158 @@ export class BaseCalculator {
       breakdown.helper +
       breakdown.conductor;
 
+    // const vehicleRsmt = sumInsured * (rsmtConfig.vehicleRate || 0.0015);
+
     return {
-      total: total,
-      breakdown: breakdown,
+      total,
+      breakdown
     };
   }
 
-  applySpecialDiscounts(odPremium, params) {
-    let premium = odPremium;
-
-    // Direct business discount
-    if (!this.isGovernment && params.isDirectDiscount && this.rate.discounts?.direct) {
-      premium *= 1 - this.rate.discounts.direct;
-    }
-
-    // Eco-friendly discount for electric vehicles
-    if (params.isEcoFriendly && this.rate.discounts?.ecoFriendly) {
-      premium *= 1 - this.rate.discounts.ecoFriendly;
-    }
-
-    // Private rent discount
-    if (!this.isGovernment && params.isPrivateRent && this.rate.discounts?.privateRent) {
-      premium *= 1 - this.rate.discounts.privateRent;
-    }
-
-    // Own goods carrying discount
-    if (!this.isGovernment && params.isOwnGoodsCarrying && this.rate.discounts?.ownGoodsCarrying) {
-      premium *= 1 - this.rate.discounts.ownGoodsCarrying;
-    }
-
-    return premium;
+  calculateSeatPremium(params) {
+    return { total: 0, breakdown: null };
   }
 
+  applyAgeLoading(premium, ageCategory) {
+    const loading = this.rate.od?.ageLoading?.[ageCategory] || 0;
+    return premium * (1 + loading);
+  }
+
+  applyNCDDiscount(premium, ncdYears) {
+    if (ncdYears <= 0) return premium;
+
+    const ncdKey = this.getNCDKey(ncdYears);
+    const discountRate = this.rate.discounts?.ncd?.[ncdKey] || 0;
+    return premium * (1 - discountRate);
+  }
+
+  applyVoluntaryExcessDiscount(premium, voluntaryExcess) {
+    if (!voluntaryExcess || voluntaryExcess === "0") return premium;
+
+    const excessValue = parseInt(voluntaryExcess);
+    const discountRate = this.getVoluntaryExcessDiscountRate(excessValue);
+    return premium * (1 - discountRate);
+  }
+
+  applySpecialDiscounts(premium, params) {
+    return premium; // Default implementation - child classes override if needed
+  }
+
+  // Core calculation method - standardized structure
   compute(params) {
-    const {
-      sumInsured = 0,
-      ageOfVehicle = 0,
-      cubicCapacity = 0,
-      horsepower = 0,
-      passengerCount = 0,
-      driverCount = 1,
-      helperCount = 0,
-      conductorCount = 0,
-      totalSeats = 5, // Ensure this is included
-      voluntaryExcess = "0",
-      ncdYears = "0",
-      isDirectDiscount = false,
-      isTowingRequired = false,
-      isEcoFriendly = false,
-      isPrivateRent = false,
-      isOwnGoodsCarrying = false,
-      goodsCarryingCapacity = 0,
-      passengerCarryingCapacity = 0,
-      rsmtCoverage = false,
-      rsmtCoverageType = "vehicle",
-    } = params;
+    this.validateParams(params);
+    const ageCategory = this.determineAgeCategory(params);
 
-    // Get vehicle type properly
-    const vehicleType = this.getVehicleType();
-
-    // Determine age category based on vehicle type
-    let ageCategory = "0-10"; // Default for private cars
-
-    if (vehicleType === "privatecar") {
-      // Private cars use 0-10 and 10+ categories for both government and private
-      ageCategory = ageOfVehicle > 10 ? "10+" : "0-10";
-    } else {
-      // Other vehicles use 0-5, 5-10, 10+ categories
-      if (ageOfVehicle > 10) ageCategory = "10+";
-      else if (ageOfVehicle > 5) ageCategory = "5-10";
-      else ageCategory = "0-5";
-    }
-
-    // Calculate Own Damage Premium
-    const odResult = this.calculateOwnDamage({
-      sumInsured,
-      cubicCapacity,
-      horsepower,
-      ageCategory,
-      ageOfVehicle,
-      goodsCarryingCapacity,
-      passengerCarryingCapacity,
-    });
-
-    let odPremium = typeof odResult === "object" ? odResult.total : odResult;
-    const odBreakdown = typeof odResult === "object" ? odResult.breakdown : {};
-    // Use basePremium for odPremiumBeforeDiscounts if available
-    const odPremiumBeforeDiscounts = odBreakdown.basePremium || odPremium;
-
-    // Apply discounts and loadings IN CORRECT ORDER
-    // Age loading is already applied in calculateOwnDamage for private cars
-    odPremium = this.applyVoluntaryExcessDiscount(odPremium, voluntaryExcess);
-    odPremium = this.applyNCDDiscount(odPremium, parseInt(ncdYears));
-    odPremium = this.applySpecialDiscounts(odPremium, {
-      isDirectDiscount,
-      isEcoFriendly,
-      isPrivateRent,
-      isOwnGoodsCarrying,
-    });
-
-    // Calculate Third Party Premium
-    const tpPremiumBeforeNCD = this.calculateThirdParty({
-      cubicCapacity,
-      horsepower,
-      ageOfVehicle,
-      goodsCarryingCapacity,
-      passengerCarryingCapacity,
-    });
-
-    // Apply NCD to get the final TP premium
-    const tpPremium = this.applyNCDDiscount(
-      tpPremiumBeforeNCD,
-      parseInt(ncdYears)
-    );
-
-    // Calculate RSMT
+    // Calculate base premiums
+    const odResult = this.calculateOwnDamage({ ...params, ageCategory });
+    const tpResult = this.calculateThirdParty({ ...params, ageCategory });
     const rsmtResult = this.calculateRSMT({
-      sumInsured,
-      driverCount,
-      passengerCount,
-      helperCount,
-      conductorCount,
-      isRSMTCoverage: rsmtCoverage,
-      rsmtCoverageType: rsmtCoverageType,
+      sumInsured: params.sumInsured,
+      driverCount: params.driverCount || 1,
+      passengerCount: params.passengerCount || 0,
+      helperCount: params.helperCount || 0,
+      conductorCount: params.conductorCount || 0,
+      isRSMTCoverage: params.rsmtCoverage || false,
+      rsmtCoverageType: params.rsmtCoverageType || "vehicle",
+    });
+    const seatResult = this.calculateSeatPremium(params);
+
+    // Apply discounts to OD premium
+    let odPremium = odResult.total;
+    odPremium = this.applyVoluntaryExcessDiscount(odPremium, params.voluntaryExcess);
+    odPremium = this.applySpecialDiscounts(odPremium, params);
+    odPremium = this.applyNCDDiscount(odPremium, parseInt(params.ncdYears || '0'));
+
+    // Apply NCD to TP premium
+    const tpPremium = this.applyNCDDiscount(tpResult.total, parseInt(params.ncdYears || '0'));
+
+    // Calculate additional charges
+    const towingCharge = params.isTowingRequired ? (this.rate.towingCharge || 200) : 0;
+
+    // Calculate final totals
+    return this.buildResult({
+      odPremium,
+      tpPremium,
+      rsmtPremium: rsmtResult.total,
+      seatPremium: seatResult.total,
+      towingCharge,
+      odBreakdown: odResult.breakdown,
+      tpBreakdown: tpResult.breakdown,
+      rsmtBreakdown: rsmtResult.breakdown,
+      seatBreakdown: seatResult.breakdown,
+      params,
+      ageCategory
+    });
+  }
+
+  // Helper methods
+  getVehicleType() {
+    return this.constructor.name.replace("Calculator", "").toLowerCase();
+  }
+
+  determineAgeCategory(params) {
+    const ageOfVehicle = parseInt(params.ageOfVehicle) || 0;
+    // Default age categories - child classes can override
+    return ageOfVehicle > 10 ? "10+" : (ageOfVehicle > 5 ? "5-10" : "0-5");
+  }
+
+  getNCDKey(ncdYears) {
+    const ncdConfig = Object.keys(this.rate.discounts?.ncd || {}).sort((a, b) => {
+      const aNum = parseInt(a.replace('+', ''));
+      const bNum = parseInt(b.replace('+', ''));
+      return bNum - aNum;
     });
 
-    const rsmtPremium = rsmtResult.total;
-
-    // Calculate towing charge (should be 200 for private cars)
-    const towingCharge = isTowingRequired ? this.rate?.towingCharge || 200 : 0;
-
-    // Calculate seat premium
-    // Calculate seat premium and breakdown
-    let seatPremium = 0;
-    let seatBreakdown = null;
-
-    if (vehicleType === "privatecar" || vehicleType === "tempo") {
-      const actualTotalSeats = params.totalSeats || 5;
-      if (this.calculateSeatPremium) {
-        const driverRate = this.rate.seatPremium?.driver || 0;
-        const passengerRate = this.rate.seatPremium?.passenger || 0;
-        const driverPremium = 1 * driverRate;
-        const passengerCount = Math.max(0, actualTotalSeats - 1);
-        const passengerPremium = passengerCount * passengerRate;
-        seatPremium = driverPremium + passengerPremium;
-
-        seatBreakdown = {
-          driver: driverPremium,
-          passenger: passengerPremium,
-          passengerCount,
-          total: seatPremium,
-        };
+    for (const key of ncdConfig) {
+      if (key.includes('+')) {
+        const threshold = parseInt(key);
+        if (ncdYears >= threshold) return key;
+      } else if (ncdYears >= parseInt(key)) {
+        return key;
       }
     }
-    // Calculate totals
-    const subtotal = odPremium + towingCharge + tpPremium + rsmtPremium  + seatPremium;
+    return "0";
+  }
+
+  getVoluntaryExcessDiscountRate(excessValue) {
+    const tiers = this.rate.discounts?.voluntaryExcess || {};
+    const applicableTiers = Object.keys(tiers)
+      .map(tier => parseInt(tier))
+      .filter(tier => excessValue >= tier)
+      .sort((a, b) => b - a);
+
+    return applicableTiers.length > 0 ? tiers[applicableTiers[0]] : 0;
+  }
+
+  validateParams(params) {
+    if (!params.sumInsured || parseFloat(params.sumInsured) <= 0) {
+      throw new Error("Valid sum insured amount is required");
+    }
+  }
+
+  buildResult({
+    odPremium,
+    tpPremium,
+    rsmtPremium,
+    seatPremium,
+    towingCharge,
+    odBreakdown,
+    tpBreakdown = {},
+    rsmtBreakdown = {},
+    seatBreakdown = null,
+    params,
+    ageCategory
+  }) {
+    const subtotal = odPremium + tpPremium + rsmtPremium + seatPremium + towingCharge;
     const vat = applyVAT(subtotal);
     const stampDuty = 20;
     const totalPremium = subtotal + vat + stampDuty;
+
+    // Calculate discount/loss amounts for UI display
+    const odPremiumBeforeDiscounts = odBreakdown?.basePremium || odPremium;
+    const voluntaryExcessDiscount = this.getVoluntaryExcessDiscountRate(parseInt(params.voluntaryExcess || '0'));
+    const ncdDiscount = this.rate.discounts?.ncd?.[this.getNCDKey(parseInt(params.ncdYears || '0'))] || 0;
+    const tpPremiumBeforeNCD = tpBreakdown?.basePremium || tpPremium / (1 - ncdDiscount);
 
     return {
       odPremium: odPremium.toFixed(2),
@@ -358,42 +237,29 @@ export class BaseCalculator {
       tpPremiumBeforeNCD: tpPremiumBeforeNCD.toFixed(2),
       tpPremium: tpPremium.toFixed(2),
       rsmtPremium: rsmtPremium.toFixed(2),
-      odBreakdown: odBreakdown,
-      rsmtBreakdown: rsmtResult.breakdown,
+      rsmtBreakdown,
       towingCharge: towingCharge.toFixed(2),
       seatPremium: seatPremium.toFixed(2),
-      seatBreakdown: seatBreakdown,
+      seatBreakdown,
       subtotal: subtotal.toFixed(2),
       vat: vat.toFixed(2),
       stampDuty: stampDuty.toFixed(2),
       totalPremium: totalPremium.toFixed(2),
+      odBreakdown,
       breakdown: {
-        baseRate: this.rate.od?.slabRates?.[odBreakdown.ccCategory] || 0,
         ageCategory,
         ageLoading: this.rate.od?.ageLoading?.[ageCategory] || 0,
-        ncdDiscount: this.rate.discounts?.ncd?.[ncdYears] || 0,
-        ncdYears: ncdYears,
-        voluntaryExcessDiscount:
-          this.getVoluntaryExcessDiscountRate(voluntaryExcess),
+        voluntaryExcessDiscount,
+        ncdDiscount,
+        ncdYears: params.ncdYears || '0',
         isDirectDiscount: params.isDirectDiscount || false,
-        isGovernment: this.isGovernment,
-        vehicleType: vehicleType,
         isPrivateRent: params.isPrivateRent || false,
+        isEcoFriendly: params.isEcoFriendly || false,
+        isOwnGoodsCarrying: params.isOwnGoodsCarrying || false,
+        isGovernment: this.isGovernment,
+        vehicleType: this.getVehicleType()
       },
+      formData: params
     };
-  }
-
-  getVoluntaryExcessDiscountRate(voluntaryExcess) {
-    if (!voluntaryExcess || voluntaryExcess === "0") return 0;
-
-    const excessValue = parseInt(voluntaryExcess);
-    const tiers = this.rate.discounts?.voluntaryExcess || {};
-
-    const applicableTiers = Object.keys(tiers)
-      .map((tier) => parseInt(tier))
-      .filter((tier) => excessValue >= tier)
-      .sort((a, b) => b - a);
-
-    return applicableTiers.length > 0 ? tiers[applicableTiers[0]] : 0;
   }
 }

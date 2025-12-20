@@ -1,29 +1,98 @@
-// src/components/calculators/PrivateCarCalculator.js
-
-import { PrivateCarRates } from "../Rates/PrivateCar";
 import { BaseCalculator } from "./Base/BaseCalculator";
-
+import { PrivateCarRates } from "../Rates/PrivateCar";
 
 export class PrivateCarCalculator extends BaseCalculator {
   constructor(isGovernment = false) {
     super(PrivateCarRates, isGovernment);
   }
 
-  calculateOwnDamage({ sumInsured, cubicCapacity, ageCategory }) {
-    // Determine CC category
-    let ccCategory;
-    if (cubicCapacity < 1000) {
-      ccCategory = '<1000cc';
-    } else if (cubicCapacity <= 1600) {
-      ccCategory = '1000-1600cc';
-    } else {
-      ccCategory = '>1600cc';
-    }
+  determineAgeCategory(params) {
+    const ageOfVehicle = parseInt(params.ageOfVehicle) || 0;
+    return ageOfVehicle > 10 ? "10+" : "0-10"; // Private cars use different age categories
+  }
 
+  calculateOwnDamage({ sumInsured, cubicCapacity, ageCategory }) {
+    const ccCategory = this.getCCCategory(cubicCapacity);
+    const { basePremium, ccDiscount, above20LakhPremium } = this.calculateBasePremium(sumInsured, ccCategory);
+    
+    let premiumAfterCCDiscount = basePremium - ccDiscount;
+    let hasAgeLoading = false;
+    
+    // Apply age loading if applicable
+    if (ageCategory === '10+') {
+      premiumAfterCCDiscount = this.applyAgeLoading(premiumAfterCCDiscount, ageCategory);
+      hasAgeLoading = true;
+    }
+    
+    return {
+      total: Math.max(premiumAfterCCDiscount, 0),
+      breakdown: {
+        ccCategory,
+        basePremium,
+        ccDiscount,
+        above20LakhPremium,
+        hasAgeLoading,
+        premiumAfterCCDiscount
+      }
+    };
+  }
+
+  calculateThirdParty({ cubicCapacity }) {
+    const ccCategory = this.getCCCategory(cubicCapacity);
+    const premium = this.rate.tp[ccCategory];
+    
+    return {
+      total: premium,
+      breakdown: { 
+        ccCategory,
+        basePremium: premium
+      }
+    };
+  }
+
+  calculateSeatPremium({ totalSeats = 5 }) {
+    const driverRate = this.rate.seatPremium?.driver || 0;
+    const passengerRate = this.rate.seatPremium?.passenger || 0;
+    
+    const driverPremium = 1 * driverRate;
+    const passengerCount = Math.max(0, totalSeats - 1);
+    const passengerPremium = passengerCount * passengerRate;
+    const total = driverPremium + passengerPremium;
+    
+    return {
+      total,
+      breakdown: {
+        driver: driverPremium,
+        passenger: passengerPremium,
+        passengerCount,
+        total
+      }
+    };
+  }
+
+  applySpecialDiscounts(premium, params) {
+    let result = premium;
+    
+    // Direct business discount
+    if (!this.isGovernment && params.isDirectDiscount && this.rate.discounts?.direct) {
+      result *= (1 - this.rate.discounts.direct);
+    }
+    
+    return result;
+  }
+
+  // Helper methods
+  getCCCategory(cubicCapacity) {
+    if (cubicCapacity < 1000) return '<1000cc';
+    if (cubicCapacity <= 1600) return '1000-1600cc';
+    return '>1600cc';
+  }
+
+  calculateBasePremium(sumInsured, ccCategory) {
     const slabRates = this.rate.od.slabRates;
     const above20LakhRate = this.rate.od.above20LakhRate;
     const ccDiscounts = this.rate.od.ccDiscounts;
-
+    
     // Calculate premium for first 20 lakh
     const first20Lakh = Math.min(sumInsured, 2000000);
     const remainingSumInsured = Math.max(0, sumInsured - 2000000);
@@ -37,50 +106,8 @@ export class PrivateCarCalculator extends BaseCalculator {
       basePremium += above20LakhPremium;
     }
     
-    const ccDiscount = ccDiscounts[ccCategory];
-    let premiumAfterCCDiscount = basePremium - ccDiscount;
+    const ccDiscount = ccDiscounts[ccCategory] || 0;
     
-    // Apply age loading if applicable
-    let premiumAfterAgeLoading = premiumAfterCCDiscount;
-    if (ageCategory === '10+') {
-      premiumAfterAgeLoading = this.applyAgeLoading(premiumAfterCCDiscount, ageCategory);
-    }
-    
-    return {
-      total: Math.max(premiumAfterAgeLoading, 0),
-      breakdown: {
-        ccCategory,
-        first20Lakh,
-        remainingSumInsured,
-        baseRates: {
-          below20Lakh: slabRates[ccCategory],
-          above20Lakh: above20LakhRate
-        },
-        basePremium,
-        above20LakhPremium,
-        ccDiscount,
-        premiumAfterCCDiscount,
-        hasAgeLoading: ageCategory === '10+',
-        premiumAfterAgeLoading
-      }
-    };
-  }
-
-  calculateThirdParty({ cubicCapacity }) {
-    let ccCategory;
-    if (cubicCapacity < 1000) {
-      ccCategory = '<1000cc';
-    } else if (cubicCapacity <= 1600) {
-      ccCategory = '1000-1600cc';
-    } else {
-      ccCategory = '>1600cc';
-    }
-    return this.rate.tp[ccCategory];
-  }
-
-  calculateSeatPremium({ totalSeats }) {
-    const driverPremium = 1 * (this.rate.seatPremium.driver || 0);
-    const passengerPremium = (totalSeats - 1) * (this.rate.seatPremium.passenger || 0);
-    return driverPremium + passengerPremium;
+    return { basePremium, ccDiscount, above20LakhPremium };
   }
 }
