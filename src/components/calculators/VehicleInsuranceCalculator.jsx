@@ -43,68 +43,84 @@ const VehicleInsuranceCalculator = () => {
   };
 
   const handleCalculate = () => {
-    if (!selectedVehicleType) {
-      alert('Please select a vehicle type first');
-      return;
+  if (!selectedVehicleType) {
+    alert('Please select a vehicle type first');
+    return;
+  }
+
+  if (!formData.sumInsured || parseFloat(formData.sumInsured) <= 0) {
+    alert('Please enter a valid Sum Insured amount');
+    return;
+  }
+
+  // Vehicle-specific validations
+  if (['motorcycle', 'electric_motorcycle'].includes(selectedVehicleType) && !formData.cubicCapacity) {
+    alert('Please enter Cubic Capacity for motorcycles');
+    return;
+  }
+
+  if (selectedVehicleType === 'tractor' && !formData.horsepower) {
+    alert('Please enter Horse Power for tractors');
+    return;
+  }
+
+  try {
+    const calculatorService = new PremiumCalculatorService();
+    
+    // Calculate passenger count for RSMT based on coverage type and vehicle type
+    let rsmtPassengerCount = 0;
+    const totalSeats = parseInt(formData.totalSeats) || 5;
+    
+    // Only calculate passenger count if RSMT covers passengers AND vehicle has seats
+    if (formData.rsmtCoverageType === 'full') {
+      if (['passenger_bus', 'tempo', 'private_car', 'taxi'].includes(selectedVehicleType)) {
+        rsmtPassengerCount = Math.max(0, totalSeats - 1);
+      } else if (formData.passengerCount) {
+        // For other vehicles that might have passenger field
+        rsmtPassengerCount = parseInt(formData.passengerCount) || 0;
+      }
     }
 
-    if (!formData.sumInsured || parseFloat(formData.sumInsured) <= 0) {
-      alert('Please enter a valid Sum Insured amount');
-      return;
-    }
+    const params = {
+      ...formData,
+      sumInsured: parseFloat(formData.sumInsured),
+      ageOfVehicle: parseInt(formData.ageOfVehicle) || 0,
+      cubicCapacity: parseInt(formData.cubicCapacity) || 0,
+      horsepower: parseInt(formData.horsepower) || 0,
+      totalSeats: totalSeats,
+      helperCount: parseInt(formData.helperCount) || 0,
+      conductorCount: parseInt(formData.conductorCount) || 0,
+      goodsCarryingCapacity: parseInt(formData.goodsCarryingCapacity) || 0,
+      passengerCarryingCapacity: parseInt(formData.passengerCarryingCapacity) || 0,
+      ncdYears: formData.ncdYears || '0',
+      voluntaryExcess: formData.voluntaryExcess || '0',
+      isGovernmentVehicle: formData.isGovernmentVehicle || false,
+      rsmtCoverage: formData.rsmtCoverage || false,
+      rsmtCoverageType: formData.rsmtCoverageType || 'vehicle',
+      // Use the calculated RSMT passenger count
+      passengerCount: rsmtPassengerCount,
+      // Keep original passengerCount for seat premium calculation
+      originalPassengerCount: parseInt(formData.passengerCount) || 0,
+    };
 
-    // Vehicle-specific validations
-    if (['motorcycle', 'electric_motorcycle'].includes(selectedVehicleType) && !formData.cubicCapacity) {
-      alert('Please enter Cubic Capacity for motorcycles');
-      return;
-    }
+    const result = calculatorService.calculate(
+      selectedVehicleType,
+      formData.isGovernmentVehicle,
+      params
+    );
 
-    if (selectedVehicleType === 'tractor' && !formData.horsepower) {
-      alert('Please enter Horse Power for tractors');
-      return;
-    }
-
-    try {
-      const calculatorService = new PremiumCalculatorService();
-      const params = {
-        ...formData,
-        sumInsured: parseFloat(formData.sumInsured),
-        ageOfVehicle: parseInt(formData.ageOfVehicle) || 0,
-        cubicCapacity: parseInt(formData.cubicCapacity) || 0,
-        horsepower: parseInt(formData.horsepower) || 0,
-        totalSeats: parseInt(formData.totalSeats) || 5,
-        helperCount: parseInt(formData.helperCount) || 0,
-        conductorCount: parseInt(formData.conductorCount) || 0,
-        goodsCarryingCapacity: parseInt(formData.goodsCarryingCapacity) || 0,
-        passengerCarryingCapacity: parseInt(formData.passengerCarryingCapacity) || 0,
-        ncdYears: formData.ncdYears || '0',
-        voluntaryExcess: formData.voluntaryExcess || '0',
-        isGovernmentVehicle: formData.isGovernmentVehicle || false,
-        rsmtCoverage: formData.rsmtCoverage || false,
-        rsmtCoverageType: formData.rsmtCoverageType || 'vehicle',
-        passengerCount: selectedVehicleType === 'passenger_bus' || selectedVehicleType === 'tempo'||selectedVehicleType === 'private_car' 
-    ? Math.max(0, (parseInt(formData.totalSeats) || 5) - 1) 
-    : parseInt(formData.passengerCount) || 0,
-      };
-
-      const result = calculatorService.calculate(
-        selectedVehicleType,
-        formData.isGovernmentVehicle, // Pass the government flag from form data
-        params
-      );
-
-      setCalculatedResult({
-        ...result,
-        vehicleType: selectedVehicleType,
-        isGovernment: formData.isGovernmentVehicle,
-        rsmtCoverageSelected: formData.rsmtCoverage,
-        formData: params
-      });
-    } catch (error) {
-      console.error('Calculation error:', error);
-      alert(`Error calculating premium: ${error.message}`);
-    }
-  };
+    setCalculatedResult({
+      ...result,
+      vehicleType: selectedVehicleType,
+      isGovernment: formData.isGovernmentVehicle,
+      rsmtCoverageSelected: formData.rsmtCoverage,
+      formData: params
+    });
+  } catch (error) {
+    console.error('Calculation error:', error);
+    alert(`Error calculating premium: ${error.message}`);
+  }
+};
 
   const handleVehicleSelect = (type) => {
     setSelectedVehicleType(type);

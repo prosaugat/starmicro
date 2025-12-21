@@ -193,17 +193,7 @@ const PassengerBusBreakdown = ({ result, isGovernment }) => {
           </tr>
         </>
       )}
-      
-      {/* === Towing Charge === */}
-      {parseFloat(towingCharge) > 0 && (
-        <tr>
-          <td className="pt-3">Add: Towing Charge</td>
-          <td className="text-end fw-bold">
-            {formatCurrency(towingCharge)}
-          </td>
-        </tr>
-      )}
-      
+            
       {/* === Final OD Premium === */}
       <tr>
         <td className="pt-3 ps-4 fw-bold">Final Own Damage Premium</td>
@@ -320,6 +310,16 @@ const PassengerBusBreakdown = ({ result, isGovernment }) => {
             </td>
           </tr>
         </>
+      )}
+      
+       {/* === Towing Charge === */}
+      {parseFloat(towingCharge) > 0 && (
+        <tr>
+          <td className="pt-3">Add: Towing Charge</td>
+          <td className="text-end fw-bold">
+            {formatCurrency(towingCharge)}
+          </td>
+        </tr>
       )}
       
       {/* === Grand Subtotal (A+B+C+D) === */}

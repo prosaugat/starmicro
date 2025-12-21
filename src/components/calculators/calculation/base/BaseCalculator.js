@@ -78,7 +78,6 @@ export class BaseCalculator {
       breakdown.helper +
       breakdown.conductor;
 
-    // const vehicleRsmt = sumInsured * (rsmtConfig.vehicleRate || 0.0015);
 
     return {
       total,
@@ -123,17 +122,16 @@ export class BaseCalculator {
     // Calculate base premiums
     const odResult = this.calculateOwnDamage({ ...params, ageCategory });
     const tpResult = this.calculateThirdParty({ ...params, ageCategory });
-    const rsmtResult = this.calculateRSMT({
-      sumInsured: params.sumInsured,
-      driverCount: params.driverCount || 1,
-      passengerCount: params.passengerCount || 
-      (['private_car','tempo','passenger_bus'].includes(this.getVehicleType())?
-      Math.max(0,(params.totalSeats || 1)-1):0),
-      helperCount: params.helperCount || 0,
-      conductorCount: params.conductorCount || 0,
-      isRSMTCoverage: params.rsmtCoverage || false,
-      rsmtCoverageType: params.rsmtCoverageType || "vehicle",
-    });
+    // In BaseCalculator.compute() method
+const rsmtResult = this.calculateRSMT({
+  sumInsured: params.sumInsured,
+  driverCount: params.driverCount || 1,
+  passengerCount: params.passengerCount || 0, // This should now be correct
+  helperCount: params.helperCount || 0,
+  conductorCount: params.conductorCount || 0,
+  isRSMTCoverage: params.rsmtCoverage || false,
+  rsmtCoverageType: params.rsmtCoverageType || "vehicle",
+});
     const seatResult = this.calculateSeatPremium(params);
 
     // Apply discounts to OD premium

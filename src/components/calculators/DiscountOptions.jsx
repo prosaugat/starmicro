@@ -7,24 +7,28 @@ import { NCD_OPTIONS, VOLUNTARY_EXCESS_OPTIONS } from '../../config/discountConf
 export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
   // Convert sumInsured to number for comparison
   const sumInsured = parseFloat(formData.sumInsured) || 0;
-  
+
   // Get NCD options based on vehicle type
   const ncdOptions = NCD_OPTIONS[vehicleType] || NCD_OPTIONS.motorcycle;
-  
+
   // Get Voluntary Excess options based on vehicle type
   const voluntaryExcessOptions = VOLUNTARY_EXCESS_OPTIONS[vehicleType] || VOLUNTARY_EXCESS_OPTIONS.motorcycle;
   const availableExcessOptions = voluntaryExcessOptions;
-  
+
 
   // Show eco-friendly for electric vehicles by default
   const showEcoFriendly = vehicleType === 'electric_motorcycle' || vehicleType === 'electric_car';
-  
+  const showTowingCharge = !(
+    vehicleType === 'electric_motorcycle' ||
+    vehicleType === 'motorcycle'
+  );
+
   // Private rent discount available for specific vehicle types (non-government)
   const showPrivateRent = ['tempo', 'tractor', 'passenger_bus'].includes(vehicleType) && !formData.isGovernmentVehicle;
-  
+
   // Own goods carrying discount for trucks and buses (non-government)
   const showOwnGoodsCarrying = ['goods_truck'].includes(vehicleType) && !formData.isGovernmentVehicle;
-  
+
   // Direct discount is not available for government vehicles
   const showDirectDiscount = !formData.isGovernmentVehicle;
 
@@ -50,7 +54,7 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
             ))}
           </select>
         </div>
-        
+
         {/* Voluntary Excess */}
         <div className="mb-3">
           <label htmlFor="voluntaryExcess" className="form-label">
@@ -71,7 +75,7 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
           </select>
         </div>
       </div>
-      
+
       <div className="col-md-6">
         {/* Checkbox Options */}
         <div className="mb-3">
@@ -90,21 +94,23 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
               </label>
             </div>
           )}
-          
-          <div className="form-check mb-2">
-            <input
-              type="checkbox"
-              id="isTowingRequired"
-              name="isTowingRequired"
-              className="form-check-input"
-              checked={formData.isTowingRequired || false}
-              onChange={onChange}
-            />
-            <label className="form-check-label" htmlFor="isTowingRequired">
-              Towing Charge 
-            </label>
-          </div>
-          
+          {showTowingCharge && (
+            <div className="form-check mb-2">
+              <input
+                type="checkbox"
+                id="isTowingRequired"
+                name="isTowingRequired"
+                className="form-check-input"
+                checked={formData.isTowingRequired || false}
+                onChange={onChange}
+              />
+              <label className="form-check-label" htmlFor="isTowingRequired">
+                Towing Charge
+              </label>
+            </div>
+          )}
+
+
           {showEcoFriendly && (
             <div className="form-check mb-2">
               <input
@@ -120,7 +126,7 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
               </label>
             </div>
           )}
-          
+
           {showPrivateRent && (
             <div className="form-check mb-2">
               <input
@@ -132,11 +138,11 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
                 onChange={onChange}
               />
               <label className="form-check-label" htmlFor="isPrivateRent">
-                 Private Rent (25%)
+                Private Rent (25%)
               </label>
             </div>
           )}
-          
+
           {showOwnGoodsCarrying && (
             <div className="form-check mb-2">
               <input
@@ -148,7 +154,7 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
                 onChange={onChange}
               />
               <label className="form-check-label" htmlFor="isOwnGoodsCarrying">
-                 Used for Own Goods Carrying (25%)
+                Used for Own Goods Carrying (25%)
               </label>
             </div>
           )}

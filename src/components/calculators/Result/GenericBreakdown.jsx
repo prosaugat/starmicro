@@ -3,6 +3,7 @@ import MotorcycleBreakdown from './MotorcycleBreakdown';
 import TempoBreakdown from './TempoBreakdown';
 import { VehicleType } from '../../models/VehicleType';
 import PassengerBusBreakdown from './PassengerBusBreakdown';
+import TaxiBreakdown from './TaxiBreakdown';
 
 export const BreakdownComponentRegistry = {
   [VehicleType.private_car]: PrivateCarBreakdown,
@@ -10,9 +11,7 @@ export const BreakdownComponentRegistry = {
   [VehicleType.electric_motorcycle]: MotorcycleBreakdown, // Can reuse or create separate
   [VehicleType.tempo]: TempoBreakdown,
   [VehicleType.passenger_bus]: PassengerBusBreakdown,
-
-  // Add other vehicle types as needed:
-  // [VehicleType.taxi]: TaxiBreakdown,
+  [VehicleType.taxi]: TaxiBreakdown,
   // [VehicleType.goods_truck]: GoodsTruckBreakdown,
   // [VehicleType.tractor]: TractorBreakdown,
   // [VehicleType.electric_car]: ElectricCarBreakdown,

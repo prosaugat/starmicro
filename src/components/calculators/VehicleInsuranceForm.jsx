@@ -68,31 +68,13 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                     </div>
                 );
 
-            // case 'passenger_bus':
-            //     return (
-            //         <div className="col-md-6">
-            //             <InputField
-            //                 label="Passenger Carrying Capacity"
-            //                 name="passengerCarryingCapacity"
-            //                 value={formData.passengerCarryingCapacity}
-            //                 onChange={onInputChange}
-            //                 type="number"
-            //                 suffix="Persons"
-            //                 placeholder="20"
-            //                 required
-            //             />
-            //         </div>
-            //     );
-
-
-
             default:
                 return null;
         }
     };
 
     const renderPassengerFields = () => {
-        if (!['taxi', 'goods_truck'].includes(selectedVehicleType)) {
+        if (![ 'goods_truck'].includes(selectedVehicleType)) {
             return null;
         }
 
@@ -151,7 +133,7 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
         );
     };
     const renderSeatField = () => {
-        const seatVehicles = ['private_car', 'tempo', 'passenger_bus'];
+        const seatVehicles = ['private_car', 'tempo', 'passenger_bus','taxi'];
         if (seatVehicles.includes(selectedVehicleType)) {
             return (
                 <div className="col-md-6">
@@ -272,7 +254,7 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                             <InputField
                                 label="Number of Passengers"
                                 name="passengerCount"
-                                value={Math.max(0, (parseInt(formData.totalSeats) || 5) - 1)}
+                                value={Math.max(0, (parseInt(formData.totalSeats) || 2) - 1)}
                                 type="number"
                                 placeholder="0"
                                 min="0"
