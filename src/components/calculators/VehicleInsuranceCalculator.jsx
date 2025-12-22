@@ -87,6 +87,7 @@ const VehicleInsuranceCalculator = () => {
       ageOfVehicle: parseInt(formData.ageOfVehicle) || 0,
       cubicCapacity: parseInt(formData.cubicCapacity) || 0,
       wattage: parseInt(formData.wattage) || 0,
+      kilowatt:parseInt(formData.kilowatt) || 0,
       horsepower: parseInt(formData.horsepower) || 0,
       totalSeats: totalSeats,
       helperCount: parseInt(formData.helperCount) || 0,

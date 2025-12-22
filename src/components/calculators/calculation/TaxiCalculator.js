@@ -16,19 +16,19 @@ export class TaxiCalculator extends BaseCalculator {
   const{
     sumInsured,cubicCapacity,ageCategory
   }=params
-  // 1️⃣ Base premium: 2% of Sum Insured
+  //  Base premium: 2% of Sum Insured
   const basePremium = sumInsured * this.rate.od.base;
 
-  // 2️⃣ CC category (string)
+  //  CC category (string)
   const ccCategory = this.getCCCategory(cubicCapacity);
 
-  // 3️⃣ Fixed addition based on CC category
+  //  Fixed addition based on CC category
   const fixedAddition = this.rate.od.fixedAddition[ccCategory] || 0;
 
-  // 4️⃣ Add fixed addition to base premium
+  // Add fixed addition to base premium
   let premiumAfterAddition = basePremium + fixedAddition;
 
-  // 5️⃣ Apply age loading if vehicle age > 10
+  //  Apply age loading if vehicle age > 10
   if (ageCategory === "10+") {
     premiumAfterAddition = this.applyAgeLoading(
       premiumAfterAddition,
@@ -62,7 +62,7 @@ export class TaxiCalculator extends BaseCalculator {
 }
 
 
-  // ✅ CORRECT METHOD NAME for seat premium
+  // CORRECT METHOD NAME for seat premium
   calculateSeatPremium({ totalSeats = 5 }) {
     const driverRate = this.rate.seatPremium?.driver || 0;
     const passengerRate = this.rate.seatPremium?.passenger || 0;
@@ -73,7 +73,7 @@ export class TaxiCalculator extends BaseCalculator {
     const total = driverPremium + passengerPremium;
     
     return {
-      total: total, // ✅ Return a number, not an object with 'total' property
+      total: total, //  Return a number, not an object with 'total' property
       breakdown: {
         driver: driverPremium,
         passenger: passengerPremium,

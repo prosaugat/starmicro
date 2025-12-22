@@ -17,7 +17,7 @@ export const DiscountOptions = ({ vehicleType, formData, onChange }) => {
 
 
   // Show eco-friendly for electric vehicles by default
-  const showEcoFriendly = vehicleType === 'electric_motorcycle' || vehicleType === 'electric_car';
+  const showEcoFriendly = vehicleType === 'electric_motorcycle';
   const showTowingCharge = !(
     vehicleType === 'electric_motorcycle' ||
     vehicleType === 'motorcycle'

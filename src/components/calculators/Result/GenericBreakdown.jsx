@@ -5,6 +5,7 @@ import { VehicleType } from '../../models/VehicleType';
 import PassengerBusBreakdown from './PassengerBusBreakdown';
 import TaxiBreakdown from './TaxiBreakdown';
 import ElectricMotorcycleBreakdown from './ElectricMotorcycleBreakdown';
+import ElectricCarBreakdown from './ElectricCarBreakDown';
 
 export const BreakdownComponentRegistry = {
   [VehicleType.private_car]: PrivateCarBreakdown,
@@ -13,9 +14,9 @@ export const BreakdownComponentRegistry = {
   [VehicleType.tempo]: TempoBreakdown,
   [VehicleType.passenger_bus]: PassengerBusBreakdown,
   [VehicleType.taxi]: TaxiBreakdown,
+  [VehicleType.electric_car]: ElectricCarBreakdown,
   // [VehicleType.goods_truck]: GoodsTruckBreakdown,
   // [VehicleType.tractor]: TractorBreakdown,
-  // [VehicleType.electric_car]: ElectricCarBreakdown,
 };
 
 // Fallback generic breakdown component

@@ -82,6 +82,21 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                         />
                     </div>
                 );
+            case 'electric_car':
+                return (
+                    <div className="col-md-6">
+                        <InputField
+                            label="Kilowatt (KW)"
+                            name="kilowatt"
+                            value={formData.kilowatt || ''}
+                            onChange={onInputChange}
+                            type="number"
+                            suffix="KW"
+                            placeholder="15"
+                            required
+                        />
+                    </div>
+                );
 
             default:
                 return null;
@@ -148,7 +163,7 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
         );
     };
     const renderSeatField = () => {
-        const seatVehicles = ['private_car', 'tempo', 'passenger_bus', 'taxi'];
+        const seatVehicles = ['private_car', 'tempo', 'passenger_bus', 'taxi', 'electric_car'];
         if (seatVehicles.includes(selectedVehicleType)) {
             return (
                 <div className="col-md-6">
@@ -269,15 +284,17 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                             <InputField
                                 label="Number of Passengers"
                                 name="passengerCount"
-                                value={Math.max(0, (parseInt(formData.totalSeats) || 2) - 1)}
+                                value={
+                                    formData.totalSeats && Number(formData.totalSeats) > 0
+                                        ? Number(formData.totalSeats) - 1
+                                        : 0
+                                }
                                 type="number"
-                                placeholder="0"
-                                min="0"
-                                readOnly={true}
-                                disabled={true}
+                                readOnly
                             />
                         </div>
                     )}
+
                 </div>
             )}
 
