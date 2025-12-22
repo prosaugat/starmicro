@@ -1,6 +1,6 @@
 // src/components/calculators/calculation/GoodsTruckCalculator.js
 import { BaseCalculator } from "./base/BaseCalculator";
-import { GoodsTruckRates } from "../rates/GoodsTruck";
+import { GoodsTruckRates } from "../rates/GoodsTruck.js";
 
 export class GoodsTruckCalculator extends BaseCalculator {
   constructor(isGovernment = false) {
