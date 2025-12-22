@@ -1,5 +1,5 @@
-import { tractorRates } from "../Rates/Tractor";
-import { BaseCalculator } from "./Base/BaseCalculator";
+import { tractorRates } from "../rates/Tractor";
+import { BaseCalculator } from "./base/BaseCalculator";
 
 export class TractorCalculator extends BaseCalculator{
     constructor(isGovernment = false) {

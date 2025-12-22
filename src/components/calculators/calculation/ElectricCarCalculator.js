@@ -2,7 +2,7 @@
 // calculators/ElectricCarCalculator.js
 
 import { ElectricCarRates } from "../Rates/electricCar.js";
-import { BaseCalculator } from "./Base/BaseCalculator.js";
+import { BaseCalculator } from "./base/BaseCalculator.js";
 
 export class ElectricCarCalculator extends BaseCalculator {
   constructor(isGovernment = false) {

@@ -1,6 +1,6 @@
 
-import { TempoRates } from "../Rates/Tempo";
-import { BaseCalculator } from "./Base/BaseCalculator";
+import { TempoRates } from "../rates/Tempo";
+import { BaseCalculator } from "./base/BaseCalculator";
 
 export class TempoCalculator extends BaseCalculator {
   constructor(isGovernment = false) {
