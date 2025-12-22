@@ -4,11 +4,12 @@ import TempoBreakdown from './TempoBreakdown';
 import { VehicleType } from '../../models/VehicleType';
 import PassengerBusBreakdown from './PassengerBusBreakdown';
 import TaxiBreakdown from './TaxiBreakdown';
+import ElectricMotorcycleBreakdown from './ElectricMotorcycleBreakdown';
 
 export const BreakdownComponentRegistry = {
   [VehicleType.private_car]: PrivateCarBreakdown,
   [VehicleType.motorcycle]: MotorcycleBreakdown,
-  [VehicleType.electric_motorcycle]: MotorcycleBreakdown, // Can reuse or create separate
+  [VehicleType.electric_motorcycle]: ElectricMotorcycleBreakdown, // Can reuse or create separate
   [VehicleType.tempo]: TempoBreakdown,
   [VehicleType.passenger_bus]: PassengerBusBreakdown,
   [VehicleType.taxi]: TaxiBreakdown,
@@ -45,6 +46,7 @@ export const GenericBreakdown = ({ result, isGovernment }) => {
   const ncdYears = formData.ncdYears || '0';
   const isDirectDiscount = formData.isDirectDiscount || false;
   const isPrivateRent = formData.isPrivateRent || false;
+  const isEcoFriendly = formData.isEcoFriendly || true;
   const totalSeats = parseInt(formData.totalSeats) || 5;
   
   // Calculate intermediate values
@@ -57,8 +59,8 @@ export const GenericBreakdown = ({ result, isGovernment }) => {
   let afterSpecialDiscounts = afterNCD;
   let specialDiscountAmount = 0;
   
-  if ((isDirectDiscount || isPrivateRent) && !isGovernment) {
-    const discountRate = (isDirectDiscount ? 0.025 : 0) + (isPrivateRent ? 0.25 : 0);
+  if ((isDirectDiscount || isPrivateRent || isEcoFriendly) && !isGovernment) {
+    const discountRate = (isDirectDiscount ? 0.025 : 0) + (isPrivateRent ? 0.25 : 0)+(isEcoFriendly?0.25:0);
     specialDiscountAmount = afterNCD * discountRate;
     afterSpecialDiscounts = afterNCD - specialDiscountAmount;
   }
@@ -108,7 +110,7 @@ export const GenericBreakdown = ({ result, isGovernment }) => {
         <>
           <tr>
             <td className="ps-4">
-              Less: {isDirectDiscount && isPrivateRent ? 'Direct & Private Rent' : 
+              Less: {isDirectDiscount && isPrivateRent && isEcoFriendly ? 'Direct & Private Rent' : 
                      isDirectDiscount ? 'Direct' : 'Private Rent'} Discount
             </td>
             <td className="text-end">-{formatCurrency(specialDiscountAmount)}</td>

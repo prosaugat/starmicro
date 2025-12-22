@@ -6,8 +6,8 @@ import { GoodsTruckCalculator } from '../components/calculators/calculation/Good
 import { PassengerBusCalculator } from '../components/calculators/calculation/PassengerBusCalculator';
 import { TractorCalculator } from '../components/calculators/calculation/TractorCalculator';
 import { TempoCalculator } from '../components/calculators/calculation/TempoCalculator';
-import { ElectricMotorcycleCalculator } from '../components/calculators/calculation/ElectricMotorcycleCalculator';
 import { ElectricCarCalculator } from '../components/calculators/calculation/ElectricCarCalculator';
+import { ElectricMotorcycleCalculator } from '../components/calculators/calculation/ElectricMotorcycleCalculator';
 
 
 const CALCULATORS = {

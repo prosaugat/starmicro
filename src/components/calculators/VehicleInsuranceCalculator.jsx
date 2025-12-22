@@ -21,7 +21,7 @@ const initialFormData = {
   isTowingRequired: false,
   rsmtCoverage: false,
   rsmtCoverageType: 'vehicle',
-  isEcoFriendly: false,
+  isEcoFriendly: true,
   isPrivateRent: false,
   isOwnGoodsCarrying: false,
   goodsCarryingCapacity: '',
@@ -54,7 +54,7 @@ const VehicleInsuranceCalculator = () => {
   }
 
   // Vehicle-specific validations
-  if (['motorcycle', 'electric_motorcycle'].includes(selectedVehicleType) && !formData.cubicCapacity) {
+  if (['motorcycle'].includes(selectedVehicleType) && !formData.cubicCapacity) {
     alert('Please enter Cubic Capacity for motorcycles');
     return;
   }
@@ -86,6 +86,7 @@ const VehicleInsuranceCalculator = () => {
       sumInsured: parseFloat(formData.sumInsured),
       ageOfVehicle: parseInt(formData.ageOfVehicle) || 0,
       cubicCapacity: parseInt(formData.cubicCapacity) || 0,
+      wattage: parseInt(formData.wattage) || 0,
       horsepower: parseInt(formData.horsepower) || 0,
       totalSeats: totalSeats,
       helperCount: parseInt(formData.helperCount) || 0,
@@ -97,9 +98,7 @@ const VehicleInsuranceCalculator = () => {
       isGovernmentVehicle: formData.isGovernmentVehicle || false,
       rsmtCoverage: formData.rsmtCoverage || false,
       rsmtCoverageType: formData.rsmtCoverageType || 'vehicle',
-      // Use the calculated RSMT passenger count
       passengerCount: rsmtPassengerCount,
-      // Keep original passengerCount for seat premium calculation
       originalPassengerCount: parseInt(formData.passengerCount) || 0,
     };
 

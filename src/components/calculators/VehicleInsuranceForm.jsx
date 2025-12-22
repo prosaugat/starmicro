@@ -18,8 +18,7 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
     const renderVehicleSpecificFields = () => {
         switch (selectedVehicleType) {
             case 'motorcycle':
-            case 'electric_motorcycle':
-            case 'private_car': // Add private_car here
+            case 'private_car':
             case 'taxi':
             case 'tempo':
                 return (
@@ -68,13 +67,29 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                     </div>
                 );
 
+            case 'electric_motorcycle':
+                return (
+                    <div className="col-md-6">
+                        <InputField
+                            label="Wattage"
+                            name="wattage"
+                            value={formData.wattage || ''}
+                            onChange={onInputChange}
+                            type="number"
+                            suffix="W"
+                            placeholder="800"
+                            required
+                        />
+                    </div>
+                );
+
             default:
                 return null;
         }
     };
 
     const renderPassengerFields = () => {
-        if (![ 'goods_truck'].includes(selectedVehicleType)) {
+        if (!['goods_truck'].includes(selectedVehicleType)) {
             return null;
         }
 
@@ -133,7 +148,7 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
         );
     };
     const renderSeatField = () => {
-        const seatVehicles = ['private_car', 'tempo', 'passenger_bus','taxi'];
+        const seatVehicles = ['private_car', 'tempo', 'passenger_bus', 'taxi'];
         if (seatVehicles.includes(selectedVehicleType)) {
             return (
                 <div className="col-md-6">

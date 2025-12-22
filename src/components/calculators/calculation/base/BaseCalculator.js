@@ -123,22 +123,24 @@ export class BaseCalculator {
     const odResult = this.calculateOwnDamage({ ...params, ageCategory });
     const tpResult = this.calculateThirdParty({ ...params, ageCategory });
     // In BaseCalculator.compute() method
-const rsmtResult = this.calculateRSMT({
-  sumInsured: params.sumInsured,
-  driverCount: params.driverCount || 1,
-  passengerCount: params.passengerCount || 0, // This should now be correct
-  helperCount: params.helperCount || 0,
-  conductorCount: params.conductorCount || 0,
-  isRSMTCoverage: params.rsmtCoverage || false,
-  rsmtCoverageType: params.rsmtCoverageType || "vehicle",
-});
+    const rsmtResult = this.calculateRSMT({
+      sumInsured: params.sumInsured,
+      driverCount: params.driverCount || 1,
+      passengerCount: params.passengerCount || 0, // This should now be correct
+      helperCount: params.helperCount || 0,
+      conductorCount: params.conductorCount || 0,
+      isRSMTCoverage: params.rsmtCoverage || false,
+      rsmtCoverageType: params.rsmtCoverageType || "vehicle",
+    });
     const seatResult = this.calculateSeatPremium(params);
 
     // Apply discounts to OD premium
+    // Apply discounts to OD premium
     let odPremium = odResult.total;
     odPremium = this.applyVoluntaryExcessDiscount(odPremium, params.voluntaryExcess);
-    odPremium = this.applySpecialDiscounts(odPremium, params);
     odPremium = this.applyNCDDiscount(odPremium, parseInt(params.ncdYears || '0'));
+    // Special discounts must directly modify the premium value
+    odPremium = this.applySpecialDiscounts(odPremium, params);
 
     // Apply NCD to TP premium
     const tpPremium = this.applyNCDDiscount(tpResult.total, parseInt(params.ncdYears || '0'));
@@ -254,7 +256,7 @@ const rsmtResult = this.calculateRSMT({
         ncdYears: params.ncdYears || '0',
         isDirectDiscount: params.isDirectDiscount || false,
         isPrivateRent: params.isPrivateRent || false,
-        isEcoFriendly: params.isEcoFriendly || false,
+        isEcoFriendly: params.isEcoFriendly || true,
         isOwnGoodsCarrying: params.isOwnGoodsCarrying || false,
         isGovernment: this.isGovernment,
         vehicleType: this.getVehicleType()

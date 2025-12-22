@@ -158,7 +158,7 @@ export class ElectricCarCalculator extends BaseCalculator {
     // Apply special discounts (only direct discount)
     odPremium = this.applySpecialDiscounts(odPremium, {
       isDirectDiscount,
-      isEcoFriendly: false, // No eco-friendly discount for electric cars
+      isEcoFriendly: true, // No eco-friendly discount for electric cars
     });
 
     // Calculate Third Party Premium
