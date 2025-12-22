@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import ActionBtn from "../common/buttons/ActionBtn";
-import affordable from "../../assets/images/slides/affordable.png";
-import reliable from "../../assets/images/slides/reliable.png";
-import trust from "../../assets/images/slides/trustworthy.png";
-import sustainable from "../../assets/images/slides/sustainable.png";
+import affordable from "../../assets/images/slides/affordable.jpg";
+import reliable from "../../assets/images/slides/reliable.jpg";
+import trust from "../../assets/images/slides/trustworthy.jpg";
+import sustainable from "../../assets/images/slides/sustainable.jpg";
 import "../../index.css";
 
 const coreValues = [
