@@ -1,5 +1,5 @@
 
-import { TempoRates } from "../rates/Tempo.js";
+import { TempoRates } from "../rates/tempo.js";
 import { BaseCalculator } from "./base/BaseCalculator";
 
 export class TempoCalculator extends BaseCalculator {
