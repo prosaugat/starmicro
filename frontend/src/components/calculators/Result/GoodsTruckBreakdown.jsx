@@ -197,15 +197,7 @@ const GoodsTruckBreakdown = ({ result, isGovernment }) => {
         </>
       )}
       
-      {/* === Towing Charge === */}
-      {parseFloat(towingCharge) > 0 && (
-        <tr>
-          <td className="pt-3">Add: Towing Charge</td>
-          <td className="text-end fw-bold">
-            {formatCurrency(towingCharge)}
-          </td>
-        </tr>
-      )}
+    
       
       {/* === Final OD Premium === */}
       <tr>
@@ -355,6 +347,16 @@ const GoodsTruckBreakdown = ({ result, isGovernment }) => {
             </td>
           </tr>
         </>
+      )}
+
+        {/* === Towing Charge === */}
+      {parseFloat(towingCharge) > 0 && (
+        <tr>
+          <td className="pt-3">Add: Towing Charge</td>
+          <td className="text-end fw-bold">
+            {formatCurrency(towingCharge)}
+          </td>
+        </tr>
       )}
       
       {/* === Grand Subtotal (A+B+C+D) === */}

@@ -231,7 +231,7 @@ buildResult({
   const totalPremium = subtotal + vat + stampDuty;
 
   // Get original premium before ANY discounts (after age loading)
-  const odPremiumBeforeDiscounts = odBreakdown?.basePremium || odPremium;
+  const odPremiumBeforeDiscounts = odBreakdown?.premiumWithAgeLoading || odPremium;
   
   // Calculate intermediate discount amounts
   const voluntaryExcessRate = this.getVoluntaryExcessDiscountRate(parseInt(params.voluntaryExcess || '0'));

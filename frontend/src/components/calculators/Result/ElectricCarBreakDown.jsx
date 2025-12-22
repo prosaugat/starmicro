@@ -1,7 +1,7 @@
-// src/components/calculators/Result/ElectricCarBreakdown.jsx
+// src/components/calculators/Result/ElectricMotorcycleBreakdown.jsx
 import React from 'react';
 
-const ElectricCarBreakdown = ({ result, isGovernment }) => {
+const ElectricMotorcycleBreakdown = ({ result, isGovernment }) => {
   const {
     odPremium,
     odPremiumBeforeDiscounts,
@@ -10,62 +10,43 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
     rsmtPremium,
     rsmtBreakdown,
     towingCharge,
-    seatPremium,
-    seatBreakdown,
     subtotal,
     vat,
     stampDuty,
     totalPremium,
     breakdown: calcBreakdown = {},
-    formData = {}
+    formData
   } = result;
-  
-  const {
-    sumInsured = 0,
-    kilowatt = 0,
-    totalSeats = 5,
-    ageOfVehicle = 0,
-    ncdYears = '0',
-    voluntaryExcess = '0',
-    isDirectDiscount = false,
-    isTowingRequired = false,
-    rsmtCoverage = false,
-    rsmtCoverageType = 'vehicle'
-  } = formData;
-  
+
+  const wattage = parseInt(formData.wattage) || 0;
+  const ncdYears = formData.ncdYears || '0';
+  const voluntaryExcess = parseInt(formData.voluntaryExcess) || 0;
+  const isDirectDiscount = formData.isDirectDiscount || false;
+  const isEcoFriendly = formData.isEcoFriendly || true;
+  const isTowingRequired = formData.isTowingRequired || false;
+  const rsmtCoverageType = formData.rsmtCoverageType || 'vehicle';
+
   const formatCurrency = (value) => {
     return parseFloat(value || 0).toFixed(2);
   };
-  
-  const kwCategory = result.odBreakdown?.kwCategory || '<20kw';
-  const kwCategoryDisplay = kwCategory === '<20kw' ? 'Below 20 kW' : 'Above 20 kW';
-  
-  // Calculate intermediate values from breakdown
-  const basePremiumBelow20Lakh = result.odBreakdown?.first20Lakh * result.odBreakdown?.baseRates?.below20Lakh || 0;
-  const basePremiumAbove20Lakh = result.odBreakdown?.above20LakhPremium || 0;
-  const totalBasePremium = basePremiumBelow20Lakh + basePremiumAbove20Lakh;
-  const kwDiscount = result.odBreakdown?.kwDiscount || 0;
-  const afterKWDiscount = totalBasePremium - kwDiscount;
-  
-  // Amount after Age Loading
-  const ageLoadingAmount = afterKWDiscount * (calcBreakdown.ageLoading || 0);
-  const afterAgeLoading = afterKWDiscount + ageLoadingAmount;
-  
-  // Amount after Voluntary Excess
-  const voluntaryExcessDiscountAmount = afterAgeLoading * (calcBreakdown.voluntaryExcessDiscount || 0);
-  const afterVoluntaryExcess = afterAgeLoading - voluntaryExcessDiscountAmount;
-  
-  // Amount after NCD
-  const ncdDiscountAmount = afterVoluntaryExcess * (calcBreakdown.ncdDiscount || 0);
-  const afterNCD = afterVoluntaryExcess - ncdDiscountAmount;
-  
-  // Amount after Direct Discount
-  let afterDirectDiscount = afterNCD;
-  let directDiscountAmount = 0;
-  if (isDirectDiscount && !isGovernment) {
-    directDiscountAmount = afterNCD * 0.025;
-    afterDirectDiscount = afterNCD - directDiscountAmount;
-  }
+
+  // ✅ Use ONLY precomputed discount values
+  const {
+    voluntaryExcessAmount = 0,
+    afterVoluntaryExcess = 0,
+    ncdAmount = 0,
+    afterNCD = 0,
+    specialDiscountAmount = 0,
+    afterSpecialDiscounts = 0
+  } = result.discountBreakdown || {};
+
+  // Optional: infer label for special discount (do NOT recalculate amount)
+  const getSpecialDiscountLabel = () => {
+    const labels = [];
+    if (isEcoFriendly) labels.push('Eco-Friendly');
+    if (isDirectDiscount) labels.push('Direct');
+    return labels.length ? ` (${labels.join(' + ')})` : '';
+  };
 
   return (
     <>
@@ -75,67 +56,35 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
         <td className="text-end fw-bold"></td>
       </tr>
       <tr>
-        <td>Basic Premium</td>
-        <td className="text-end"></td>
-      </tr>
-      <tr>
-        <td className="ps-4">
-          Below 20 Lakh ({kwCategoryDisplay})
-        </td>
+        <td>Basic Rate (1.5% of Sum Insured)</td>
         <td className="text-end">
-          {formatCurrency(basePremiumBelow20Lakh)}
+          {formatCurrency(odPremiumBeforeDiscounts)}
         </td>
       </tr>
-      {result.odBreakdown?.remainingSumInsured > 0 && (
-        <tr>
-          <td className="ps-4">
-            Above 20 Lakh
-          </td>
-          <td className="text-end">
-            {formatCurrency(basePremiumAbove20Lakh)}
-          </td>
-        </tr>
-      )}
-      
-      {/* === kW Discount === */}
-      <tr>
-        <td className="pt-3">Less: kW Discount</td>
-        <td className="text-end">
-          {formatCurrency(kwDiscount)}
-        </td>
-      </tr>
-      <tr>
-        <td className="ps-4 fw-bold">Subtotal After kW Discount</td>
-        <td className="text-end fw-bold">
-          {formatCurrency(afterKWDiscount)}
-        </td>
-      </tr>
-      
-      {/* === Age Loading === */}
       {calcBreakdown.ageLoading > 0 && (
         <>
           <tr>
-            <td className="pt-3">Add: Age Loading ({(calcBreakdown.ageLoading * 100).toFixed(0)}%)</td>
+            <td className="ps-4">Add: Age Loading ({(calcBreakdown.ageLoading * 100).toFixed(0)}%)</td>
             <td className="text-end">
-              {formatCurrency(ageLoadingAmount)}
+              {formatCurrency(parseFloat(result.odBreakdown?.premiumWithAgeLoading || 0) - parseFloat(odPremiumBeforeDiscounts))}
             </td>
           </tr>
           <tr>
             <td className="ps-4 fw-bold">Subtotal After Age Loading</td>
             <td className="text-end fw-bold">
-              {formatCurrency(afterAgeLoading)}
+              {formatCurrency(result.odBreakdown?.premiumWithAgeLoading || 0)}
             </td>
           </tr>
         </>
       )}
-      
+
       {/* === Voluntary Excess Discount === */}
-      {calcBreakdown.voluntaryExcessDiscount > 0 && (
+      {parseFloat(voluntaryExcessAmount) > 0 && (
         <>
           <tr>
             <td className="pt-3">Less: Voluntary Excess ({voluntaryExcess})</td>
             <td className="text-end">
-              {formatCurrency(voluntaryExcessDiscountAmount)}
+              {formatCurrency(voluntaryExcessAmount)}
             </td>
           </tr>
           <tr>
@@ -146,14 +95,14 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
           </tr>
         </>
       )}
-      
+
       {/* === NCD Discount === */}
-      {calcBreakdown.ncdDiscount > 0 && (
+      {parseFloat(ncdAmount) > 0 && (
         <>
           <tr>
             <td className="pt-3">Less: No Claim Discount ({ncdYears} Years)</td>
             <td className="text-end">
-              {formatCurrency(ncdDiscountAmount)}
+              {formatCurrency(ncdAmount)}
             </td>
           </tr>
           <tr>
@@ -164,19 +113,25 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
           </tr>
         </>
       )}
-      
-      {/* === Direct Discount === */}
-      {isDirectDiscount && !isGovernment && (
+
+      {/* === Special Discounts === */}
+      {parseFloat(specialDiscountAmount) > 0 && (
         <>
           <tr>
-            <td className="pt-3">Less: Direct Discount (2.5%)</td>
+            <td className="pt-3">Less: Special Discount{getSpecialDiscountLabel()}</td>
             <td className="text-end">
-              {formatCurrency(directDiscountAmount)}
+              {formatCurrency(specialDiscountAmount)}
+            </td>
+          </tr>
+          <tr>
+            <td className="ps-4 fw-bold">Subtotal After Special Discounts</td>
+            <td className="text-end fw-bold">
+              {formatCurrency(afterSpecialDiscounts)}
             </td>
           </tr>
         </>
       )}
-      
+
       {/* === Final OD Premium === */}
       <tr>
         <td className="ps-4 fw-bold">Final Own Damage Premium</td>
@@ -184,19 +139,22 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
           {formatCurrency(odPremium)}
         </td>
       </tr>
-      
+
       {/* === Third Party Premium === */}
       <tr>
         <td className="pt-3 fw-bold">Third Party Premium</td>
         <td className="text-end fw-bold"></td>
       </tr>
       <tr>
-        <td className="ps-4">{kwCategoryDisplay}</td>
+        <td className="ps-4">
+          {wattage <= 800 ? 'Below 800 Watt' :
+            wattage <= 1200 ? '800 Watt to 1200 Watt' : 'Above 1200 Watt'}
+        </td>
         <td className="text-end">
           {formatCurrency(tpPremiumBeforeNCD)}
         </td>
       </tr>
-      
+
       {calcBreakdown.ncdDiscount > 0 && (
         <>
           <tr>
@@ -213,7 +171,7 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
           </tr>
         </>
       )}
-      
+
       {calcBreakdown.ncdDiscount === 0 && (
         <tr>
           <td className="ps-4 fw-bold">Final TP Premium</td>
@@ -222,37 +180,9 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
           </td>
         </tr>
       )}
-      
-      {/* === Seat Accident Covers === */}
-      {parseFloat(seatPremium) > 0 && (
-        <>
-          <tr>
-            <td className="pt-3 fw-bold">Seat Accident Covers</td>
-            <td className="text-end fw-bold"></td>
-          </tr>
-          <tr>
-            <td className="ps-4">Driver</td>
-            <td className="text-end">
-              {formatCurrency(isGovernment ? 600 : 700)}
-            </td>
-          </tr>
-          <tr>
-            <td className="ps-4">Passenger (x{(totalSeats - 1)})</td>
-            <td className="text-end">
-              {formatCurrency((totalSeats - 1) * (isGovernment ? 600 : 700))}
-            </td>
-          </tr>
-          <tr>
-            <td className="ps-4 fw-bold">Total Seat Premium</td>
-            <td className="text-end fw-bold">
-              {formatCurrency(seatPremium)}
-            </td>
-          </tr>
-        </>
-      )}
-      
+
       {/* === RSMT === */}
-      {parseFloat(rsmtPremium) > 0 && rsmtCoverage && (
+      {parseFloat(rsmtPremium) > 0 && (
         <>
           <tr>
             <td className="pt-3 fw-bold">RSD, MD and Terrorism</td>
@@ -288,7 +218,7 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
           </tr>
         </>
       )}
-      
+
       {/* === Towing === */}
       {parseFloat(towingCharge) > 0 && (
         <tr>
@@ -298,15 +228,15 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
           </td>
         </tr>
       )}
-      
-      {/* === Grand Subtotal (A+B+C+D) === */}
+
+      {/* === Grand Subtotal === */}
       <tr>
-        <td className="pt-3 fw-bold">Subtotal (OD + TP + Seat + RSMT + Towing)</td>
+        <td className="pt-3 fw-bold">Subtotal (OD + TP + RSMT + Towing)</td>
         <td className="text-end fw-bold">
           {formatCurrency(subtotal)}
         </td>
       </tr>
-      
+
       {/* === Taxes === */}
       <tr>
         <td className="pt-3">Add: VAT 13%</td>
@@ -320,7 +250,7 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
           {formatCurrency(stampDuty)}
         </td>
       </tr>
-      
+
       {/* === Final Total === */}
       <tr className="table-warning">
         <td className="fw-bold fs-5">Total Premium Payable</td>
@@ -332,4 +262,4 @@ const ElectricCarBreakdown = ({ result, isGovernment }) => {
   );
 };
 
-export default ElectricCarBreakdown;
+export default ElectricMotorcycleBreakdown;

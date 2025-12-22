@@ -1,9 +1,9 @@
+// src/components/calculators/Result/TempoBreakdown.jsx
 import React from 'react';
 
 const TempoBreakdown = ({ result, isGovernment }) => {
   const {
     odPremium,
-    odPremiumBeforeDiscounts,
     tpPremiumBeforeNCD,
     tpPremium,
     rsmtPremium,
@@ -16,11 +16,11 @@ const TempoBreakdown = ({ result, isGovernment }) => {
     stampDuty,
     totalPremium,
     breakdown: calcBreakdown,
-    formData
+    formData,
+    odBreakdown
   } = result;
   
   const cubicCapacity = parseInt(formData.cubicCapacity) || 0;
-  const ageOfVehicle = parseInt(formData.ageOfVehicle) || 0;
   const ncdYears = formData.ncdYears || '0';
   const voluntaryExcess = parseInt(formData.voluntaryExcess) || 0;
   const isDirectDiscount = formData.isDirectDiscount || false;
@@ -31,33 +31,27 @@ const TempoBreakdown = ({ result, isGovernment }) => {
   const formatCurrency = (value) => {
     return parseFloat(value || 0).toFixed(2);
   };
-  
-  // Calculate intermediate values
-  const afterAgeLoading = parseFloat(odPremiumBeforeDiscounts);
-  
-  // Amount after Voluntary Excess
-  const voluntaryExcessDiscountAmount = afterAgeLoading * (calcBreakdown.voluntaryExcessDiscount || 0);
-  const afterVoluntaryExcess = afterAgeLoading - voluntaryExcessDiscountAmount;
-  
-  // Amount after NCD
-  const ncdDiscountAmount = afterVoluntaryExcess * (calcBreakdown.ncdDiscount || 0);
-  const afterNCD = afterVoluntaryExcess - ncdDiscountAmount;
-  
-  // Amount after Private Rent Discount
-  let afterPrivateRent = afterNCD;
-  let privateRentDiscountAmount = 0;
-  if (isPrivateRent && !isGovernment) {
-    privateRentDiscountAmount = afterNCD * 0.25;
-    afterPrivateRent = afterNCD - privateRentDiscountAmount;
-  }
-  
-  // Amount after Direct Discount
-  let afterDirectDiscount = afterPrivateRent;
-  let directDiscountAmount = 0;
-  if (isDirectDiscount && !isGovernment) {
-    directDiscountAmount = afterPrivateRent * 0.025;
-    afterDirectDiscount = afterPrivateRent - directDiscountAmount;
-  }
+
+  // Get precomputed discount amounts
+  const { 
+    voluntaryExcessAmount = 0, 
+    afterVoluntaryExcess = 0, 
+    ncdAmount = 0, 
+    afterNCD = 0, 
+    specialDiscountAmount = 0, 
+    afterSpecialDiscounts = 0 
+  } = result.discountBreakdown || {};
+
+  // Get label for special discounts
+  const getSpecialDiscountLabel = () => {
+    const labels = [];
+    if (isPrivateRent) labels.push('Private Rent');
+    if (isDirectDiscount) labels.push('Direct');
+    return labels.length ? ` (${labels.join(' + ')})` : '';
+  };
+
+  // Get after age loading amount
+  const afterAgeLoading = parseFloat(odBreakdown?.premiumAfterAgeLoading || odBreakdown?.basePremium || 0);
 
   return (
     <>
@@ -69,33 +63,35 @@ const TempoBreakdown = ({ result, isGovernment }) => {
       <tr>
         <td>Basic Rate (1.25% of Sum Insured)</td>
         <td className="text-end">
-          {formatCurrency(afterAgeLoading)}
+          {formatCurrency(odBreakdown?.basePremium || 0)}
         </td>
       </tr>
-      {calcBreakdown.ageLoading > 0 && (
+      
+      {/* === Age Loading === */}
+      {calcBreakdown?.ageLoading > 0 && odBreakdown?.premiumAfterAgeLoading > odBreakdown?.basePremium && (
         <>
           <tr>
             <td className="ps-4">Add: Age Loading ({(calcBreakdown.ageLoading * 100).toFixed(0)}%)</td>
             <td className="text-end">
-              {formatCurrency(parseFloat(odPremiumBeforeDiscounts) * calcBreakdown.ageLoading)}
+              {formatCurrency(odBreakdown?.premiumAfterAgeLoading - odBreakdown?.basePremium)}
             </td>
           </tr>
           <tr>
             <td className="ps-4 fw-bold">Subtotal After Age Loading</td>
             <td className="text-end fw-bold">
-              {formatCurrency(afterAgeLoading)}
+              {formatCurrency(odBreakdown?.premiumAfterAgeLoading)}
             </td>
           </tr>
         </>
       )}
       
       {/* === Voluntary Excess Discount === */}
-      {calcBreakdown.voluntaryExcessDiscount > 0 && (
+      {parseFloat(voluntaryExcessAmount) > 0 && (
         <>
           <tr>
             <td className="pt-3">Less: Voluntary Excess ({voluntaryExcess})</td>
             <td className="text-end">
-              {formatCurrency(voluntaryExcessDiscountAmount)}
+              {formatCurrency(voluntaryExcessAmount)}
             </td>
           </tr>
           <tr>
@@ -108,12 +104,12 @@ const TempoBreakdown = ({ result, isGovernment }) => {
       )}
       
       {/* === NCD Discount === */}
-      {calcBreakdown.ncdDiscount > 0 && (
+      {parseFloat(ncdAmount) > 0 && (
         <>
           <tr>
             <td className="pt-3">Less: No Claim Discount ({ncdYears} Years)</td>
             <td className="text-end">
-              {formatCurrency(ncdDiscountAmount)}
+              {formatCurrency(ncdAmount)}
             </td>
           </tr>
           <tr>
@@ -125,31 +121,19 @@ const TempoBreakdown = ({ result, isGovernment }) => {
         </>
       )}
       
-      {/* === Private Rent Discount === */}
-      {isPrivateRent && !isGovernment && (
+      {/* === Special Discounts (Private Rent + Direct) === */}
+      {parseFloat(specialDiscountAmount) > 0 && (
         <>
           <tr>
-            <td className="pt-3">Less: Private Rent Discount (25%)</td>
+            <td className="pt-3">Less: Special Discount{getSpecialDiscountLabel()}</td>
             <td className="text-end">
-              {formatCurrency(privateRentDiscountAmount)}
+              {formatCurrency(specialDiscountAmount)}
             </td>
           </tr>
           <tr>
-            <td className="ps-4 fw-bold">Subtotal After Private Rent Discount</td>
+            <td className="ps-4 fw-bold">Subtotal After Special Discounts</td>
             <td className="text-end fw-bold">
-              {formatCurrency(afterPrivateRent)}
-            </td>
-          </tr>
-        </>
-      )}
-      
-      {/* === Direct Discount === */}
-      {isDirectDiscount && !isGovernment && (
-        <>
-          <tr>
-            <td className="pt-3">Less: Direct Discount (2.5%)</td>
-            <td className="text-end">
-              {formatCurrency(directDiscountAmount)}
+              {formatCurrency(afterSpecialDiscounts)}
             </td>
           </tr>
         </>
@@ -177,7 +161,7 @@ const TempoBreakdown = ({ result, isGovernment }) => {
         </td>
       </tr>
       
-      {calcBreakdown.ncdDiscount > 0 && (
+      {calcBreakdown?.ncdDiscount > 0 && (
         <>
           <tr>
             <td className="ps-4">Less: No Claim Discount</td>
@@ -194,7 +178,7 @@ const TempoBreakdown = ({ result, isGovernment }) => {
         </>
       )}
       
-      {calcBreakdown.ncdDiscount === 0 && (
+      {calcBreakdown?.ncdDiscount === 0 && (
         <tr>
           <td className="ps-4 fw-bold">Final TP Premium</td>
           <td className="text-end fw-bold">
@@ -204,7 +188,7 @@ const TempoBreakdown = ({ result, isGovernment }) => {
       )}
       
       {/* === Seat Accident Covers === */}
-      {parseFloat(seatPremium) > 0 && (
+      {parseFloat(seatPremium) > 0 && seatBreakdown && (
         <>
           <tr>
             <td className="pt-3 fw-bold">Seat Accident Covers</td>
@@ -213,13 +197,13 @@ const TempoBreakdown = ({ result, isGovernment }) => {
           <tr>
             <td className="ps-4">Driver</td>
             <td className="text-end">
-              {formatCurrency(isGovernment ? 600 : 700)}
+              {formatCurrency(seatBreakdown.driver)}
             </td>
           </tr>
           <tr>
             <td className="ps-4">Passenger (x{(totalSeats - 1)})</td>
             <td className="text-end">
-              {formatCurrency((totalSeats - 1) * (isGovernment ? 600 : 700))}
+              {formatCurrency(seatBreakdown.passenger)}
             </td>
           </tr>
           <tr>
