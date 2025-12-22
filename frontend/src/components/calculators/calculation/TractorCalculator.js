@@ -1,4 +1,4 @@
-import { tractorRates } from "../rates/Tractor.js";
+import { tractorRates } from "../rates/tractor.js";
 import { BaseCalculator } from "./base/BaseCalculator";
 
 export class TractorCalculator extends BaseCalculator{
