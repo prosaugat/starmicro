@@ -1,6 +1,6 @@
 // src/components/calculators/calculation/ElectricMotorcycleCalculator.js
 import { BaseCalculator } from "./base/BaseCalculator";
-import { ElectricMotorcycleRates } from "../rates/ElectricMotorcycle.js";
+import { ElectricMotorcycleRates } from "../rates/electricMotorcycle.js";
 
 export class ElectricMotorcycleCalculator extends BaseCalculator {
   constructor(isGovernment = false) {
