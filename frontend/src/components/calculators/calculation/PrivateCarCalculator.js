@@ -1,5 +1,5 @@
 import { BaseCalculator } from "./base/BaseCalculator";
-import { PrivateCarRates } from "../rates/PrivateCar.js";
+import { PrivateCarRates } from "../rates/privateCar.js";
 
 export class PrivateCarCalculator extends BaseCalculator {
   constructor(isGovernment = false) {
