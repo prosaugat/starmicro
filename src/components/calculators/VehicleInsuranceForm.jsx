@@ -103,67 +103,67 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
         }
     };
 
-    const renderPassengerFields = () => {
-        if (!['goods_truck'].includes(selectedVehicleType)) {
-            return null;
-        }
+    // const renderPassengerFields = () => {
+    //     if (!['goods_truck'].includes(selectedVehicleType)) {
+    //         return null;
+    //     }
 
-        return (
-            <div className="row g-3 mb-4">
-                <h6 className="fw-bold mb-3">Passenger Accident Covers</h6>
-                <div className="col-md-3">
-                    <InputField
-                        label="Driver"
-                        name="driverCount"
-                        value={formData.driverCount}
-                        onChange={onInputChange}
-                        type="number"
-                        placeholder="1"
-                        min="0"
-                    />
-                </div>
-                <div className="col-md-3">
-                    <InputField
-                        label="Passengers"
-                        name="passengerCount"
-                        value={formData.passengerCount}
-                        onChange={onInputChange}
-                        type="number"
-                        placeholder="0"
-                        min="0"
-                    />
-                </div>
-                {['passenger_bus', 'goods_truck'].includes(selectedVehicleType) && (
-                    <>
-                        <div className="col-md-3">
-                            <InputField
-                                label="Helpers"
-                                name="helperCount"
-                                value={formData.helperCount}
-                                onChange={onInputChange}
-                                type="number"
-                                placeholder="0"
-                                min="0"
-                            />
-                        </div>
-                        <div className="col-md-3">
-                            <InputField
-                                label="Conductors"
-                                name="conductorCount"
-                                value={formData.conductorCount}
-                                onChange={onInputChange}
-                                type="number"
-                                placeholder="0"
-                                min="0"
-                            />
-                        </div>
-                    </>
-                )}
-            </div>
-        );
-    };
+    //     return (
+    //         <div className="row g-3 mb-4">
+    //             <h6 className="fw-bold mb-3">Passenger Accident Covers</h6>
+    //             <div className="col-md-3">
+    //                 <InputField
+    //                     label="Driver"
+    //                     name="driverCount"
+    //                     value={formData.driverCount}
+    //                     onChange={onInputChange}
+    //                     type="number"
+    //                     placeholder="1"
+    //                     min="0"
+    //                 />
+    //             </div>
+    //             <div className="col-md-3">
+    //                 <InputField
+    //                     label="Passengers"
+    //                     name="passengerCount"
+    //                     value={formData.passengerCount}
+    //                     onChange={onInputChange}
+    //                     type="number"
+    //                     placeholder="0"
+    //                     min="0"
+    //                 />
+    //             </div>
+    //             {['passenger_bus', 'goods_truck'].includes(selectedVehicleType) && (
+    //                 <>
+    //                     <div className="col-md-3">
+    //                         <InputField
+    //                             label="Helpers"
+    //                             name="helperCount"
+    //                             value={formData.helperCount}
+    //                             onChange={onInputChange}
+    //                             type="number"
+    //                             placeholder="0"
+    //                             min="0"
+    //                         />
+    //                     </div>
+    //                     <div className="col-md-3">
+    //                         <InputField
+    //                             label="Conductors"
+    //                             name="conductorCount"
+    //                             value={formData.conductorCount}
+    //                             onChange={onInputChange}
+    //                             type="number"
+    //                             placeholder="0"
+    //                             min="0"
+    //                         />
+    //                     </div>
+    //                 </>
+    //             )}
+    //         </div>
+    //     );
+    // };
     const renderSeatField = () => {
-        const seatVehicles = ['private_car', 'tempo', 'passenger_bus', 'taxi', 'electric_car'];
+        const seatVehicles = ['private_car', 'tempo','goods_truck' ,'passenger_bus', 'taxi', 'electric_car'];
         if (seatVehicles.includes(selectedVehicleType)) {
             return (
                 <div className="col-md-6">
@@ -279,26 +279,22 @@ const VehicleInsuranceForm = ({ formData, onGovernmentToggle, onInputChange, sel
                     </div>
 
                     {/* Passenger count input for "full" coverage */}
-                    {formData.rsmtCoverageType === 'full' && (
-                        <div className="col-md-6">
-                            <InputField
-                                label="Number of Passengers"
-                                name="passengerCount"
-                                value={
-                                    formData.totalSeats && Number(formData.totalSeats) > 0
-                                        ? Number(formData.totalSeats) - 1
-                                        : 0
-                                }
-                                type="number"
-                                readOnly
-                            />
-                        </div>
+                    {formData.rsmtCoverageType === 'full' && ( 
+                        <div className="col-md-6"> 
+                        <InputField 
+                        label="Number of Passengers" 
+                        name="passengerCount" 
+                        value={formData.passengerCount || ''} 
+                        onChange={onInputChange} 
+                        type="number" 
+                        placeholder="0" 
+                        min="0" /> </div>
                     )}
 
                 </div>
             )}
 
-            {renderPassengerFields()}
+            {/* {renderPassengerFields()} */}
 
             <DiscountOptions
                 vehicleType={selectedVehicleType}

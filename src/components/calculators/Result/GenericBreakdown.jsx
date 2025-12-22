@@ -6,6 +6,7 @@ import PassengerBusBreakdown from './PassengerBusBreakdown';
 import TaxiBreakdown from './TaxiBreakdown';
 import ElectricMotorcycleBreakdown from './ElectricMotorcycleBreakdown';
 import ElectricCarBreakdown from './ElectricCarBreakDown';
+import GoodsTruckBreakdown from './GoodsTruckBreakdown';
 
 export const BreakdownComponentRegistry = {
   [VehicleType.private_car]: PrivateCarBreakdown,
@@ -15,7 +16,7 @@ export const BreakdownComponentRegistry = {
   [VehicleType.passenger_bus]: PassengerBusBreakdown,
   [VehicleType.taxi]: TaxiBreakdown,
   [VehicleType.electric_car]: ElectricCarBreakdown,
-  // [VehicleType.goods_truck]: GoodsTruckBreakdown,
+  [VehicleType.goods_truck]: GoodsTruckBreakdown,
   // [VehicleType.tractor]: TractorBreakdown,
 };
 

@@ -209,59 +209,115 @@ export class BaseCalculator {
     }
   }
 
-  buildResult({
-    odPremium,
-    tpPremium,
-    rsmtPremium,
-    seatPremium,
-    towingCharge,
-    odBreakdown,
-    tpBreakdown = {},
-    rsmtBreakdown = {},
-    seatBreakdown = null,
-    params,
-    ageCategory
-  }) {
-    const subtotal = odPremium + tpPremium + rsmtPremium + seatPremium + towingCharge;
-    const vat = applyVAT(subtotal);
-    const stampDuty = 20;
-    const totalPremium = subtotal + vat + stampDuty;
+  // src/components/calculators/calculation/BaseCalculator.js
+// REPLACE the buildResult method with this enhanced version:
 
-    // Calculate discount/loss amounts for UI display
-    const odPremiumBeforeDiscounts = odBreakdown?.basePremium || odPremium;
-    const voluntaryExcessDiscount = this.getVoluntaryExcessDiscountRate(parseInt(params.voluntaryExcess || '0'));
-    const ncdDiscount = this.rate.discounts?.ncd?.[this.getNCDKey(parseInt(params.ncdYears || '0'))] || 0;
-    const tpPremiumBeforeNCD = tpBreakdown?.basePremium || tpPremium / (1 - ncdDiscount);
+buildResult({
+  odPremium,
+  tpPremium,
+  rsmtPremium,
+  seatPremium,
+  towingCharge,
+  odBreakdown,
+  tpBreakdown = {},
+  rsmtBreakdown = {},
+  seatBreakdown = null,
+  params,
+  ageCategory
+}) {
+  const subtotal = odPremium + tpPremium + rsmtPremium + seatPremium + towingCharge;
+  const vat = applyVAT(subtotal);
+  const stampDuty = 20;
+  const totalPremium = subtotal + vat + stampDuty;
 
-    return {
-      odPremium: odPremium.toFixed(2),
-      odPremiumBeforeDiscounts: odPremiumBeforeDiscounts.toFixed(2),
-      tpPremiumBeforeNCD: tpPremiumBeforeNCD.toFixed(2),
-      tpPremium: tpPremium.toFixed(2),
-      rsmtPremium: rsmtPremium.toFixed(2),
-      rsmtBreakdown,
-      towingCharge: towingCharge.toFixed(2),
-      seatPremium: seatPremium.toFixed(2),
-      seatBreakdown,
-      subtotal: subtotal.toFixed(2),
-      vat: vat.toFixed(2),
-      stampDuty: stampDuty.toFixed(2),
-      totalPremium: totalPremium.toFixed(2),
-      odBreakdown,
-      breakdown: {
-        ageCategory,
-        ageLoading: this.rate.od?.ageLoading?.[ageCategory] || 0,
-        voluntaryExcessDiscount,
-        ncdDiscount,
-        ncdYears: params.ncdYears || '0',
-        isDirectDiscount: params.isDirectDiscount || false,
-        isPrivateRent: params.isPrivateRent || false,
-        isEcoFriendly: params.isEcoFriendly || true,
-        isOwnGoodsCarrying: params.isOwnGoodsCarrying || false,
-        isGovernment: this.isGovernment,
-        vehicleType: this.getVehicleType()
-      },
-      formData: params
-    };
+  // Get original premium before ANY discounts (after age loading)
+  const odPremiumBeforeDiscounts = odBreakdown?.basePremium || odPremium;
+  
+  // Calculate intermediate discount amounts
+  const voluntaryExcessRate = this.getVoluntaryExcessDiscountRate(parseInt(params.voluntaryExcess || '0'));
+  const voluntaryExcessAmount = odPremiumBeforeDiscounts * voluntaryExcessRate;
+  const afterVoluntaryExcess = odPremiumBeforeDiscounts - voluntaryExcessAmount;
+  
+  const ncdRate = this.rate.discounts?.ncd?.[this.getNCDKey(parseInt(params.ncdYears || '0'))] || 0;
+  const ncdAmount = afterVoluntaryExcess * ncdRate;
+  const afterNCD = afterVoluntaryExcess - ncdAmount;
+  
+  // Special discounts (Direct, Eco-Friendly, Private Rent, Own Goods Carrying)
+  let afterSpecialDiscounts = afterNCD;
+  let specialDiscountAmount = 0;
+  
+  // Calculate special discount amount by reconstructing the logic
+  if (!this.isGovernment) {
+    let specialRate = 0;
+    
+    // Direct discount
+    if (params.isDirectDiscount && this.rate.discounts?.direct) {
+      specialRate += this.rate.discounts.direct;
+    }
+    
+    // Eco-friendly discount
+    if (params.isEcoFriendly && this.rate.discounts?.ecoFriendly) {
+      specialRate += this.rate.discounts.ecoFriendly;
+    }
+    
+    // Private rent discount
+    if (params.isPrivateRent && this.rate.discounts?.privateRent) {
+      specialRate += this.rate.discounts.privateRent;
+    }
+    
+    // Own goods carrying discount
+    if (params.isOwnGoodsCarrying && this.rate.discounts?.ownGoodsCarrying) {
+      specialRate += this.rate.discounts.ownGoodsCarrying;
+    }
+    
+    specialDiscountAmount = afterNCD * specialRate;
+    afterSpecialDiscounts = afterNCD - specialDiscountAmount;
   }
+
+  const tpPremiumBeforeNCD = tpBreakdown?.basePremium || tpPremium / (1 - ncdRate);
+
+  return {
+    odPremium: odPremium.toFixed(2),
+    odPremiumBeforeDiscounts: odPremiumBeforeDiscounts.toFixed(2),
+    tpPremiumBeforeNCD: tpPremiumBeforeNCD.toFixed(2),
+    tpPremium: tpPremium.toFixed(2),
+    rsmtPremium: rsmtPremium.toFixed(2),
+    rsmtBreakdown,
+    towingCharge: towingCharge.toFixed(2),
+    seatPremium: seatPremium.toFixed(2),
+    seatBreakdown,
+    subtotal: subtotal.toFixed(2),
+    vat: vat.toFixed(2),
+    stampDuty: stampDuty.toFixed(2),
+    totalPremium: totalPremium.toFixed(2),
+    odBreakdown,
+    
+    // EXACT DISCOUNT AMOUNTS FOR UI DISPLAY
+    discountBreakdown: {
+      voluntaryExcessAmount: voluntaryExcessAmount.toFixed(2),
+      afterVoluntaryExcess: afterVoluntaryExcess.toFixed(2),
+      ncdAmount: ncdAmount.toFixed(2),
+      afterNCD: afterNCD.toFixed(2),
+      specialDiscountAmount: specialDiscountAmount.toFixed(2),
+      afterSpecialDiscounts: afterSpecialDiscounts.toFixed(2),
+      finalOD: odPremium.toFixed(2)
+    },
+    
+    // Keep existing breakdown for compatibility
+    breakdown: {
+      ageCategory,
+      ageLoading: this.rate.od?.ageLoading?.[ageCategory] || 0,
+      voluntaryExcessDiscount: voluntaryExcessRate,
+      ncdDiscount: ncdRate,
+      ncdYears: params.ncdYears || '0',
+      isDirectDiscount: params.isDirectDiscount || false,
+      isPrivateRent: params.isPrivateRent || false,
+      isEcoFriendly: params.isEcoFriendly || false,
+      isOwnGoodsCarrying: params.isOwnGoodsCarrying || false,
+      isGovernment: this.isGovernment,
+      vehicleType: this.getVehicleType()
+    },
+    formData: params
+  };
+}
 }
