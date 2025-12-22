@@ -1,12 +1,10 @@
-// src/components/admin/modals/PopupModal.jsx
 import React, { useState, useEffect, useRef } from "react";
 import api from "../../../services/api";
-import { getMediaUrl } from "../../../utils/urls";
 
 const PopupModal = ({ show, onClose, popup, onSaved }) => {
   const [formData, setFormData] = useState({
     title: "",
-    priority: 0
+    priority: 0,
   });
   const [file, setFile] = useState(null);
   const [error, setError] = useState("");
@@ -31,7 +29,7 @@ const PopupModal = ({ show, onClose, popup, onSaved }) => {
     const { name, value, type } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "number" ? Number(value) : value
+      [name]: type === "number" ? Number(value) : value,
     }));
   };
 
@@ -82,14 +80,23 @@ const PopupModal = ({ show, onClose, popup, onSaved }) => {
   if (!show) return null;
 
   return (
-    <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1050 }}>
+    <div
+      className="modal show d-block"
+      tabIndex="-1"
+      style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1050 }}
+    >
       <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content">
           <div className="modal-header">
             <h5 className="modal-title">
+              <i className="bi bi-window me-2"></i>
               {popup ? "Edit Popup" : "Add New Popup"}
             </h5>
-            <button type="button" className="btn-close" onClick={onClose}></button>
+            <button
+              type="button"
+              className="btn-close"
+              onClick={onClose}
+            ></button>
           </div>
           <form onSubmit={handleSubmit}>
             <div className="modal-body">
@@ -97,7 +104,9 @@ const PopupModal = ({ show, onClose, popup, onSaved }) => {
               {success && <div className="alert alert-success">{success}</div>}
 
               <div className="mb-3">
-                <label className="form-label">Title *</label>
+                <label className="form-label">
+                  <i className="bi bi-card-heading me-1"></i> Title *
+                </label>
                 <input
                   type="text"
                   className="form-control"
@@ -109,7 +118,9 @@ const PopupModal = ({ show, onClose, popup, onSaved }) => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Priority</label>
+                <label className="form-label">
+                  <i className="bi bi-sort-numeric-up me-1"></i> Priority
+                </label>
                 <input
                   type="number"
                   className="form-control"
@@ -122,14 +133,21 @@ const PopupModal = ({ show, onClose, popup, onSaved }) => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Image {popup ? "(optional)" : "(required)"}</label>
+                <label className="form-label">
+                  <i className="bi bi-image me-1"></i> Image{" "}
+                  {popup ? "(optional)" : "(required)"}
+                </label>
                 {popup?.image_url && !file && (
                   <div className="mb-2">
                     <img
-                      src={getMediaUrl(popup.image_url)}
+                      src={`http://localhost:3001${popup.image_url}`}
                       alt="Current"
                       className="img-thumbnail"
-                      style={{ maxHeight: "150px", width: "100%", objectFit: "cover" }}
+                      style={{
+                        maxHeight: "150px",
+                        width: "100%",
+                        objectFit: "cover",
+                      }}
                     />
                   </div>
                 )}
@@ -144,11 +162,23 @@ const PopupModal = ({ show, onClose, popup, onSaved }) => {
               </div>
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>
-                Cancel
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onClose}
+              >
+                <i className="bi bi-x-circle me-1"></i> Cancel
               </button>
               <button type="submit" className="btn btn-primary">
-                {popup ? "Update" : "Upload"}
+                {popup ? (
+                  <>
+                    <i className="bi bi-check-circle me-1"></i> Update
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-upload me-1"></i> Upload
+                  </>
+                )}
               </button>
             </div>
           </form>

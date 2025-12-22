@@ -1,13 +1,10 @@
-/* ===========================================================
-   GLOBAL THEME & RESET
-   =========================================================== */
 
 * {
   box-sizing: border-box;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
   color: var(--text-primary);
   background-color: var(--bg-primary);
@@ -21,7 +18,8 @@ body {
   max-width: 100vw;
   overflow-x: hidden;
 }
-html, body {
+html,
+body {
   overscroll-behavior: none;
 }
 /* =========================
@@ -47,7 +45,6 @@ section {
   padding: 3rem 0;
 }
 
-
 /* =========================
    UTILITY CLASSES
    ========================= */
@@ -64,8 +61,6 @@ section {
   text-decoration: none;
   transition: all 0.3s ease;
 }
-
-
 
 .btn-accent:hover {
   opacity: 0.9;
@@ -135,9 +130,6 @@ section {
 .contact-form__submit-btn:hover {
   transform: scale(1.02);
 }
-
-
-
 
 /* =========================
    DROPDOWN CONTENT
@@ -245,7 +237,11 @@ section {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3));
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.3)
+  );
   pointer-events: none;
 }
 
@@ -332,7 +328,6 @@ section {
   position: relative;
   display: inline-block;
   width: 18rem;
-
 }
 
 .image-card {
@@ -417,7 +412,11 @@ section {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.3)
+  );
   pointer-events: none;
 }
 
@@ -481,8 +480,6 @@ section {
   width: 12px;
   height: 12px;
 }
-
-
 
 .product-page .product-page {
   background-color: var(--bg-secondary);
@@ -572,7 +569,6 @@ section {
   visibility: hidden;
 }
 
-
 /* Hero Slider Navigation Icons */
 .hero-slider-nav .hero-nav-btn {
   width: 40px;
@@ -603,11 +599,9 @@ section {
   transform: scale(0.95) !important;
 }
 
-
-
 /* Ensure navbar is always on top of everything */
-.navbar-main, 
-.navbar-top-bar, 
+.navbar-main,
+.navbar-top-bar,
 .navbar-mobile-menu {
   z-index: 1100 !important; /* Higher than HeroSection's z-2 */
 }
@@ -624,13 +618,8 @@ section {
   display: none !important;
 }
 
-/* Ensure ActionBtn only appears in hero section */
-.hero-section .action-btn-container {
-  display: block !important;
-}
-
 :root {
-  --gold: #D4AF37;
+  --gold: #d4af37;
 }
 
 .text-gold {
@@ -643,12 +632,12 @@ section {
 
 /* === MODAL OVERLAY === */
 .roadblock {
-  width: 100%;
+  width: auto;
   height: 100%;
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9999;
+  z-index: 1150;
   background: rgba(0, 0, 0, 0.85);
   display: flex;
   align-items: center;
@@ -681,9 +670,6 @@ section {
   display: flex;
   flex-direction: column;
 }
-
-
-
 
 /* === IMAGE CONTAINER - RESPONSIVE & SCROLLABLE === */
 .desktop-view {
@@ -719,29 +705,31 @@ section {
   object-fit: contain;
 }
 
-
 .partner-logo:hover {
   filter: grayscale(0);
   opacity: 1;
   transform: scale(1.05);
 }
 @media print {
-    body * {
-        visibility: hidden;
-    }
-    .bg-white, .bg-white * {
-        visibility: visible;
-    }
-    .bg-white {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        padding: 20px;
-    }
-    .btn, .bi-printer, .bi-download {
-        display: none !important;
-    }
+  body * {
+    visibility: hidden;
+  }
+  .bg-white,
+  .bg-white * {
+    visibility: visible;
+  }
+  .bg-white {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+  }
+  .btn,
+  .bi-printer,
+  .bi-download {
+    display: none !important;
+  }
 }
 
 @media (max-width: 768px) {
@@ -771,10 +759,6 @@ section {
   }
 }
 
-
-
-
-
 /* Mobile styles */
 .action-btn-mobile-container {
   padding: 15px;
@@ -786,7 +770,7 @@ section {
   display: flex;
   flex-direction: row;
   gap: 12px;
-  width:auto;
+  width: auto;
 }
 
 /* Button style */
@@ -821,14 +805,11 @@ section {
   }
 }
 
-
-@media (max-width: 431px)
-{
+@media (max-width: 431px) {
   .action-btn-mobile-row {
     flex-direction: column;
-    width:130px;
-   margin-left: 30%;
-   padding:0px;
+    width: 130px;
+    margin-left: 30%;
+    padding: 0px;
   }
-
 }

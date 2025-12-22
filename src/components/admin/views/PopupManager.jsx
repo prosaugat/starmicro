@@ -1,22 +1,22 @@
-// src/components/admin/PopupManager.jsx
 import React, { useState, useEffect } from "react";
 import api from "../../../services/api";
 import PopupModal from "../modals/PopupModal";
-import { getMediaUrl } from "../../../utils/urls";
+import AdminPreviewNoticeModal from "../modals/AdminPreviewNoticeModal";
+// import "./PopupManager.css";
 
 const PopupManager = () => {
   const [popups, setPopups] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [editingPopup, setEditingPopup] = useState(null);
+  const [previewPopup, setPreviewPopup] = useState(null);
 
   const fetchPopups = async () => {
     try {
       const res = await api.get("/popup/all");
       setPopups(res.data);
     } catch (err) {
-      setError("Failed to load popups");
+      console.error("Fetch failed", err);
     } finally {
       setLoading(false);
     }
@@ -41,7 +41,7 @@ const PopupManager = () => {
     try {
       await api.delete(`/popup/${id}`);
       fetchPopups();
-    } catch (err) {
+    } catch {
       alert("Delete failed");
     }
   };
@@ -49,123 +49,197 @@ const PopupManager = () => {
   const toggleActive = async (id, status) => {
     try {
       await api.patch(`/popup/${id}`, {
-        is_active: status ? 0 : 1
+        is_active: status ? 0 : 1,
       });
       fetchPopups();
-    } catch (err) {
+    } catch {
       alert("Failed to update visibility");
     }
   };
 
-  const handleUpdate = async (id, field, value) => {
-    try {
-      await api.patch(`/popup/${id}`, {
-        [field]: field === "priority" ? Number(value) : value
-      });
-      fetchPopups();
-    } catch (err) {
-      alert("Update failed");
-    }
-  };
-
-  const activePopup = popups
-    .filter(p => p.is_active)
-    .sort((a, b) => b.priority - a.priority || new Date(b.created_at) - new Date(a.created_at))[0];
-
   return (
-    <div className="container-fluid">
-      <div className="row vh-100">
-        {/* LEFT SIDEBAR */}
-        <div className="col-md-4 border-end overflow-auto p-4 bg-light">
-          <div className="d-flex justify-content-between align-items-center mb-3">
-            <h4>Popup Management</h4>
-            <button className="btn btn-primary btn-sm" onClick={handleAdd}>
-              + Add
-            </button>
+    <div className="container-fluid py-4">
+      {/* HEADER */}
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <h3>Popup Management</h3>
+        <button className="btn btn-primary" onClick={handleAdd}>
+          <i className="bi bi-plus-circle me-1"></i> Add Popup
+        </button>
+      </div>
+
+      {/* CONTENT */}
+      {loading ? (
+        <div className="text-center">Loading...</div>
+      ) : popups.length === 0 ? (
+        <div className="text-center text-muted py-5">No popups created.</div>
+      ) : (
+        <>
+          {/* Desktop Table View */}
+          <div className="d-none d-md-block">
+            <div className="table-responsive">
+              <table className="table table-hover align-middle">
+                <thead className="table-light">
+                  <tr>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Preview</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {popups.map((popup) => (
+                    <tr key={popup.id}>
+                      <td>{popup.title}</td>
+                      <td>{popup.priority}</td>
+                      <td>
+                        <span
+                          className={`badge ${
+                            popup.is_active ? "bg-success" : "bg-secondary"
+                          }`}
+                        >
+                          {popup.is_active ? "Visible" : "Hidden"}
+                        </span>
+                      </td>
+                      <td>
+                        <i className="bi bi-calendar me-1"></i>
+                        {new Date(popup.created_at).toLocaleDateString()}
+                      </td>
+                      <td>
+                        <button
+                          className="btn btn-sm btn-outline-secondary"
+                          onClick={() => setPreviewPopup(popup)}
+                        >
+                          <i className="bi bi-eye me-1"></i> Preview
+                        </button>
+                      </td>
+                      <td>
+                        <div className="btn-group" role="group">
+                          <button
+                            className={`btn btn-sm ${
+                              popup.is_active
+                                ? "btn-outline-danger"
+                                : "btn-outline-success"
+                            }`}
+                            onClick={() =>
+                              toggleActive(popup.id, popup.is_active)
+                            }
+                          >
+                            <i
+                              className={`bi ${
+                                popup.is_active ? "bi-eye-slash" : "bi-eye"
+                              } me-1`}
+                            ></i>
+                            {popup.is_active ? "Hide" : "Show"}
+                          </button>
+                          <button
+                            className="btn btn-sm btn-outline-primary"
+                            onClick={() => handleEdit(popup)}
+                          >
+                            <i className="bi bi-pencil me-1"></i> Edit
+                          </button>
+                          <button
+                            className="btn btn-sm btn-outline-danger"
+                            onClick={() => handleDelete(popup.id)}
+                          >
+                            <i className="bi bi-trash me-1"></i> Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          {/* POPUP LIST */}
-          {loading && <p>Loading...</p>}
-          {error && <p className="text-danger">{error}</p>}
+          {/* Mobile Card View */}
+          <div className="d-md-none">
+            <div className="row">
+              {popups.map((popup) => (
+                <div key={popup.id} className="col-12 mb-3">
+                  <div className="card">
+                    <div className="card-body">
+                      <h5 className="card-title mb-3">{popup.title}</h5>
 
-          {popups.length === 0 ? (
-            <p className="text-muted">No popups created</p>
-          ) : (
-            popups.map(popup => (
-              <div
-                key={popup.id}
-                className={`card mb-2 ${popup.is_active ? "border-success" : ""}`}
-              >
-                <div className="card-body p-2">
-                  <input
-                    className="form-control form-control-sm mb-1"
-                    value={popup.title}
-                    onChange={e => handleUpdate(popup.id, "title", e.target.value)}
-                  />
+                      <div className="row mb-3">
+                        <div className="col-6">
+                          <small className="text-muted d-block">Priority</small>
+                          <span>{popup.priority}</span>
+                        </div>
+                        <div className="col-6">
+                          <small className="text-muted d-block">Status</small>
 
-                  <div className="d-flex justify-content-between align-items-center mb-1">
-                    <small>
-                      Priority:
-                      <input
-                        type="number"
-                        className="form-control form-control-sm d-inline w-25 ms-2"
-                        value={popup.priority}
-                        onChange={e => handleUpdate(popup.id, "priority", e.target.value)}
-                      />
-                    </small>
-                  </div>
+                          <span
+                            className={`badge ${
+                              popup.is_active ? "bg-success" : "bg-secondary"
+                            }`}
+                          >
+                            {popup.is_active ? "Visible" : "Hidden"}
+                          </span>
+                        </div>
+                      </div>
 
-                  <small className="text-muted">
-                    {new Date(popup.created_at).toLocaleDateString()}
-                  </small>
+                      <div className="row mb-3">
+                        <div className="col-6">
+                          <small className="text-muted d-block">Date</small>
+                          <span>
+                            {new Date(popup.created_at).toLocaleDateString()}
+                          </span>
+                        </div>
+                        <div className="col-6">
+                          <small className="text-muted d-block">Preview</small>
+                          <button
+                            className="btn btn-sm btn-outline-secondary mt-1"
+                            onClick={() => setPreviewPopup(popup)}
+                          >
+                            <i className="bi bi-eye me-1"></i> Preview
+                          </button>
+                        </div>
+                      </div>
 
-                  <div className="d-flex gap-2 mt-2">
-                    <button
-                      className={`btn btn-sm ${popup.is_active ? "btn-outline-danger" : "btn-outline-success"}`}
-                      onClick={() => toggleActive(popup.id, popup.is_active)}
-                    >
-                      {popup.is_active ? "Hide" : "Show"}
-                    </button>
+                      <div className="d-flex gap-2">
+                        <button
+                          className={`btn flex-fill ${
+                            popup.is_active
+                              ? "btn-outline-danger"
+                              : "btn-outline-success"
+                          }`}
+                          onClick={() =>
+                            toggleActive(popup.id, popup.is_active)
+                          }
+                        >
+                          <i
+                            className={`bi ${
+                              popup.is_active ? "bi-eye-slash" : "bi-eye"
+                            } me-1`}
+                          ></i>
+                          {popup.is_active ? "Hide" : "Show"}
+                        </button>
 
-                    <button
-                      className="btn btn-sm btn-outline-primary"
-                      onClick={() => handleEdit(popup)}
-                    >
-                      Edit
-                    </button>
+                        <button
+                          className="btn btn-outline-primary flex-fill"
+                          onClick={() => handleEdit(popup)}
+                        >
+                          <i className="bi bi-pencil me-1"></i> Edit
+                        </button>
 
-                    <button
-                      className="btn btn-sm btn-danger"
-                      onClick={() => handleDelete(popup.id)}
-                    >
-                      Delete
-                    </button>
+                        <button
+                          className="btn btn-outline-danger flex-fill"
+                          onClick={() => handleDelete(popup.id)}
+                        >
+                          <i className="bi bi-trash me-1"></i> Delete
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))
-          )}
-        </div>
-
-        {/* RIGHT PREVIEW */}
-        <div className="col-md-8 p-4">
-          <h4 className="mb-3">Preview (Highest Priority)</h4>
-          <div className="border rounded bg-light d-flex align-items-center justify-content-center" style={{ height: "80vh" }}>
-            {activePopup ? (
-              <img
-                src={getMediaUrl(activePopup.image_url)}
-                alt={activePopup.title}
-                className="img-fluid"
-                onError={(e) => {
-                  e.target.src = "https://placehold.co/600x800/eee/999?text=Preview+Unavailable";
-                }}
-              />
-            ) : (
-              <p className="text-muted">No active popup</p>
-            )}
+              ))}
+            </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
 
       {/* MODAL */}
       <PopupModal
@@ -173,6 +247,13 @@ const PopupManager = () => {
         onClose={() => setShowModal(false)}
         popup={editingPopup}
         onSaved={fetchPopups}
+      />
+
+      {/* PREVIEW NOTICE MODAL */}
+      <AdminPreviewNoticeModal
+        show={!!previewPopup}
+        popup={previewPopup}
+        onClose={() => setPreviewPopup(null)}
       />
     </div>
   );

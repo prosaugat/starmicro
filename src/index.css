@@ -1,4 +1,3 @@
-/* ======== Typography ======== */
 body {
   font-family: "Inter", sans-serif;
   color: #1a1a1a;
@@ -152,12 +151,6 @@ h4 {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 999;
-}
-
-
-@media (max-width: 991px) {
-.action-btn-mobile:hover span{
-  overflow: visible;
-}
+  z-index: 1050;
+  overflow: auto;
 }

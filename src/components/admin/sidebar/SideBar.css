@@ -1,0 +1,116 @@
+.sidebar {
+  width: 250px;
+  transition: transform 0.3s ease;
+  z-index: 1050;
+  background-color: #fff;
+}
+
+/* Sidebar visible/hidden states */
+.sidebar-open {
+  transform: translateX(0);
+}
+
+.sidebar-closed {
+  transform: translateX(-100%);
+}
+
+/* Menu toggle button */
+.btn.btn-light {
+  cursor: pointer;
+}
+
+/* Sidebar menu container */
+.sidebar-menu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sidebar-menu.open {
+  max-height: 600px; /* enough to show all items */
+}
+
+/* Nav link buttons */
+.sidebar-menu .nav-link {
+  color: #212529; /* default dark text */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 4px;
+  text-decoration: none;
+  border: none; /* remove button border */
+  font-weight: 500;
+}
+
+/* Hover on nav links */
+.sidebar-menu .nav-link:hover {
+  background-color: #e9ecef; /* light gray background */
+  color: #0d6efd; /* bootstrap primary blue */
+  text-decoration: none;
+}
+
+/* Active nav link */
+.sidebar-menu .nav-link.active {
+  background-color:#D4AF37 !important; /* bootstrap primary blue */
+  color: #fff !important; /* white text */
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(13, 110, 253, 0.5);
+}
+
+/* Chevron icon color on active */
+.sidebar-menu .nav-link.active i.fas {
+  color: white;
+}
+
+/* Submenu container */
+.submenu {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  margin-top: 0.5rem;
+  padding-left: 0;
+  padding-right: 0;
+  test-decoration: none !important;
+}
+
+/* Submenu buttons */
+.submenu button {
+  color: #212529;
+  border: none;
+  background: none;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+/* Submenu button hover */
+.submenu button:hover {
+  background-color: #f8f9fa;
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+/* Submenu button active */
+.submenu button.active {
+  background-color: #D4AF37;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(13, 110, 253, 0.5);
+}
+
+/* Responsive and layout adjustments */
+.nav-item.position-relative {
+  position: relative;
+}
+
+/* Logout button styles */
+.btn-outline-danger {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Offcanvas backdrop */
+.offcanvas-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}

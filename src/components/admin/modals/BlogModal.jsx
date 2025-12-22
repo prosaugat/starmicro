@@ -1,10 +1,8 @@
-// src/modals/BlogModal.jsx
 import React, { useState, useEffect, useRef } from "react";
 import ReactQuill from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
 import axios from "axios";
 import api from "../../../services/api";
-import { getMediaUrl } from "../../../utils/urls";
 
 const BlogModal = ({ show, onClose, post, onSaved }) => {
   const [formData, setFormData] = useState({
@@ -21,9 +19,16 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
   const [success, setSuccess] = useState("");
   const fileInputRef = useRef(null);
 
-  const categories = ["General", "Insurance", "Finance", "Health", "Investment", "Tax", "Retirement"];
+  const categories = [
+    "General",
+    "Insurance",
+    "Finance",
+    "Health",
+    "Investment",
+    "Tax",
+    "Retirement",
+  ];
 
-  // Initialize form if editing
   useEffect(() => {
     if (post) {
       setFormData({
@@ -35,7 +40,9 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
         status: post.status || "draft",
         featured_image: null,
       });
-      setCustomCategory(!categories.includes(post.category) ? post.category : "");
+      setCustomCategory(
+        !categories.includes(post.category) ? post.category : ""
+      );
     } else {
       setFormData({
         title: "",
@@ -66,9 +73,10 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
     setFormData((prev) => ({
       ...prev,
       title,
-      slug: prev.slug === "" || prev.slug === generateSlug(prev.title)
-        ? generateSlug(title)
-        : prev.slug,
+      slug:
+        prev.slug === "" || prev.slug === generateSlug(prev.title)
+          ? generateSlug(title)
+          : prev.slug,
     }));
   };
 
@@ -106,7 +114,7 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
     setFormData((prev) => ({ ...prev, category: value }));
   };
 
- const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setSuccess("");
@@ -133,43 +141,60 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
     }
 
     try {
-      // ✅ Use `api` → includes Bearer token + handles multipart
       await api({
         method,
         url,
         data,
+        headers: { "Content-Type": "multipart/form-data" },
       });
 
       setSuccess("Saved successfully!");
       onSaved();
       setTimeout(onClose, 1000);
     } catch (err) {
-      setError(err.response?.data?.error || "Operation failed. Check your login status.");
+      setError(
+        err.response?.data?.error ||
+          "Operation failed. Check your login status."
+      );
     }
   };
 
   if (!show) return null;
 
   return (
-    <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1050 }}>
+    <div
+      className="modal show d-block"
+      tabIndex="-1"
+      style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1050 }}
+    >
       <div className="modal-dialog modal-xl modal-dialog-centered">
         <div className="modal-content">
           <div className="modal-header">
             <h5 className="modal-title">
+              <i className="bi bi-newspaper me-2"></i>
               {post ? "Edit Blog Post" : "Add New Blog Post"}
             </h5>
-            <button type="button" className="btn-close" onClick={onClose}></button>
+            <button
+              type="button"
+              className="btn-close"
+              onClick={onClose}
+            ></button>
           </div>
           <form onSubmit={handleSubmit}>
-            <div className="modal-body" style={{ maxHeight: '70vh', overflowY: 'auto' }}>
+            <div
+              className="modal-body"
+              style={{ maxHeight: "70vh", overflowY: "auto" }}
+            >
               {error && <div className="alert alert-danger">{error}</div>}
               {success && <div className="alert alert-success">{success}</div>}
 
               <div className="row">
                 <div className="col-md-8">
-                  {/* Title */}
+                  {/* Title with icon */}
                   <div className="mb-3">
-                    <label className="form-label">Title *</label>
+                    <label className="form-label">
+                      <i className="bi bi-card-heading me-1"></i> Title *
+                    </label>
                     <input
                       type="text"
                       className="form-control"
@@ -179,32 +204,42 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
                     />
                   </div>
 
-                  {/* Slug */}
+                  {/* Slug with icon */}
                   <div className="mb-3">
-                    <label className="form-label">Slug</label>
+                    <label className="form-label">
+                      <i className="bi bi-link-45deg me-1"></i> Slug
+                    </label>
                     <input
                       type="text"
                       className="form-control"
                       value={formData.slug}
-                      onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, slug: e.target.value })
+                      }
                       placeholder="Leave blank to auto-generate"
                     />
                   </div>
 
-                  {/* Excerpt */}
+                  {/* Excerpt with icon */}
                   <div className="mb-3">
-                    <label className="form-label">Excerpt</label>
+                    <label className="form-label">
+                      <i className="bi bi-text-paragraph me-1"></i> Excerpt
+                    </label>
                     <textarea
                       className="form-control"
                       value={formData.excerpt}
-                      onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, excerpt: e.target.value })
+                      }
                       rows="2"
                     ></textarea>
                   </div>
 
-                  {/* Content */}
+                  {/* Content with icon */}
                   <div className="mb-3">
-                    <label className="form-label">Content *</label>
+                    <label className="form-label">
+                      <i className="bi bi-pencil-square me-1"></i> Content *
+                    </label>
                     <ReactQuill
                       theme="snow"
                       value={formData.content}
@@ -224,20 +259,29 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
                 </div>
 
                 <div className="col-md-4">
-                  {/* Category */}
+                  {/* Category with icon */}
                   <div className="mb-3">
-                    <label className="form-label">Category</label>
+                    <label className="form-label">
+                      <i className="bi bi-tag me-1"></i> Category
+                    </label>
                     <select
                       className="form-select"
-                      value={categories.includes(formData.category) ? formData.category : "custom"}
+                      value={
+                        categories.includes(formData.category)
+                          ? formData.category
+                          : "custom"
+                      }
                       onChange={handleCategoryChange}
                     >
                       {categories.map((cat) => (
-                        <option key={cat} value={cat}>{cat}</option>
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
                       ))}
                       <option value="custom">Custom...</option>
                     </select>
-                    {(!categories.includes(formData.category) || formData.category === "custom") && (
+                    {(!categories.includes(formData.category) ||
+                      formData.category === "custom") && (
                       <input
                         type="text"
                         className="form-control mt-2"
@@ -248,9 +292,11 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
                     )}
                   </div>
 
-                  {/* Status */}
+                  {/* Status with icon */}
                   <div className="mb-3">
-                    <label className="form-label">Status</label>
+                    <label className="form-label">
+                      <i className="bi bi-eye me-1"></i> Status
+                    </label>
                     <div className="form-check form-switch">
                       <input
                         className="form-check-input"
@@ -264,21 +310,29 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
                         }
                       />
                       <label className="form-check-label">
-                        {formData.status === "published" ? "Published" : "Draft"}
+                        {formData.status === "published"
+                          ? "Published"
+                          : "Draft"}
                       </label>
                     </div>
                   </div>
 
-                  {/* Featured Image */}
+                  {/* Featured Image with icon */}
                   <div className="mb-3">
-                    <label className="form-label">Featured Image</label>
+                    <label className="form-label">
+                      <i className="bi bi-image me-1"></i> Featured Image
+                    </label>
                     {post?.featured_image && !formData.featured_image && (
                       <div className="mb-2">
                         <img
-                          src={getMediaUrl(post.featured_image)}
+                          src={`http://localhost:3001${post.featured_image}`}
                           alt="Current"
                           className="img-thumbnail"
-                          style={{ width: "100%", maxHeight: "150px", objectFit: "cover" }}
+                          style={{
+                            width: "100%",
+                            maxHeight: "150px",
+                            objectFit: "cover",
+                          }}
                         />
                       </div>
                     )}
@@ -289,17 +343,31 @@ const BlogModal = ({ show, onClose, post, onSaved }) => {
                       ref={fileInputRef}
                       onChange={handleFileChange}
                     />
-                    <small className="form-text text-muted">Max 5MB, JPG/PNG</small>
+                    <small className="form-text text-muted">
+                      Max 5MB, JPG/PNG
+                    </small>
                   </div>
                 </div>
               </div>
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>
-                Cancel
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onClose}
+              >
+                <i className="bi bi-x-circle me-1"></i> Cancel
               </button>
               <button type="submit" className="btn btn-primary">
-                {post ? "Update" : "Create"}
+                {post ? (
+                  <>
+                    <i className="bi bi-check-circle me-1"></i> Update
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-plus-circle me-1"></i> Create
+                  </>
+                )}
               </button>
             </div>
           </form>

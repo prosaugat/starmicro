@@ -1,8 +1,4 @@
-/* src/styles/responsive.css */
 
-/* ==============
-   TABLET & SMALL DESKTOP (max-width: 991.98px)
-   ============== */
 @media (max-width: 991.98px) {
   .navbar-dropdown {
     display: none !important;
@@ -278,7 +274,7 @@
   }
 
   .action-btn-tab:hover .action-btn-icon-only {
-    opacity: 0;
+    opacity: 1;
     visibility: visible;
   }
 
@@ -319,7 +315,8 @@
        but keeping 100% width/height inheritance for the full content feel. */
     border-radius: 8px;
     height: 100%;
-    width: 100%;
+    margin-left:15px;
+    width: auto;
   }
 
   @media (min-width: 1024px) {

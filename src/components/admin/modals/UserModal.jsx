@@ -1,4 +1,3 @@
-// src/components/admin/modals/UserModal.jsx
 import React, { useState, useEffect } from "react";
 import api from "../../../services/api";
 
@@ -6,7 +5,7 @@ const UserModal = ({ show, onClose, user, onSaved }) => {
   const [formData, setFormData] = useState({
     username: "",
     email: "",
-    password: ""
+    password: "",
   });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -14,7 +13,11 @@ const UserModal = ({ show, onClose, user, onSaved }) => {
   useEffect(() => {
     if (show) {
       if (user) {
-        setFormData({ username: user.username, email: user.email, password: "" });
+        setFormData({
+          username: user.username,
+          email: user.email,
+          password: "",
+        });
       } else {
         setFormData({ username: "", email: "", password: "" });
       }
@@ -48,7 +51,7 @@ const UserModal = ({ show, onClose, user, onSaved }) => {
         // Update user (no password change here — could be added separately)
         await api.patch(`/auth/users/${user.id}`, {
           username: formData.username,
-          email: formData.email
+          email: formData.email,
         });
       } else {
         await api.post("/auth/register", formData);
@@ -65,22 +68,43 @@ const UserModal = ({ show, onClose, user, onSaved }) => {
   if (!show) return null;
 
   return (
-    <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1050 }}>
+    <div
+      className="modal show d-block"
+      tabIndex="-1"
+      style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1050 }}
+    >
       <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content">
           <div className="modal-header">
             <h5 className="modal-title">
+              <i className="bi bi-person me-2"></i>
               {user ? "Edit User" : "Add New User"}
             </h5>
-            <button type="button" className="btn-close" onClick={onClose}></button>
+            <button
+              type="button"
+              className="btn-close"
+              onClick={onClose}
+            ></button>
           </div>
           <form onSubmit={handleSubmit}>
             <div className="modal-body">
-              {error && <div className="alert alert-danger">{error}</div>}
-              {success && <div className="alert alert-success">{success}</div>}
+              {error && (
+                <div className="alert alert-danger">
+                  <i className="bi bi-exclamation-triangle-fill me-2"></i>
+                  {error}
+                </div>
+              )}
+              {success && (
+                <div className="alert alert-success">
+                  <i className="bi bi-check-circle-fill me-2"></i>
+                  {success}
+                </div>
+              )}
 
               <div className="mb-3">
-                <label className="form-label">Username *</label>
+                <label className="form-label">
+                  <i className="bi bi-person-badge me-1"></i> Username *
+                </label>
                 <input
                   type="text"
                   className="form-control"
@@ -92,7 +116,9 @@ const UserModal = ({ show, onClose, user, onSaved }) => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Email *</label>
+                <label className="form-label">
+                  <i className="bi bi-envelope me-1"></i> Email *
+                </label>
                 <input
                   type="email"
                   className="form-control"
@@ -105,7 +131,9 @@ const UserModal = ({ show, onClose, user, onSaved }) => {
 
               {!user && (
                 <div className="mb-3">
-                  <label className="form-label">Password * (min 8 chars)</label>
+                  <label className="form-label">
+                    <i className="bi bi-key me-1"></i> Password * (min 8 chars)
+                  </label>
                   <input
                     type="password"
                     className="form-control"
@@ -118,11 +146,23 @@ const UserModal = ({ show, onClose, user, onSaved }) => {
               )}
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>
-                Cancel
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onClose}
+              >
+                <i className="bi bi-x-circle me-1"></i> Cancel
               </button>
               <button type="submit" className="btn btn-primary">
-                {user ? "Update" : "Create"}
+                {user ? (
+                  <>
+                    <i className="bi bi-check-circle me-1"></i> Update
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-plus-circle me-1"></i> Create
+                  </>
+                )}
               </button>
             </div>
           </form>

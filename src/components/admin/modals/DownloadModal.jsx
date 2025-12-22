@@ -1,7 +1,5 @@
-// src/components/admin/modals/DownloadModal.jsx
 import React, { useState, useEffect, useRef } from "react";
 import api from "../../../services/api";
-import { getMediaUrl } from "../../../utils/urls";
 
 const DownloadModal = ({ show, onClose, file, onSaved }) => {
   const [title, setTitle] = useState("");
@@ -65,61 +63,111 @@ const DownloadModal = ({ show, onClose, file, onSaved }) => {
   if (!show) return null;
 
   return (
-    <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1050 }}>
+    <div
+      className="modal show d-block"
+      tabIndex="-1"
+      style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1050 }}
+    >
       <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content">
           <div className="modal-header">
             <h5 className="modal-title">
+              <i className="bi bi-file-earmark-pdf me-2 text-primary"></i>
               {file ? "Edit PDF" : "Upload PDF"}
             </h5>
-            <button type="button" className="btn-close" onClick={onClose}></button>
+            <button
+              type="button"
+              className="btn-close"
+              onClick={onClose}
+            ></button>
           </div>
           <form onSubmit={handleSubmit}>
             <div className="modal-body">
-              {error && <div className="alert alert-danger">{error}</div>}
-              {success && <div className="alert alert-success">{success}</div>}
+              {error && (
+                <div className="alert alert-danger">
+                  <i className="bi bi-exclamation-triangle-fill me-2"></i>
+                  {error}
+                </div>
+              )}
+              {success && (
+                <div className="alert alert-success">
+                  <i className="bi bi-check-circle-fill me-2"></i>
+                  {success}
+                </div>
+              )}
 
-              <div className="mb-3">
-                <label className="form-label">Document Title *</label>
+              <div className="mb-4">
+                <label className="form-label fw-semibold">
+                  <i className="bi bi-card-heading me-1"></i> Document Title *
+                </label>
                 <input
                   type="text"
-                  className="form-control"
+                  className="form-control form-control-lg"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Enter document title"
                   required
                 />
               </div>
 
-              <div className="mb-3">
-                <label className="form-label">PDF File {file ? "(optional)" : "(required)"}</label>
+              <div className="mb-4">
+                <label className="form-label fw-semibold">
+                  <i className="bi bi-file-earmark-pdf me-1"></i> PDF File{" "}
+                  {file ? "(optional)" : "(required)"}
+                </label>
                 {file?.file_path && !pdfFile && (
-                  <div className="mb-2">
+                  <div className="mb-3">
                     <a
-                      href={getMediaUrl(file.file_path)}
+                      href={`http://localhost:3001${file.file_path}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-sm btn-outline-secondary"
+                      className="btn btn-outline-primary"
                     >
-                      View Current PDF
+                      <i className="bi bi-eye me-1"></i> View Current PDF
                     </a>
+                    <small className="text-muted d-block mt-1">
+                      <i className="bi bi-info-circle me-1"></i>
+                      Current file will be replaced if you upload a new one
+                    </small>
                   </div>
                 )}
-                <input
-                  type="file"
-                  className="form-control"
-                  accept=".pdf"
-                  ref={fileInputRef}
-                  onChange={handleFileChange}
-                  required={!file}
-                />
+                <div className="input-group">
+                  <input
+                    type="file"
+                    className="form-control"
+                    accept=".pdf"
+                    ref={fileInputRef}
+                    onChange={handleFileChange}
+                    required={!file}
+                  />
+                  <span className="input-group-text">
+                    <i className="bi bi-paperclip"></i>
+                  </span>
+                </div>
+                <small className="text-muted">
+                  <i className="bi bi-info-circle me-1"></i>
+                  Maximum file size: 10MB • PDF format only
+                </small>
               </div>
             </div>
             <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>
-                Cancel
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onClose}
+              >
+                <i className="bi bi-x-circle me-1"></i> Cancel
               </button>
               <button type="submit" className="btn btn-primary">
-                {file ? "Update" : "Upload"}
+                {file ? (
+                  <>
+                    <i className="bi bi-check-circle me-1"></i> Update
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-upload me-1"></i> Upload
+                  </>
+                )}
               </button>
             </div>
           </form>
