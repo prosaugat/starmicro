@@ -1,6 +1,6 @@
 // src/components/calculators/calculation/TaxiCalculator.js
 import { BaseCalculator } from "./base/BaseCalculator";
-import { TaxiRates } from "../rates/Taxi";
+import { TaxiRates } from "../rates/Taxi.js";
 
 export class TaxiCalculator extends BaseCalculator {
   constructor(isGovernment = false) {
