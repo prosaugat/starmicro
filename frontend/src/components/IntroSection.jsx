@@ -1,8 +1,8 @@
 // src/components/IntroSection.jsx
 import React from "react";
 import { motion } from "framer-motion";
-import nrc from "../assets/images/Nre.png";
-import nia from "../assets/images/NIA.png";
+import nrc from "../assets/images/Nre.jpg";
+import nia from "../assets/images/NIA.jpg";
 
 const IntroSection = () => (
   <section className="hero-section py-5 px-3" style={{ backgroundColor: "#fff" }}>
